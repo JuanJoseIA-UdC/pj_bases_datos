@@ -577,5 +577,205 @@
         "numero_dictamen": "PER-003-A"
       }
     ]
+  },
+  {
+    "codigo_expediente": "EXP-004",
+    "titulo": "Presunta falsificación documental",
+    "delito_investigado": "Presunta falsificación de documento administrativo",
+    "fecha_apertura": "2026-06-10T08:00:00-05:00",
+    "estado": "en_peritaje",
+    "ciudad": "Manizales",
+    "funcionario_responsable": {
+      "documento_id": "FUNC-004-01",
+      "nombre": "Alejandro Nieto",
+      "cargo": "Perito en documentología forense"
+    },
+    "fiscal_asignado_id": "FUNC-004-04",
+    "funcionarios": [
+      {
+        "documento_id": "FUNC-004-01",
+        "nombre": "Alejandro Nieto",
+        "cargo": "Perito en documentología forense",
+        "rol": "perito",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-004-01@forense.example"
+      },
+      {
+        "documento_id": "FUNC-004-02",
+        "nombre": "Daniela Ruiz",
+        "cargo": "Custodia de almacén",
+        "rol": "custodio",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-004-02@forense.example"
+      },
+      {
+        "documento_id": "FUNC-004-03",
+        "nombre": "Felipe Moreno",
+        "cargo": "Investigador de campo",
+        "rol": "investigador",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-004-03@forense.example"
+      },
+      {
+        "documento_id": "FUNC-004-04",
+        "nombre": "Carolina Silva",
+        "cargo": "Fiscal asignada",
+        "rol": "fiscal",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-004-04@forense.example"
+      }
+    ],
+    "evidencias": [
+      {
+        "codigo_evidencia": "EV-004-A",
+        "tipo": "documento_cuestionado",
+        "descripcion": "Una hoja de documento administrativo simulado, con texto impreso y firma gráfica ficticia en tinta azul; presenta diferencias visuales de alineación.",
+        "lugar_fijacion": "Mesa de archivo administrativo simulado",
+        "fecha_hora_hallazgo": "2026-06-10T09:10:00-05:00",
+        "estado": "en_custodia",
+        "recolector_id": "FUNC-004-03",
+        "custodio_inicial_id": "FUNC-004-03",
+        "evidencia_padre_id": null,
+        "embalaje": {
+          "codigo_embalaje": "EMB-004-A",
+          "numero_sello": "SELLO-98701",
+          "tipo_contenedor": "Carpeta rígida sellada",
+          "estado_precinto": "integro",
+          "fecha_sellado": "2026-06-10T09:35:00-05:00"
+        },
+        "transferencias_custodia": [
+          {
+            "embalaje_id": "EMB-004-A",
+            "fecha_hora": "2026-06-10T11:00:00-05:00",
+            "entrega_funcionario_id": "FUNC-004-03",
+            "recibe_funcionario_id": "FUNC-004-02",
+            "motivo": "Ingreso al almacén",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-004-A",
+            "fecha_hora": "2026-06-11T08:30:00-05:00",
+            "entrega_funcionario_id": "FUNC-004-02",
+            "recibe_funcionario_id": "FUNC-004-01",
+            "motivo": "Entrega para revisión documental y fotográfica",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-004-A",
+            "fecha_hora": "2026-06-11T11:30:00-05:00",
+            "entrega_funcionario_id": "FUNC-004-01",
+            "recibe_funcionario_id": "FUNC-004-02",
+            "motivo": "Retorno al almacén sin apertura del embalaje",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          }
+        ]
+      },
+      {
+        "codigo_evidencia": "EV-004-B",
+        "tipo": "documento_referencia",
+        "descripcion": "Una hoja de referencia administrativa simulada con texto impreso y firma gráfica ficticia en tinta azul.",
+        "lugar_fijacion": "Carpeta de referencia del archivo simulado",
+        "fecha_hora_hallazgo": "2026-06-10T09:25:00-05:00",
+        "estado": "en_custodia",
+        "recolector_id": "FUNC-004-03",
+        "custodio_inicial_id": "FUNC-004-03",
+        "evidencia_padre_id": null,
+        "embalaje": {
+          "codigo_embalaje": "EMB-004-B",
+          "numero_sello": "SELLO-98702",
+          "tipo_contenedor": "Carpeta rígida sellada",
+          "estado_precinto": "integro",
+          "fecha_sellado": "2026-06-10T09:45:00-05:00"
+        },
+        "transferencias_custodia": [
+          {
+            "embalaje_id": "EMB-004-B",
+            "fecha_hora": "2026-06-10T11:10:00-05:00",
+            "entrega_funcionario_id": "FUNC-004-03",
+            "recibe_funcionario_id": "FUNC-004-02",
+            "motivo": "Ingreso al almacén",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-004-B",
+            "fecha_hora": "2026-06-11T08:40:00-05:00",
+            "entrega_funcionario_id": "FUNC-004-02",
+            "recibe_funcionario_id": "FUNC-004-01",
+            "motivo": "Entrega para revisión documental y fotográfica",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-004-B",
+            "fecha_hora": "2026-06-11T11:40:00-05:00",
+            "entrega_funcionario_id": "FUNC-004-01",
+            "recibe_funcionario_id": "FUNC-004-02",
+            "motivo": "Retorno al almacén sin apertura del embalaje",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          }
+        ]
+      }
+    ],
+    "peritajes": [
+      {
+        "numero_dictamen": "PER-004-A",
+        "perito_id": "FUNC-004-01",
+        "disciplina": "documentologia_forense",
+        "metodologia_aplicada": "Comparación visual de registros fotográficos y documentación de ambas hojas, sin apertura de embalajes ni ensayos instrumentales.",
+        "analisis_tecnico": "Se observan diferencias de alineación del texto y variaciones de inclinación y continuidad aparente entre las firmas gráficas. No se dispone de un conjunto suficiente de muestras indubitadas ni de análisis de tintas o presión.",
+        "conclusiones": "Las diferencias visuales justifican una revisión complementaria, pero no permiten determinar autenticidad, falsificación ni autoría de las firmas.",
+        "fecha_emision": "2026-06-12T16:00:00-05:00",
+        "evidencias_analizadas": [
+          "EV-004-A",
+          "EV-004-B"
+        ]
+      }
+    ],
+    "documentos": [
+      {
+        "id_doc_ref": "doc_10",
+        "titulo": "Acta de inspección y recolección EXP-004",
+        "tipo_documento": "acta_inspeccion",
+        "tipo_peritaje": null,
+        "idioma": "es",
+        "fecha": "2026-06-10T10:15:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_10.txt",
+        "numero_dictamen": null
+      },
+      {
+        "id_doc_ref": "doc_11",
+        "titulo": "Registro de cadena de custodia EXP-004",
+        "tipo_documento": "acta_custodia",
+        "tipo_peritaje": null,
+        "idioma": "es",
+        "fecha": "2026-06-11T12:00:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_11.txt",
+        "numero_dictamen": null
+      },
+      {
+        "id_doc_ref": "doc_12",
+        "titulo": "Informe pericial de documentología forense EXP-004",
+        "tipo_documento": "dictamen",
+        "tipo_peritaje": "documentologia_forense",
+        "idioma": "es",
+        "fecha": "2026-06-12T16:00:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_12.txt",
+        "numero_dictamen": "PER-004-A"
+      }
+    ]
   }
 ]

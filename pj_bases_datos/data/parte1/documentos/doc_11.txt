@@ -1,0 +1,22 @@
+REGISTRO DE CADENA DE CUSTODIA EXP-004
+Simulación académica — cierre: 11 de junio de 2026, 12:00, Manizales.
+
+1. Identificación y propósito
+
+Este registro reúne los cambios de custodia de dos documentos físicos del expediente EXP-004, abierto el 10 de junio de 2026. El documento cuestionado EV-004-A está asociado a la carpeta rígida EMB-004-A y al precinto SELLO-98701. El documento de referencia EV-004-B está asociado a la carpeta rígida EMB-004-B y al precinto SELLO-98702. Cada hoja tiene un historial separado. Felipe Moreno, investigador FUNC-004-03, figura como recolector y custodio inicial de los dos elementos. El registro corresponde a una simulación para evaluar integridad relacional y recuperación de información, no a una actuación judicial real.
+
+2. Ingreso al almacén
+
+El 10 de junio, a las 11:00, Felipe Moreno entregó EV-004-A a Daniela Ruiz, custodia FUNC-004-02. La transferencia se registró como ingreso al almacén, utilizando EMB-004-A. El precinto SELLO-98701 no presentaba alteraciones visibles. A las 11:10 del mismo día, el investigador entregó EV-004-B a Daniela Ruiz con EMB-004-B y precinto SELLO-98702, también registrado como íntegro. A partir de esas dos recepciones, Daniela Ruiz asumió la custodia de cada documento. Los movimientos quedaron asociados a sus respectivos códigos de evidencia y no a una carpeta genérica compartida.
+
+3. Entrega para revisión pericial
+
+El 11 de junio, a las 08:30, Daniela Ruiz entregó EV-004-A al perito Alejandro Nieto, FUNC-004-01, para revisión documental y fotográfica. Diez minutos después, a las 08:40, entregó EV-004-B al mismo perito. Las dos carpetas mantuvieron sus precintos originales, registrados como íntegros. El alcance previsto era una comparación de los registros visuales disponibles, sin apertura de los embalajes. El especialista recibió los elementos bajo custodia, aunque el examen se realizó a partir de las fotografías y de la información consignada en el acta. No se documentó extracción de hojas, toma de muestras ni modificación de los soportes.
+
+4. Retorno al almacén
+
+A las 11:30 del 11 de junio Alejandro Nieto devolvió EV-004-A a Daniela Ruiz, con EMB-004-A y SELLO-98701. A las 11:40 devolvió EV-004-B a la misma custodia, con EMB-004-B y SELLO-98702. En ambas devoluciones se registró la condición íntegra del precinto y la ausencia de alteraciones visibles. No se registraron nuevos embalajes. Al cierre de las 12:00, Daniela Ruiz era la custodia vigente de las dos evidencias y no existían transferencias posteriores en este registro simulado.
+
+5. Interpretación de la trazabilidad
+
+La continuidad de los movimientos permite conocer quién entregó y recibió cada documento en los momentos registrados. El custodio que entrega en una operación coincide con quien recibió la evidencia anteriormente, o con el custodio inicial cuando se trata del primer movimiento. Esta continuidad respalda el seguimiento administrativo del elemento, pero no certifica la autenticidad de su contenido ni la identidad de quien realizó la firma gráfica. El análisis de esas cuestiones corresponde al dictamen especializado. Las observaciones sobre el estado del precinto se refieren únicamente a su apariencia registrada durante las transferencias, no a una comprobación independiente de todos los hechos del expediente.

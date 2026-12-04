@@ -1,0 +1,22 @@
+INFORME PERICIAL DE DOCUMENTOLOGÍA FORENSE EXP-004
+Dictamen PER-004-A — 12 de junio de 2026, 16:00, Manizales.
+
+1. Objeto del examen
+
+Alejandro Nieto, perito FUNC-004-01, presenta este informe académico sobre los elementos EV-004-A y EV-004-B del expediente EXP-004. La solicitud se relaciona con una presunta falsificación de un documento administrativo. El objeto cuestionado corresponde a una hoja impresa con una firma gráfica ficticia en tinta azul; el segundo corresponde a una hoja de referencia administrativa igualmente simulada. El propósito del examen fue describir sus semejanzas y diferencias observables y establecer los límites de las inferencias que pueden realizarse a partir de los registros existentes. No se solicitó una identificación concluyente de una persona mediante la imagen de una firma.
+
+2. Material disponible y metodología
+
+Se revisaron el acta de inspección doc_10, el registro de custodia doc_11 y las representaciones fotográficas img_15 e img_16. El examen consistió en comparar visualmente la distribución del texto impreso y las características gráficas aparentes de las firmas. Los elementos físicos permanecieron dentro de sus carpetas rígidas, por lo que no se realizó un examen directo de las hojas. Tampoco se efectuaron ensayos instrumentales, análisis químicos de tintas, pruebas de presión o estudios del soporte. La metodología se limita a una evaluación descriptiva de las imágenes y de la información documental. Las firmas fueron diseñadas para esta simulación y no proceden de personas reales.
+
+3. Observaciones técnicas
+
+En el documento cuestionado EV-004-A se registraron diferencias visuales de alineación entre algunas líneas del texto impreso. En la comparación de las firmas gráficas se observaron variaciones aparentes de inclinación y continuidad del trazo. El documento EV-004-B ofrece un punto de referencia para describir esas diferencias, pero no integra un conjunto suficiente de muestras indubitadas. Las variaciones pueden estar relacionadas con múltiples circunstancias y la información disponible no permite establecer una causa específica. La apariencia de una firma en una fotografía tampoco permite valorar directamente la presión aplicada sobre el papel ni la composición de la tinta.
+
+4. Relación con la custodia y limitaciones
+
+El registro de custodia señala que el 11 de junio, a las 11:30, EV-004-A fue devuelta a Daniela Ruiz con el precinto SELLO-98701 íntegro, y que a las 11:40 EV-004-B regresó con SELLO-98702 igualmente íntegro. No se abrieron las carpetas durante la revisión. La continuidad de las transferencias permite relacionar los registros con los elementos conservados, pero no resuelve la falta de muestras de referencia suficientes ni las limitaciones de una comparación fotográfica. Tampoco demuestra que el contenido del documento sea verdadero o falso. Los datos disponibles no permiten establecer cuándo se originaron las diferencias observadas.
+
+5. Conclusiones y recomendaciones
+
+Las diferencias visuales descritas justifican considerar una revisión complementaria dentro del escenario académico. Sin embargo, el dictamen PER-004-A no permite determinar la autenticidad del documento, confirmar una falsificación ni atribuir la autoría de las firmas. Para ampliar el análisis se requeriría un conjunto suficiente de muestras indubitadas y, según el alcance autorizado, un examen directo del soporte y de los trazos. Se recomienda conservar las dos evidencias y sus registros de custodia de forma independiente. Este informe no tiene valor probatorio real; su finalidad es proporcionar contenido coherente para evaluar consultas relacionales, vectoriales e híbridas en un prototipo de gestión de evidencias.

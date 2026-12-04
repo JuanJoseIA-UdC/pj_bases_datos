@@ -251,5 +251,77 @@
     "fecha_captura": "2026-05-12T09:47:00-05:00",
     "numero_dictamen": null,
     "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_15",
+    "id_doc_ref": "doc_12",
+    "codigo_expediente": "EXP-004",
+    "codigo_evidencia": "EV-004-A",
+    "ruta_archivo": "imagenes/img_15.jpg",
+    "descripcion": "Hoja simulada de documento administrativo cuestionado con bloques gráficos de texto, diferencias aparentes de alineación y trazo abstracto azul; incluye marcador EV-004-A.",
+    "etiquetas": [
+      "documento",
+      "firma",
+      "tinta_azul",
+      "documentologia"
+    ],
+    "tipo_encuadre": "general",
+    "fecha_captura": "2026-06-10T09:12:00-05:00",
+    "numero_dictamen": "PER-004-A",
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_16",
+    "id_doc_ref": "doc_12",
+    "codigo_expediente": "EXP-004",
+    "codigo_evidencia": "EV-004-B",
+    "ruta_archivo": "imagenes/img_16.jpg",
+    "descripcion": "Hoja de referencia administrativa simulada con bloques gráficos de texto y trazo abstracto azul; marcador EV-004-B y aviso de uso académico.",
+    "etiquetas": [
+      "documento",
+      "referencia",
+      "firma",
+      "tinta_azul"
+    ],
+    "tipo_encuadre": "general",
+    "fecha_captura": "2026-06-10T09:27:00-05:00",
+    "numero_dictamen": "PER-004-A",
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_17",
+    "id_doc_ref": "doc_11",
+    "codigo_expediente": "EXP-004",
+    "codigo_evidencia": "EV-004-A",
+    "ruta_archivo": "imagenes/img_17.jpg",
+    "descripcion": "Carpeta rígida de cartón kraft cerrada con cinta roja, representación de EMB-004-A y del precinto SELLO-98701; el número no es visible.",
+    "etiquetas": [
+      "embalaje",
+      "carpeta",
+      "precinto",
+      "documento"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-06-10T09:37:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_18",
+    "id_doc_ref": "doc_11",
+    "codigo_expediente": "EXP-004",
+    "codigo_evidencia": "EV-004-B",
+    "ruta_archivo": "imagenes/img_18.jpg",
+    "descripcion": "Carpeta rígida azul cerrada con cinta roja, representación de EMB-004-B y del precinto SELLO-98702; el número no es visible.",
+    "etiquetas": [
+      "embalaje",
+      "carpeta",
+      "precinto",
+      "referencia"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-06-10T09:47:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
   }
 ]

@@ -1,0 +1,20 @@
+ACTA DE INSPECCIÓN Y RECOLECCIÓN EXP-004
+Simulación académica — 10 de junio de 2026, 10:15, Manizales.
+
+1. Antecedentes y alcance
+
+El expediente EXP-004 se abrió a las 08:00 del 10 de junio de 2026 para estudiar una presunta falsificación de un documento administrativo dentro de un escenario ficticio. La fiscal asignada es Carolina Silva, identificada como FUNC-004-04. El investigador Felipe Moreno, FUNC-004-03, realizó el registro de campo en un archivo administrativo simulado. La diligencia tuvo como objetivo identificar y conservar dos hojas de papel de interés para un examen documentológico posterior. No se estableció la existencia de un delito ni se identificó a un posible autor. Los objetos, funcionarios y registros descritos se crearon exclusivamente para el proyecto académico.
+
+2. Identificación de los elementos
+
+A las 09:10 se registró el elemento EV-004-A sobre la mesa del archivo administrativo simulado. Consiste en una hoja de documento administrativo cuestionado con texto impreso y una firma gráfica ficticia en tinta azul. En la observación inicial se advirtieron diferencias aparentes en la alineación de algunas líneas de texto. La descripción se limitó a características visibles y no se interpretó como prueba de una alteración. La fotografía img_15 corresponde a la vista general de esta hoja. El registro no reproduce identificaciones personales, sellos oficiales ni firmas de personas reales.
+
+A las 09:25 se registró EV-004-B en una carpeta de referencia del mismo archivo simulado. Es una hoja administrativa de referencia que contiene texto impreso y una firma gráfica ficticia en tinta azul. La imagen img_16 representa este segundo documento. Su condición de referencia responde únicamente a la organización del ejercicio; no constituye una muestra indubitada de una persona identificada. Se asignó un código independiente porque no es una submuestra del documento cuestionado.
+
+3. Conservación y embalaje
+
+Felipe Moreno quedó registrado como recolector y custodio inicial de ambas evidencias. EV-004-A fue conservada en la carpeta rígida EMB-004-A, sellada a las 09:35 con el precinto SELLO-98701. EV-004-B fue conservada separadamente en la carpeta rígida EMB-004-B, sellada a las 09:45 con el precinto SELLO-98702. Ambos precintos se registraron como íntegros al finalizar la diligencia. Las imágenes img_17 e img_18 representan respectivamente las dos carpetas selladas. Las referencias fotográficas son ilustrativas y no reemplazan los datos alfanuméricos del inventario.
+
+4. Cierre y remisión
+
+El acta se cerró a las 10:15. Se dejó constancia de que el examen especializado quedaba pendiente y que las hojas debían conservarse individualmente, sin incorporar anotaciones sobre sus superficies. Se solicitó remitir los registros al almacén para documentar cada cambio de custodio. Cualquier conclusión posterior debía distinguir las observaciones visuales de una determinación de autenticidad. La información de este documento permite vincular el origen de cada evidencia con su embalaje y con los registros de custodia que se producirán posteriormente. La separación de los dos elementos evita atribuir al documento de referencia características observadas solamente en el documento cuestionado. Ninguna observación realizada durante la inspección permite por sí sola identificar al autor de una firma.
