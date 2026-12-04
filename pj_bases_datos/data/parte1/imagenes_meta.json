@@ -179,5 +179,77 @@
     "fecha_captura": "2026-04-07T10:37:00-05:00",
     "numero_dictamen": "PER-002-A",
     "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_11",
+    "id_doc_ref": "doc_07",
+    "codigo_expediente": "EXP-003",
+    "codigo_evidencia": "EV-003-A",
+    "ruta_archivo": "imagenes/img_11.jpg",
+    "descripcion": "Dos fragmentos de plástico rojo translúcido con bordes irregulares sobre fondo gris; compatibles visualmente con una carcasa de luz automotriz.",
+    "etiquetas": [
+      "plastico",
+      "rojo",
+      "fragmentos",
+      "automotriz"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-05-12T09:12:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_12",
+    "id_doc_ref": "doc_07",
+    "codigo_expediente": "EXP-003",
+    "codigo_evidencia": "EV-003-B",
+    "ruta_archivo": "imagenes/img_12.jpg",
+    "descripcion": "Escamas de pintura azul de apariencia metálica sobre soporte blanco, representadas en acercamiento; no permiten establecer su composición ni procedencia.",
+    "etiquetas": [
+      "pintura",
+      "azul",
+      "escamas",
+      "macro"
+    ],
+    "tipo_encuadre": "macro",
+    "fecha_captura": "2026-05-12T09:27:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_13",
+    "id_doc_ref": "doc_08",
+    "codigo_expediente": "EXP-003",
+    "codigo_evidencia": "EV-003-A",
+    "ruta_archivo": "imagenes/img_13.jpg",
+    "descripcion": "Caja rígida de cartón cerrada con cinta roja, representación del embalaje EMB-003-A y del precinto SELLO-98601 registrado en el escenario ficticio; el número no es visible.",
+    "etiquetas": [
+      "embalaje",
+      "caja",
+      "precinto",
+      "plastico"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-05-12T09:37:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_14",
+    "id_doc_ref": "doc_08",
+    "codigo_expediente": "EXP-003",
+    "codigo_evidencia": "EV-003-B",
+    "ruta_archivo": "imagenes/img_14.jpg",
+    "descripcion": "Sobre de papel kraft cerrado con cinta transparente, representación del embalaje EMB-003-B y del precinto SELLO-98602 registrado en el escenario ficticio; el número no es visible.",
+    "etiquetas": [
+      "embalaje",
+      "sobre",
+      "precinto",
+      "pintura"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-05-12T09:47:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
   }
 ]

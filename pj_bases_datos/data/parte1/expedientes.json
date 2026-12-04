@@ -377,5 +377,205 @@
         "numero_dictamen": "PER-002-A"
       }
     ]
+  },
+  {
+    "codigo_expediente": "EXP-003",
+    "titulo": "Investigación de accidente de tránsito",
+    "delito_investigado": "Hechos asociados a presunta colisión vehicular",
+    "fecha_apertura": "2026-05-12T08:00:00-05:00",
+    "estado": "en_peritaje",
+    "ciudad": "Manizales",
+    "funcionario_responsable": {
+      "documento_id": "FUNC-003-01",
+      "nombre": "Sebastián Molina",
+      "cargo": "Perito en accidentología vial"
+    },
+    "fiscal_asignado_id": "FUNC-003-04",
+    "funcionarios": [
+      {
+        "documento_id": "FUNC-003-01",
+        "nombre": "Sebastián Molina",
+        "cargo": "Perito en accidentología vial",
+        "rol": "perito",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-003-01@forense.example"
+      },
+      {
+        "documento_id": "FUNC-003-02",
+        "nombre": "Natalia Herrera",
+        "cargo": "Custodia de almacén",
+        "rol": "custodio",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-003-02@forense.example"
+      },
+      {
+        "documento_id": "FUNC-003-03",
+        "nombre": "Julián Castro",
+        "cargo": "Investigador de campo",
+        "rol": "investigador",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-003-03@forense.example"
+      },
+      {
+        "documento_id": "FUNC-003-04",
+        "nombre": "Mariana Vega",
+        "cargo": "Fiscal asignada",
+        "rol": "fiscal",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-003-04@forense.example"
+      }
+    ],
+    "evidencias": [
+      {
+        "codigo_evidencia": "EV-003-A",
+        "tipo": "fragmentos_plastico",
+        "descripcion": "Dos fragmentos de plástico rojo translúcido con bordes irregulares, compatibles visualmente con una carcasa de luz automotriz.",
+        "lugar_fijacion": "Calzada, junto al borde de la zona de inspección",
+        "fecha_hora_hallazgo": "2026-05-12T09:10:00-05:00",
+        "estado": "en_custodia",
+        "recolector_id": "FUNC-003-03",
+        "custodio_inicial_id": "FUNC-003-03",
+        "evidencia_padre_id": null,
+        "embalaje": {
+          "codigo_embalaje": "EMB-003-A",
+          "numero_sello": "SELLO-98601",
+          "tipo_contenedor": "Caja rígida de protección",
+          "estado_precinto": "integro",
+          "fecha_sellado": "2026-05-12T09:35:00-05:00"
+        },
+        "transferencias_custodia": [
+          {
+            "embalaje_id": "EMB-003-A",
+            "fecha_hora": "2026-05-12T11:00:00-05:00",
+            "entrega_funcionario_id": "FUNC-003-03",
+            "recibe_funcionario_id": "FUNC-003-02",
+            "motivo": "Ingreso al almacén",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-003-A",
+            "fecha_hora": "2026-05-13T08:30:00-05:00",
+            "entrega_funcionario_id": "FUNC-003-02",
+            "recibe_funcionario_id": "FUNC-003-01",
+            "motivo": "Entrega para revisión documental y fotográfica",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-003-A",
+            "fecha_hora": "2026-05-13T11:30:00-05:00",
+            "entrega_funcionario_id": "FUNC-003-01",
+            "recibe_funcionario_id": "FUNC-003-02",
+            "motivo": "Retorno al almacén sin apertura del embalaje",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          }
+        ]
+      },
+      {
+        "codigo_evidencia": "EV-003-B",
+        "tipo": "muestra_pintura",
+        "descripcion": "Una muestra de pequeñas escamas de pintura azul sobre soporte de conservación, sin origen vehicular individualizado.",
+        "lugar_fijacion": "Calzada, sector próximo al punto de contacto señalado",
+        "fecha_hora_hallazgo": "2026-05-12T09:25:00-05:00",
+        "estado": "en_custodia",
+        "recolector_id": "FUNC-003-03",
+        "custodio_inicial_id": "FUNC-003-03",
+        "evidencia_padre_id": null,
+        "embalaje": {
+          "codigo_embalaje": "EMB-003-B",
+          "numero_sello": "SELLO-98602",
+          "tipo_contenedor": "Sobre de papel sellado",
+          "estado_precinto": "integro",
+          "fecha_sellado": "2026-05-12T09:45:00-05:00"
+        },
+        "transferencias_custodia": [
+          {
+            "embalaje_id": "EMB-003-B",
+            "fecha_hora": "2026-05-12T11:10:00-05:00",
+            "entrega_funcionario_id": "FUNC-003-03",
+            "recibe_funcionario_id": "FUNC-003-02",
+            "motivo": "Ingreso al almacén",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-003-B",
+            "fecha_hora": "2026-05-13T08:40:00-05:00",
+            "entrega_funcionario_id": "FUNC-003-02",
+            "recibe_funcionario_id": "FUNC-003-01",
+            "motivo": "Entrega para revisión documental y fotográfica",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-003-B",
+            "fecha_hora": "2026-05-13T11:40:00-05:00",
+            "entrega_funcionario_id": "FUNC-003-01",
+            "recibe_funcionario_id": "FUNC-003-02",
+            "motivo": "Retorno al almacén sin apertura del embalaje",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          }
+        ]
+      }
+    ],
+    "peritajes": [
+      {
+        "numero_dictamen": "PER-003-A",
+        "perito_id": "FUNC-003-01",
+        "disciplina": "accidentologia_vial",
+        "metodologia_aplicada": "Revisión documental y fotográfica de características macroscópicas de ambas evidencias, sin apertura de embalajes ni ensayos instrumentales.",
+        "analisis_tecnico": "Los fragmentos rojos presentan translucidez y bordes irregulares; las escamas azules presentan coloración visual semejante entre sí. No hay muestras de referencia de vehículos ni ensayos de composición.",
+        "conclusiones": "Los registros permiten describir los materiales y su posible asociación general con componentes automotrices, pero no identificar un vehículo específico, reconstruir la colisión ni atribuir responsabilidad.",
+        "fecha_emision": "2026-05-14T16:00:00-05:00",
+        "evidencias_analizadas": [
+          "EV-003-A",
+          "EV-003-B"
+        ]
+      }
+    ],
+    "documentos": [
+      {
+        "id_doc_ref": "doc_07",
+        "titulo": "Acta de inspección y recolección EXP-003",
+        "tipo_documento": "acta_inspeccion",
+        "tipo_peritaje": null,
+        "idioma": "es",
+        "fecha": "2026-05-12T10:15:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_07.txt",
+        "numero_dictamen": null
+      },
+      {
+        "id_doc_ref": "doc_08",
+        "titulo": "Registro de cadena de custodia EXP-003",
+        "tipo_documento": "acta_custodia",
+        "tipo_peritaje": null,
+        "idioma": "es",
+        "fecha": "2026-05-13T12:00:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_08.txt",
+        "numero_dictamen": null
+      },
+      {
+        "id_doc_ref": "doc_09",
+        "titulo": "Informe pericial de accidentología vial EXP-003",
+        "tipo_documento": "dictamen",
+        "tipo_peritaje": "accidentologia_vial",
+        "idioma": "es",
+        "fecha": "2026-05-14T16:00:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_09.txt",
+        "numero_dictamen": "PER-003-A"
+      }
+    ]
   }
 ]
