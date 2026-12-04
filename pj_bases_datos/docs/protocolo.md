@@ -11,7 +11,7 @@ Comparar experimentalmente el desempeño de tres estrategias de fragmentación t
 - **Total de ejecuciones del experimento:** 20 preguntas × 3 estrategias = 60 registros en `consultas` y 60 en `evaluaciones`.
 
 ## 3. Modelos y Representación Vectorial
-- **Embeddings de texto (384 dims):** `intfloat/multilingual-e5-small` (prefijo `"passage: "` para chunks y `"query: "` para preguntas).
+- **Embeddings de texto (384 dims):** `paraphrase-multilingual-MiniLM-L12-v2` (prefijo `"passage: "` para chunks y `"query: "` para preguntas).
 - **Embeddings de imagen / texto-imagen (512 dims):** `CLIP ViT-B/32`.
 - **Métrica de distancia:** Distancia coseno en `pgvector` (`<=>`), con similitud `1 - distancia`.
 

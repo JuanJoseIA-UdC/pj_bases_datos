@@ -8,7 +8,7 @@ Dominio: gestión de expedientes judiciales, cadena de custodia de evidencias fo
 El sistema opera sobre **Neon Serverless PostgreSQL** con la extensión **pgvector** habilitada de forma nativa:
 - **Motor:** PostgreSQL 16 (Neon Cloud — AWS)
 - **Extensión vectorial:** `pgvector` (`VECTOR(384)` para texto y `VECTOR(512)` para imágenes)
-- **Embeddings de texto (español):** `intfloat/multilingual-e5-small` (384 dims, con prefijos `"passage: "` y `"query: "`)
+- **Embeddings de texto (español):** `paraphrase-multilingual-MiniLM-L12-v2` (384 dims)
 - **Embeddings multimodales (imagen / texto-imagen):** `CLIP ViT-B/32` (512 dims)
 - **LLM generador (RAG):** Groq API (`llama-3.1-8b-instant`, `temperature = 0.0`)
 
@@ -18,7 +18,7 @@ El sistema opera sobre **Neon Serverless PostgreSQL** con la extensión **pgvect
 |---|---|
 | `.env.example` | Plantilla de variables de entorno (`DATABASE_URL` y `GROQ_API_KEY`), sin credenciales reales. |
 | `requirements.txt` | Dependencias de Python para carga relacional, embeddings, pipeline RAG y evaluación RAGAS. |
-| `sql/schema.sql` | DDL del esquema relacional y vectorial, restricciones, triggers de custodia e integridad y dos índices HNSW coseno. |
+| `sql/schema.sql` | DDL de 15 tablas (incluye `preguntas` con `ground_truth`), restricciones, triggers de custodia e integridad y dos índices HNSW coseno. |
 | `sql/pruebas_schema.sql` | Casos válidos e inválidos con datos ficticios y `ROLLBACK`. |
 | `scripts/validar_entrega.ps1` | Aplicación del esquema y ejecución de pruebas de integridad en Neon desde PowerShell. |
 | `scripts/00_seed_relacional.py` | Carga relacional idempotente en Neon a partir del corpus en `data/`. |
