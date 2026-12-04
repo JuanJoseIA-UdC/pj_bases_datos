@@ -88,5 +88,96 @@
     "fecha_captura": "2026-03-15T09:52:00-05:00",
     "numero_dictamen": null,
     "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_06",
+    "id_doc_ref": "doc_04",
+    "codigo_expediente": "EXP-002",
+    "codigo_evidencia": "EV-002-A",
+    "ruta_archivo": "imagenes/img_06.jpg",
+    "descripcion": "Memoria USB negra sin marca visible sobre superficie gris, junto a una escala. Representa el dispositivo de 32 GB según el acta simulada.",
+    "etiquetas": [
+      "usb",
+      "memoria",
+      "digital",
+      "detalle"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-04-06T09:12:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_07",
+    "id_doc_ref": "doc_04",
+    "codigo_expediente": "EXP-002",
+    "codigo_evidencia": "EV-002-B",
+    "ruta_archivo": "imagenes/img_07.jpg",
+    "descripcion": "Computador portátil gris con tapa abierta y pantalla negra sobre escritorio de madera. Representa el equipo registrado como apagado, sin análisis de contenido.",
+    "etiquetas": [
+      "portatil",
+      "computador",
+      "digital",
+      "general"
+    ],
+    "tipo_encuadre": "general",
+    "fecha_captura": "2026-04-06T09:22:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_08",
+    "id_doc_ref": "doc_04",
+    "codigo_expediente": "EXP-002",
+    "codigo_evidencia": "EV-002-A",
+    "ruta_archivo": "imagenes/img_08.jpg",
+    "descripcion": "Memoria USB negra dentro de una bolsa con cierre rojo, representación del embalaje antiestático EMB-002-A con precinto SELLO-98501 según el acta, antes de su apertura autorizada.",
+    "etiquetas": [
+      "usb",
+      "embalaje",
+      "bolsa",
+      "antiestatica",
+      "precinto"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-04-06T09:27:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_09",
+    "id_doc_ref": "doc_06",
+    "codigo_expediente": "EXP-002",
+    "codigo_evidencia": "EV-002-C",
+    "ruta_archivo": "imagenes/img_09.jpg",
+    "descripcion": "Unidad SSD externa gris oscura con puerto USB-C, representación del soporte de la copia digital usb_exp002.dd. La imagen no demuestra el contenido almacenado.",
+    "etiquetas": [
+      "ssd",
+      "copia_forense",
+      "digital",
+      "almacenamiento"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-04-07T10:20:00-05:00",
+    "numero_dictamen": "PER-002-A",
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_10",
+    "id_doc_ref": "doc_05",
+    "codigo_expediente": "EXP-002",
+    "codigo_evidencia": "EV-002-C",
+    "ruta_archivo": "imagenes/img_10.jpg",
+    "descripcion": "Estuche rígido negro cerrado con pestillos, representación del embalaje EMB-002-C y del precinto SELLO-98503 registrado en el escenario ficticio. El precinto no es visible en la imagen.",
+    "etiquetas": [
+      "ssd",
+      "embalaje",
+      "estuche",
+      "precinto"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-04-07T10:37:00-05:00",
+    "numero_dictamen": "PER-002-A",
+    "origen": "imagen_sintetica_academica"
   }
 ]

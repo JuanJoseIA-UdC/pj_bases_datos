@@ -177,5 +177,205 @@
         "numero_dictamen": "PER-001-A"
       }
     ]
+  },
+  {
+    "codigo_expediente": "EXP-002",
+    "titulo": "Presunto acceso no autorizado a información administrativa",
+    "delito_investigado": "Presunto acceso no autorizado a información",
+    "fecha_apertura": "2026-04-06T08:00:00-05:00",
+    "estado": "en_peritaje",
+    "ciudad": "Manizales",
+    "funcionario_responsable": {
+      "documento_id": "FUNC-002-01",
+      "nombre": "Daniel Pardo",
+      "cargo": "Perito en informática forense"
+    },
+    "fiscal_asignado_id": "FUNC-002-04",
+    "funcionarios": [
+      {
+        "documento_id": "FUNC-002-01",
+        "nombre": "Daniel Pardo",
+        "cargo": "Perito en informática forense",
+        "rol": "perito",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-002-01@forense.example"
+      },
+      {
+        "documento_id": "FUNC-002-02",
+        "nombre": "Camila Torres",
+        "cargo": "Custodia de almacén",
+        "rol": "custodio",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-002-02@forense.example"
+      },
+      {
+        "documento_id": "FUNC-002-03",
+        "nombre": "Mateo Vargas",
+        "cargo": "Investigador de campo",
+        "rol": "investigador",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-002-03@forense.example"
+      },
+      {
+        "documento_id": "FUNC-002-04",
+        "nombre": "Isabel Lozano",
+        "cargo": "Fiscal asignada",
+        "rol": "fiscal",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-002-04@forense.example"
+      }
+    ],
+    "evidencias": [
+      {
+        "codigo_evidencia": "EV-002-A",
+        "tipo": "dispositivo_usb",
+        "descripcion": "Memoria USB negra de 32 GB, sin marca visible, fuente original de la copia digital simulada.",
+        "lugar_fijacion": "Escritorio de oficina, bandeja superior",
+        "fecha_hora_hallazgo": "2026-04-06T09:10:00-05:00",
+        "estado": "en_peritaje",
+        "recolector_id": "FUNC-002-03",
+        "custodio_inicial_id": "FUNC-002-03",
+        "evidencia_padre_id": null,
+        "embalaje": {
+          "codigo_embalaje": "EMB-002-A",
+          "numero_sello": "SELLO-98501",
+          "tipo_contenedor": "Bolsa antiestática sellada",
+          "estado_precinto": "abierto_autorizado",
+          "fecha_sellado": "2026-04-06T09:25:00-05:00"
+        },
+        "transferencias_custodia": [
+          {
+            "embalaje_id": "EMB-002-A",
+            "fecha_hora": "2026-04-06T10:30:00-05:00",
+            "entrega_funcionario_id": "FUNC-002-03",
+            "recibe_funcionario_id": "FUNC-002-02",
+            "motivo": "Ingreso al almacén",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Precinto íntegro al recibir."
+          },
+          {
+            "embalaje_id": "EMB-002-A",
+            "fecha_hora": "2026-04-07T08:30:00-05:00",
+            "entrega_funcionario_id": "FUNC-002-02",
+            "recibe_funcionario_id": "FUNC-002-01",
+            "motivo": "Entrega para adquisición forense",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Precinto íntegro al recibir; apertura documentada a las 08:45."
+          }
+        ]
+      },
+      {
+        "codigo_evidencia": "EV-002-B",
+        "tipo": "computador_portatil",
+        "descripcion": "Computador portátil gris, apagado, sin examen de contenido en este dictamen.",
+        "lugar_fijacion": "Escritorio de oficina, extremo derecho",
+        "fecha_hora_hallazgo": "2026-04-06T09:20:00-05:00",
+        "estado": "en_custodia",
+        "recolector_id": "FUNC-002-03",
+        "custodio_inicial_id": "FUNC-002-03",
+        "evidencia_padre_id": null,
+        "embalaje": {
+          "codigo_embalaje": "EMB-002-B",
+          "numero_sello": "SELLO-98502",
+          "tipo_contenedor": "Caja rígida de protección",
+          "estado_precinto": "integro",
+          "fecha_sellado": "2026-04-06T09:40:00-05:00"
+        },
+        "transferencias_custodia": [
+          {
+            "embalaje_id": "EMB-002-B",
+            "fecha_hora": "2026-04-06T10:40:00-05:00",
+            "entrega_funcionario_id": "FUNC-002-03",
+            "recibe_funcionario_id": "FUNC-002-02",
+            "motivo": "Ingreso al almacén",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Precinto íntegro; equipo sin análisis."
+          }
+        ]
+      },
+      {
+        "codigo_evidencia": "EV-002-C",
+        "tipo": "imagen_forense_digital",
+        "descripcion": "Copia bit a bit simulada de EV-002-A conservada en unidad SSD externa; archivo usb_exp002.dd.",
+        "lugar_fijacion": "Laboratorio académico simulado, estación de adquisición",
+        "fecha_hora_hallazgo": "2026-04-07T10:15:00-05:00",
+        "estado": "en_custodia",
+        "recolector_id": "FUNC-002-01",
+        "custodio_inicial_id": "FUNC-002-01",
+        "evidencia_padre_id": "EV-002-A",
+        "embalaje": {
+          "codigo_embalaje": "EMB-002-C",
+          "numero_sello": "SELLO-98503",
+          "tipo_contenedor": "Estuche rígido para SSD sellado",
+          "estado_precinto": "integro",
+          "fecha_sellado": "2026-04-07T10:35:00-05:00"
+        },
+        "transferencias_custodia": [
+          {
+            "embalaje_id": "EMB-002-C",
+            "fecha_hora": "2026-04-07T11:00:00-05:00",
+            "entrega_funcionario_id": "FUNC-002-01",
+            "recibe_funcionario_id": "FUNC-002-02",
+            "motivo": "Entrega de soporte con copia maestra",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Precinto íntegro; registro de hash incorporado al dictamen."
+          }
+        ]
+      }
+    ],
+    "peritajes": [
+      {
+        "numero_dictamen": "PER-002-A",
+        "perito_id": "FUNC-002-01",
+        "disciplina": "informatica_forense",
+        "metodologia_aplicada": "Adquisición bit a bit simulada de la memoria USB con protección de escritura y comparación SHA-256; revisión de una copia de trabajo.",
+        "analisis_tecnico": "Valores SHA-256 ilustrativos coincidentes para la fuente y la copia maestra: 461616388b19af61e8f6d6a20c1879dfecfe887fa393d584d787ac1524113e1f. Se registran nombres de archivos administrativos ficticios sin atribución de autoría.",
+        "conclusiones": "La coincidencia de los hashes en el escenario simulado respalda la integridad de la copia, no demuestra autoría ni acceso no autorizado. El portátil no se examinó.",
+        "fecha_emision": "2026-04-08T16:00:00-05:00",
+        "evidencias_analizadas": [
+          "EV-002-A",
+          "EV-002-C"
+        ]
+      }
+    ],
+    "documentos": [
+      {
+        "id_doc_ref": "doc_04",
+        "titulo": "Acta de inspección y recolección EXP-002",
+        "tipo_documento": "acta_inspeccion",
+        "tipo_peritaje": null,
+        "idioma": "es",
+        "fecha": "2026-04-06T10:00:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_04.txt",
+        "numero_dictamen": null
+      },
+      {
+        "id_doc_ref": "doc_05",
+        "titulo": "Registro de cadena de custodia EXP-002",
+        "tipo_documento": "acta_custodia",
+        "tipo_peritaje": null,
+        "idioma": "es",
+        "fecha": "2026-04-07T12:00:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_05.txt",
+        "numero_dictamen": null
+      },
+      {
+        "id_doc_ref": "doc_06",
+        "titulo": "Informe pericial de informática forense EXP-002",
+        "tipo_documento": "dictamen",
+        "tipo_peritaje": "informatica_forense",
+        "idioma": "es",
+        "fecha": "2026-04-08T16:00:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_06.txt",
+        "numero_dictamen": "PER-002-A"
+      }
+    ]
   }
 ]

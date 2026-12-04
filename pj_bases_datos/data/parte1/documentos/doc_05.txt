@@ -1,0 +1,25 @@
+REGISTRO DE CADENA DE CUSTODIA EXP-002
+Material ficticio de uso académico. No corresponde a una investigación real.
+Fecha de emisión: 7 de abril de 2026, 12:00 (UTC-05:00).
+
+1. Objeto del registro
+
+El presente registro reúne los movimientos de custodia documentados para el expediente EXP-002 durante los días 6 y 7 de abril de 2026. Su propósito es identificar al responsable de cada elemento en los distintos momentos del ejercicio y permitir la consulta del historial sin modificar las entregas anteriores. Se distinguen los dispositivos recogidos en la oficina de la copia digital que se incorpora posteriormente en el laboratorio. Todas las horas corresponden a la zona UTC-05:00 y todos los códigos pertenecen a un escenario ficticio. Mateo Vargas, FUNC-002-03, figura como recolector inicial de los dos dispositivos originales.
+
+2. Ingreso de los dispositivos al almacén
+
+El 6 de abril a las 10:30, Mateo Vargas entregó la memoria USB EV-002-A a Camila Torres, FUNC-002-02, responsable de la custodia de almacén. El elemento se recibió dentro de la bolsa antiestática EMB-002-A, con precinto SELLO-98501, sin alteraciones visibles. La entrega cambió el responsable de custodia, pero no la identidad del dispositivo ni el código asignado en la inspección.
+
+A las 10:40 del mismo día, Mateo Vargas entregó el computador portátil EV-002-B a Camila Torres. El equipo se encontraba en la caja rígida EMB-002-B, con precinto SELLO-98502, registrado como íntegro. El portátil quedó en almacén sin que se programara su apertura dentro del dictamen PER-002-A. La existencia de dos embalajes independientes permite reconstruir cada historial por separado y evita atribuir a un dispositivo los movimientos efectuados sobre el otro.
+
+3. Traslado para revisión y evidencia derivada
+
+El 7 de abril a las 08:30, Camila Torres entregó EV-002-A al perito Daniel Pardo, FUNC-002-01, para la adquisición forense simulada. Al recibirlo, el precinto SELLO-98501 se encontraba íntegro. A las 08:45 se consignó una apertura autorizada en las observaciones de la entrega, por lo que la condición del embalaje durante la recepción no debe confundirse con su estado posterior. Al cierre de este registro la memoria original continuaba bajo custodia del perito; no se registró una devolución al almacén ni un nuevo precinto para la fuente.
+
+A las 10:15 se registró la evidencia derivada EV-002-C, correspondiente a la imagen forense digital simulada de EV-002-A, conservada en una unidad SSD externa. Daniel Pardo asumió su custodia inicial. El soporte de almacenamiento fue registrado a las 10:35 en el estuche rígido EMB-002-C, con precinto SELLO-98503. Las imágenes img_09 e img_10 representan la unidad de almacenamiento y su estuche, respectivamente. La copia deriva de la memoria USB, no del computador portátil.
+
+A las 11:00 Daniel Pardo entregó EV-002-C a Camila Torres. El precinto del estuche se registró como íntegro. El dictamen técnico conserva la referencia al valor de verificación de integridad de la copia. La entrega del soporte derivado no implica una entrega de la fuente original, pues sus cadenas de custodia son independientes.
+
+4. Estado al cierre
+
+A las 12:00 del 7 de abril, Daniel Pardo era el custodio vigente de EV-002-A, mientras Camila Torres custodiaba EV-002-B y EV-002-C. El registro consigna cuatro transferencias y una apertura autorizada documentada como observación. La continuidad de los responsables y la identificación de los embalajes son aspectos de trazabilidad; por sí solos no demuestran la autoría del supuesto acceso. Cualquier nueva entrega deberá incorporarse como un evento posterior, sin reemplazar este historial.

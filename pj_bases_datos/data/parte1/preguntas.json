@@ -12,5 +12,19 @@
     "tipo_consulta": "multiparafo",
     "texto_pregunta": "¿Cómo se desarrolló la cadena de custodia de la huella latente EV-001-A el 15 de marzo de 2026 y por qué, a pesar de conservarse íntegro su precinto, el dictamen PER-001-A no permitió identificar a una persona ni atribuirle participación en el hecho?",
     "ground_truth": "Andrés Salazar, recolector y custodio inicial, entregó EV-001-A a Laura Méndez a las 11:00. A las 13:00 Laura Méndez la entregó a Carlos Ramírez para una revisión lofoscópica no invasiva, y a las 14:30 el perito la devolvió a Laura Méndez, custodia vigente al cierre. Se mantuvo el embalaje EMB-001-A con precinto SELLO-98421 sin alteraciones visibles. El examen se limitó a documentos y a la fotografía, sin abrir el embalaje; la imagen presentaba crestas parciales, zonas borrosas y discontinuidades, y no había una muestra de referencia para comparar. La integridad registrada del precinto no resuelve esas limitaciones, por lo que no fue posible establecer identidad ni atribuir participación en el hecho."
+  },
+  {
+    "id_pregunta": 3,
+    "codigo_expediente": "EXP-002",
+    "tipo_consulta": "hecho_puntual",
+    "texto_pregunta": "¿De qué evidencia original deriva la imagen forense digital EV-002-C del expediente EXP-002?",
+    "ground_truth": "EV-002-C, identificada como usb_exp002.dd, deriva de la memoria USB EV-002-A, no del computador portátil EV-002-B."
+  },
+  {
+    "id_pregunta": 4,
+    "codigo_expediente": "EXP-002",
+    "tipo_consulta": "multiparafo",
+    "texto_pregunta": "¿Quiénes quedaron a cargo de la memoria USB original y de la copia maestra al cierre del registro del 7 de abril de 2026, y qué permite concluir la coincidencia de los hashes SHA-256 según el dictamen PER-002-A?",
+    "ground_truth": "Daniel Pardo quedó como custodio vigente de la memoria original EV-002-A, recibida a las 08:30 y no devuelta al almacén. Camila Torres recibió la copia maestra EV-002-C a las 11:00, en el estuche EMB-002-C con precinto SELLO-98503 íntegro. La copia deriva de EV-002-A. Los valores SHA-256 ilustrativos de la fuente y la copia coinciden, lo que respalda la integridad de la copia dentro del escenario académico, pero no demuestra autoría ni la existencia de un acceso no autorizado. No se realizó una adquisición real."
   }
 ]
