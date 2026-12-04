@@ -1,0 +1,16 @@
+[
+  {
+    "id_pregunta": 1,
+    "codigo_expediente": "EXP-001",
+    "tipo_consulta": "hecho_puntual",
+    "texto_pregunta": "¿Qué número de sello tenía el embalaje de la huella latente levantada en la vitrina principal del expediente EXP-001?",
+    "ground_truth": "El embalaje EMB-001-A de la evidencia EV-001-A tenía el precinto SELLO-98421."
+  },
+  {
+    "id_pregunta": 2,
+    "codigo_expediente": "EXP-001",
+    "tipo_consulta": "multiparafo",
+    "texto_pregunta": "¿Cómo se desarrolló la cadena de custodia de la huella latente EV-001-A el 15 de marzo de 2026 y por qué, a pesar de conservarse íntegro su precinto, el dictamen PER-001-A no permitió identificar a una persona ni atribuirle participación en el hecho?",
+    "ground_truth": "Andrés Salazar, recolector y custodio inicial, entregó EV-001-A a Laura Méndez a las 11:00. A las 13:00 Laura Méndez la entregó a Carlos Ramírez para una revisión lofoscópica no invasiva, y a las 14:30 el perito la devolvió a Laura Méndez, custodia vigente al cierre. Se mantuvo el embalaje EMB-001-A con precinto SELLO-98421 sin alteraciones visibles. El examen se limitó a documentos y a la fotografía, sin abrir el embalaje; la imagen presentaba crestas parciales, zonas borrosas y discontinuidades, y no había una muestra de referencia para comparar. La integridad registrada del precinto no resuelve esas limitaciones, por lo que no fue posible establecer identidad ni atribuir participación en el hecho."
+  }
+]

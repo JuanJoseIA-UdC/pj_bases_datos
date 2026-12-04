@@ -1,0 +1,92 @@
+[
+  {
+    "id_img_ref": "img_01",
+    "id_doc_ref": "doc_01",
+    "codigo_expediente": "EXP-001",
+    "codigo_evidencia": "EV-001-A",
+    "ruta_archivo": "imagenes/img_01.jpg",
+    "descripcion": "Vista general de la vitrina principal de un comercio simulado, con superficie de vidrio y piso contiguo.",
+    "etiquetas": [
+      "vitrina",
+      "vidrio",
+      "inspeccion",
+      "general"
+    ],
+    "tipo_encuadre": "general",
+    "fecha_captura": "2026-03-15T09:16:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_02",
+    "id_doc_ref": "doc_03",
+    "codigo_expediente": "EXP-001",
+    "codigo_evidencia": "EV-001-A",
+    "ruta_archivo": "imagenes/img_02.jpg",
+    "descripcion": "Detalle de una impresión dactilar latente simulada sobre vidrio, con crestas parciales, zonas borrosas y discontinuidades.",
+    "etiquetas": [
+      "huella",
+      "vidrio",
+      "lofoscopia",
+      "macro"
+    ],
+    "tipo_encuadre": "macro",
+    "fecha_captura": "2026-03-15T09:18:00-05:00",
+    "numero_dictamen": "PER-001-A",
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_03",
+    "id_doc_ref": "doc_01",
+    "codigo_expediente": "EXP-001",
+    "codigo_evidencia": "EV-001-B",
+    "ruta_archivo": "imagenes/img_03.jpg",
+    "descripcion": "Vista de detalle de tres fragmentos de vidrio de borde irregular sobre una superficie clara; el hallazgo simulado se registró en el piso junto a la vitrina.",
+    "etiquetas": [
+      "vidrio",
+      "fragmentos",
+      "inspeccion",
+      "detalle"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-03-15T09:27:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_04",
+    "id_doc_ref": "doc_01",
+    "codigo_expediente": "EXP-001",
+    "codigo_evidencia": "EV-001-A",
+    "ruta_archivo": "imagenes/img_04.jpg",
+    "descripcion": "Sobre de manila cerrado que representa el embalaje EMB-001-A con precinto SELLO-98421, según el registro simulado.",
+    "etiquetas": [
+      "embalaje",
+      "sobre",
+      "precinto",
+      "huella"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-03-15T09:42:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_05",
+    "id_doc_ref": "doc_01",
+    "codigo_expediente": "EXP-001",
+    "codigo_evidencia": "EV-001-B",
+    "ruta_archivo": "imagenes/img_05.jpg",
+    "descripcion": "Caja rígida de protección cerrada que representa el embalaje EMB-001-B con precinto SELLO-98422, según el registro simulado.",
+    "etiquetas": [
+      "embalaje",
+      "caja",
+      "precinto",
+      "vidrio"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-03-15T09:52:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  }
+]

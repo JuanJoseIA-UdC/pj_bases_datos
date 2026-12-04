@@ -1,0 +1,181 @@
+[
+  {
+    "codigo_expediente": "EXP-001",
+    "titulo": "Hurto agravado en establecimiento comercial",
+    "delito_investigado": "Presunto hurto agravado",
+    "fecha_apertura": "2026-03-15T08:00:00-05:00",
+    "estado": "en_peritaje",
+    "ciudad": "Manizales",
+    "funcionario_responsable": {
+      "documento_id": "FUNC-01",
+      "nombre": "Carlos Ramírez",
+      "cargo": "Perito en lofoscopia"
+    },
+    "fiscal_asignado_id": "FUNC-04",
+    "funcionarios": [
+      {
+        "documento_id": "FUNC-01",
+        "nombre": "Carlos Ramírez",
+        "cargo": "Perito en lofoscopia",
+        "rol": "perito",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-01@forense.example"
+      },
+      {
+        "documento_id": "FUNC-02",
+        "nombre": "Laura Méndez",
+        "cargo": "Custodia de almacén",
+        "rol": "custodio",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-02@forense.example"
+      },
+      {
+        "documento_id": "FUNC-03",
+        "nombre": "Andrés Salazar",
+        "cargo": "Investigador de campo",
+        "rol": "investigador",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-03@forense.example"
+      },
+      {
+        "documento_id": "FUNC-04",
+        "nombre": "Valentina Ríos",
+        "cargo": "Fiscal asignada",
+        "rol": "fiscal",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-04@forense.example"
+      }
+    ],
+    "evidencias": [
+      {
+        "codigo_evidencia": "EV-001-A",
+        "tipo": "huella_dactilar",
+        "descripcion": "Impresión latente levantada de la vitrina principal sobre soporte de conservación.",
+        "lugar_fijacion": "Vitrina principal, superficie exterior",
+        "fecha_hora_hallazgo": "2026-03-15T09:15:00-05:00",
+        "estado": "en_custodia",
+        "recolector_id": "FUNC-03",
+        "custodio_inicial_id": "FUNC-03",
+        "evidencia_padre_id": null,
+        "embalaje": {
+          "codigo_embalaje": "EMB-001-A",
+          "numero_sello": "SELLO-98421",
+          "tipo_contenedor": "Sobre de manila sellado",
+          "estado_precinto": "integro",
+          "fecha_sellado": "2026-03-15T09:40:00-05:00"
+        },
+        "transferencias_custodia": [
+          {
+            "embalaje_id": "EMB-001-A",
+            "fecha_hora": "2026-03-15T11:00:00-05:00",
+            "entrega_funcionario_id": "FUNC-03",
+            "recibe_funcionario_id": "FUNC-02",
+            "motivo": "Ingreso al almacén",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Registro ficticio; precinto sin alteraciones visibles."
+          },
+          {
+            "embalaje_id": "EMB-001-A",
+            "fecha_hora": "2026-03-15T13:00:00-05:00",
+            "entrega_funcionario_id": "FUNC-02",
+            "recibe_funcionario_id": "FUNC-01",
+            "motivo": "Entrega para revisión lofoscópica no invasiva",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Registro ficticio; precinto sin alteraciones visibles."
+          },
+          {
+            "embalaje_id": "EMB-001-A",
+            "fecha_hora": "2026-03-15T14:30:00-05:00",
+            "entrega_funcionario_id": "FUNC-01",
+            "recibe_funcionario_id": "FUNC-02",
+            "motivo": "Retorno al almacén tras revisión documental y fotográfica",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Registro ficticio; precinto sin alteraciones visibles."
+          }
+        ]
+      },
+      {
+        "codigo_evidencia": "EV-001-B",
+        "tipo": "fragmentos_vidrio",
+        "descripcion": "Tres fragmentos de vidrio de borde irregular asociados a la vitrina.",
+        "lugar_fijacion": "Piso junto a la vitrina principal",
+        "fecha_hora_hallazgo": "2026-03-15T09:25:00-05:00",
+        "estado": "en_custodia",
+        "recolector_id": "FUNC-03",
+        "custodio_inicial_id": "FUNC-03",
+        "evidencia_padre_id": null,
+        "embalaje": {
+          "codigo_embalaje": "EMB-001-B",
+          "numero_sello": "SELLO-98422",
+          "tipo_contenedor": "Caja rígida de protección",
+          "estado_precinto": "integro",
+          "fecha_sellado": "2026-03-15T09:50:00-05:00"
+        },
+        "transferencias_custodia": [
+          {
+            "embalaje_id": "EMB-001-B",
+            "fecha_hora": "2026-03-15T11:10:00-05:00",
+            "entrega_funcionario_id": "FUNC-03",
+            "recibe_funcionario_id": "FUNC-02",
+            "motivo": "Ingreso al almacén",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Registro ficticio; precinto sin alteraciones visibles."
+          }
+        ]
+      }
+    ],
+    "peritajes": [
+      {
+        "numero_dictamen": "PER-001-A",
+        "perito_id": "FUNC-01",
+        "disciplina": "lofoscopia",
+        "metodologia_aplicada": "Revisión documental y evaluación visual de la fotografía de la impresión latente, sin apertura del embalaje.",
+        "analisis_tecnico": "Se observan crestas parciales, zonas borrosas y discontinuidades. No se dispone de muestra de referencia para comparación.",
+        "conclusiones": "No es posible establecer identidad ni atribuir participación en el hecho. Se recomienda conservar el registro y el soporte para una eventual comparación autorizada.",
+        "fecha_emision": "2026-03-18T16:00:00-05:00",
+        "evidencias_analizadas": [
+          "EV-001-A"
+        ]
+      }
+    ],
+    "documentos": [
+      {
+        "id_doc_ref": "doc_01",
+        "titulo": "Acta de inspección y recolección EXP-001",
+        "tipo_documento": "acta_inspeccion",
+        "tipo_peritaje": null,
+        "idioma": "es",
+        "fecha": "2026-03-15T10:15:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_01.txt",
+        "numero_dictamen": null
+      },
+      {
+        "id_doc_ref": "doc_02",
+        "titulo": "Registro de cadena de custodia EXP-001",
+        "tipo_documento": "acta_custodia",
+        "tipo_peritaje": null,
+        "idioma": "es",
+        "fecha": "2026-03-15T15:00:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_02.txt",
+        "numero_dictamen": null
+      },
+      {
+        "id_doc_ref": "doc_03",
+        "titulo": "Informe pericial lofoscópico EXP-001",
+        "tipo_documento": "dictamen",
+        "tipo_peritaje": "lofoscopia",
+        "idioma": "es",
+        "fecha": "2026-03-18T16:00:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_03.txt",
+        "numero_dictamen": "PER-001-A"
+      }
+    ]
+  }
+]

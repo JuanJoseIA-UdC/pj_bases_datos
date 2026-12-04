@@ -15,5 +15,9 @@ venv/
 .DS_Store
 .vscode/
 .idea/
-data/
+
+# Ignorar otros datos locales, excepto el corpus compartido
+/data/*
+!/data/parte1/
+!/data/parte2/
 outputs/
