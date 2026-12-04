@@ -3,7 +3,7 @@
 !.env.example
 
 # Documentos e informes locales
-/docs/
+#/docs/
 
 __pycache__/
 .pytest_cache/

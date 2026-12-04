@@ -1,0 +1,75 @@
+Validacion entrega 1 - 2026-10-13 20:38:25 America/Bogota
+ Container pj_bases_datos-db-1 Running 
+ Container pj_bases_datos-db-1 Waiting 
+ Container pj_bases_datos-db-1 Healthy 
+NAME                  IMAGE                    COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+pj_bases_datos-db-1   pgvector/pgvector:pg16   "docker-entrypoint.s…"   db        13 minutes ago   Up 13 minutes (healthy)   127.0.0.1:5433->5432/tcp
+29.8.2
+Docker Compose version v5.6.0
+["pgvector/pgvector@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a"]
+14
+Esquema existente: no se vuelve a aplicar schema.sql.
+0
+ current_database |           postgresql            
+------------------+---------------------------------
+ cadena_custodia  | 16.15 (Debian 16.15-1.pgdg12+2)
+(1 row)
+
+ extname | extversion 
+---------+------------
+ vector  | 0.8.7
+(1 row)
+
+ pj_bases_datos-db-1 Copying sql/pruebas_schema.sql to pj_bases_datos-db-1:/tmp/pruebas_schema.sql
+ pj_bases_datos-db-1 Copied sql/pruebas_schema.sql to pj_bases_datos-db-1:/tmp/pruebas_schema.sql
+BEGIN
+CREATE FUNCTION
+DO
+psql:/tmp/pruebas_schema.sql:54: NOTICE:  OK: existen las 14 tablas y los dos indices HNSW coseno
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: se rechaza transferencia por custodio no vigente
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: el historial de transferencias no puede borrarse
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: no se permite asociar evidencia y peritaje de expedientes distintos
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: CHECK XOR de documentos
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: CHECK XOR de resultados
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: PK de asociacion duplicada
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: FK de embalaje sin evidencia
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: NOT NULL de funcionario
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: UNIQUE de correo
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Rol fuera del dominio
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: UPDATE de transferencia bloqueado
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Transferencia anterior al hallazgo
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Transferencia fuera del orden temporal
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Entrega y recepcion por la misma persona
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Parentesco de evidencia inmutable
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Submuestra de otro expediente
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Expediente de peritaje inmutable
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Fotografia sin pareja evidencia-peritaje
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Documento sin origen
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Resultado sin embedding
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Fragmento duplicado
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Estrategia no admitida
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Indice de fragmento negativo
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Metadata debe ser un objeto
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Texto rechaza 512 dimensiones
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Imagen rechaza 384 dimensiones
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Una evaluacion como maximo
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Faithfulness superior a uno
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Answer relevancy negativa
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: Context recall superior a uno
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: recuperacion por coseno en texto e imagen con vectores sinteticos
+psql:/tmp/pruebas_schema.sql:398: NOTICE:  OK: inserciones basicas, referencias, embeddings y evaluacion de las 14 tablas
+DO
+ROLLBACK
+ tablas_publicas 
+-----------------
+              14
+(1 row)
+
+      indexname      |     tablename     
+---------------------+-------------------
+ idx_emb_imagen_hnsw | embeddings_imagen
+ idx_emb_texto_hnsw  | embeddings_texto
+(2 rows)
+
+0
+OK: registros antes=0, despues=0. Validacion completada.
