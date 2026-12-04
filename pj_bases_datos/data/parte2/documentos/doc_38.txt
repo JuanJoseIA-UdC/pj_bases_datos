@@ -1,0 +1,17 @@
+INFORME TÉCNICO COMPARATIVO DE TRAZOS MANUSCRITOS Y PRESIÓN DE FIRMA
+Dictamen de referencia: DIC-DOC-2026-013
+Radicado asociado: RAD-2026-013
+Fecha de documento: 25 de abril de 2026
+Perito responsable: Diana Carolina Quintero (CC-1053800109), Laboratorio Regional de Criminalística
+
+1. OBJETO DEL INFORME COMPLEMENTARIO
+El presente informe técnico amplía la sección grafológica del dictamen principal DIC-DOC-2026-013 mediante el estudio microscópico comparativo entre la firma manuscrita en tinta azul estampada en el pagaré dubitado No. 45892 (elemento EV-013-01) y un conjunto de seis firmas indubitadas coetáneas tomadas como muestras de referencia del presunto deudor dentro del expediente RAD-2026-013.
+
+2. EXAMEN DE DINÁMICA ESCRITURAL Y PRESIÓN DEL TRAZO
+Mediante microscopía estereoscópica con iluminación rasante a 35x sobre el anverso y el reverso del papel bond se evaluó el surco de presión dejado por la esfera del bolígrafo. Las firmas indubitadas de referencia presentan una velocidad de ejecución alta y fluida, con inicios en punta fina (ataques acerados), descargas de presión progresivas en los trazos descendentes y finales en fuga suave sin acumulación de tinta. Por el contrario, la firma cuestionada en el pagaré EV-013-01 exhibe un surco profundo y uniforme a lo largo de casi todo el recorrido, acompañado de cinco puntos de descarga excesiva de tinta (botones de detención) donde el escribiente interrumpió el movimiento para verificar la forma del modelo imitado.
+
+3. ANÁLISIS DE GESTOS TIPO Y PROPORCIONES MORFOLÓGICAS
+Al superponer digitalmente las proporciones geométricas de ambas muestras se identificaron discrepancias estructurales constantes en los gestos automáticos de baja visibilidad consciente. En las firmas auténticas la letra inicial se enlaza mediante un bucle inferior continuo con inclinación de 18 grados a la derecha y la rúbrica final cruza la base en un solo movimiento ascendente. En la firma dubitada de EV-013-01 el enlace inicial aparece levantado y reconstruido en dos tiempos, la inclinación axial desciende a 6 grados y la rúbrica presenta un microtemblor ondulante característico de la falsificación por imitación servil a vista de modelo.
+
+4. CORRELACIÓN CON LA ADULTERACIÓN DEL MONTO Y CONCLUSIÓN
+Al examinar bajo el mismo comparador videoespectral la tinta azul empleada en la firma dubitada frente a las tintas de la casilla numérica analizadas en el dictamen DIC-DOC-2026-013, se constató que la firma comparte respuesta espectral infrarroja con el dígito "0" adicionado tras el borrado químico, pero difiere de la tinta original de los demás campos manuscritos. En conclusión, la presión irregular, los levantamientos injustificados del útil escritor, las detenciones con exceso de tinta y las divergencias morfológicas confirman que la firma plasmada en el pagaré EV-013-01 no corresponde al puño y letra habitual de las muestras indubitadas de referencia.

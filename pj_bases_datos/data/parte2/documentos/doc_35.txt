@@ -1,0 +1,17 @@
+INFORME TÉCNICO DE MORFOMETRÍA Y ESTRÍAS DEL PROYECTIL EV-012-01
+Dictamen de referencia: DIC-BAL-2026-012
+Radicado asociado: RAD-2026-012
+Fecha de documento: 11 de abril de 2026
+Perito responsable: Diana Carolina Quintero (CC-1053800109), Laboratorio Regional de Criminalística
+
+1. PROPÓSITO DEL INFORME COMPLEMENTARIO
+El presente informe técnico amplía los hallazgos del dictamen principal DIC-BAL-2026-012 mediante el registro morfométrico detallado y la documentación microfotográfica de las características de clase e individuales presentes en el proyectil encamisado de cobre identificado con el código de rótulo EV-012-01, recuperado dentro del radicado RAD-2026-012. Su finalidad es dejar establecidas las medidas exactas para eventuales cotejos futuros en el sistema integrado de identificación balística (IBIS) en caso de incautarse un arma sospechosa.
+
+2. MEDICIONES MORFOMÉTRICAS Y EVALUACIÓN DE LA DEFORMACIÓN
+Mediante calibrador micrométrico digital de precisión centesimal se tomaron tres lecturas en la base cilíndrica no afectada del proyectil EV-012-01, obteniendo un diámetro medio de 9.01 milímetros y una longitud residual de 14.20 milímetros. La ojiva presenta un aplastamiento asimétrico en su cuadrante superior derecho con exposición parcial del núcleo de plomo, atribuible al impacto oblicuo contra el vidrio templado y el posterior frenado en el marco de madera maciza de la columna izquierda. Pese a la deformación de la punta, los dos tercios inferiores del cuerpo encamisado conservaron intactas las improntas del estriado, lo que permitió confirmar la masa íntegra de 7.45 gramos sin pérdida apreciable de fragmentos metálicos.
+
+3. CARACTERIZACIÓN DEL RAYADO HELICOIDAL Y MICROESTRÍAS
+Bajo microscopía óptica con iluminación coaxial y oblicua a 30x se mapearon individualmente los seis campos y las seis estrías dextrógiras del proyectil. El ancho promedio de los campos se situó en 1.85 milímetros y el ancho promedio de las estrías en 2.86 milímetros, con un ángulo de paso helicoidal consistente con cañones convencionales de seis estrías a la derecha empleados en pistolas semiautomáticas calibre 9mm Luger de fabricación estándar. Adicionalmente, sobre los campos número 2, 4 y 5 se identificaron conjuntos bien definidos de microestrías finas y continuas con alto valor identificativo, aptas para comparación microscópica directa contra proyectiles testigo.
+
+4. REGISTRO EN BASE DE DATOS Y RECOMENDACIONES
+Las imágenes de los seis campos del proyectil EV-012-01 fueron capturadas y almacenadas en el archivo digital del Laboratorio Regional de Criminalística para su correlación con otros incidentes balísticos del mismo sector comercial. Se verificó de manera preliminar que las características de clase del proyectil EV-012-01 difieren en ancho de campo de las vainillas analizadas en otros expedientes en curso, por lo que no se establece vínculo automático sin un arma de referencia. El proyectil fue reintegrado en su caja plástica transparente con espuma protectora manteniendo la trazabilidad completa del dictamen DIC-BAL-2026-012.

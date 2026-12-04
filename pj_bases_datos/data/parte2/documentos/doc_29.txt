@@ -1,0 +1,17 @@
+DICTAMEN PERICIAL LOFOSCÓPICO — MÉTODO ACE-V
+Número de dictamen: DIC-LOF-2026-010
+Radicado asociado: RAD-2026-010
+Fecha de emisión: 12 de marzo de 2026
+Perito responsable: Diana Carolina Quintero (CC-1053800109), Laboratorio Regional de Criminalística
+
+1. RECEPCIÓN DE EVIDENCIA Y VERIFICACIÓN DE INTEGRIDAD
+El 6 de marzo de 2026 a las 08:30 horas ingresó a la sección de lofoscopia del Laboratorio Regional de Criminalística el elemento rotulado como EV-010-01, transferido por la custodio Marcela Orozco Restrepo (CC-1053800107). El sobre de papel manila rotulado presentaba el precinto PREC-2026-010-A completamente íntegro y sin alteraciones. Al efectuar la apertura controlada por el borde inferior del sobre, se extrajeron las tres tarjetas de levantamiento con huellas latentes reveladas en polvo magnético negro, tomadas del marco interno de la ventana corrediza del segundo piso en el radicado RAD-2026-010.
+
+2. FASE DE ANÁLISIS DE CALIDAD PAPILAR
+Siguiendo el protocolo estándar ACE-V (Análisis, Comparación, Evaluación y Verificación), cada tarjeta fue digitalizada a una resolución de 1000 puntos por pulgada (dpi) y examinada bajo lupa estereoscópica y software de realce de contraste. La tarjeta 1 mostró arrastre lateral severo producto de deslizamiento palmar, careciendo de nitidez suficiente para individualización. La tarjeta 3 conservó un fragmento marginal con únicamente seis puntos característicos visibles, por debajo del umbral técnico requerido. En contraste, la tarjeta 2 exhibió una impresión dactilar de excelente definición con patrón de presilla interna, donde se delimitaron con claridad una cresta bifurcada central, un islote bien definido y múltiples terminaciones de cresta aptas para cotejo formal.
+
+3. FASE DE COMPARACIÓN Y BÚSQUEDA EN SISTEMA AFIS
+La imagen procesada de la tarjeta 2 del elemento EV-010-01 fue codificada e ingresada al Sistema Automatizado de Identificación de Huellas Dactilares (AFIS). El motor de búsqueda arrojó una lista de diez candidatos ordenados por puntaje de similitud geométrica, ubicando en el primer lugar con puntaje sobresaliente el registro decadactilar correspondiente al dedo índice derecho de una ficha de referencia vinculada a la indagación preliminar. A continuación se ejecutó el cotejo manual lado a lado entre la huella latente de la tarjeta 2 y el dactilograma de referencia.
+
+4. EVALUACIÓN, VERIFICACIÓN Y CONCLUSIONES PERICIALES
+Durante la evaluación se confirmaron catorce (14) puntos característicos coincidentes en tipo, ubicación espacial, orientación angular y número de crestas intermedias, incluyendo la bifurcación central, el islote superior izquierdo y doce terminaciones y convergencias, sin registrarse ninguna discrepancia inexplicable. Un segundo perito lofoscopista realizó la fase independiente de verificación a ciegas, ratificando íntegramente los catorce puntos hallados. En conclusión, la huella dactilar latente preservada en la tarjeta 2 del elemento EV-010-01 presenta coincidencia positiva con 14 puntos característicos frente al registro decadactilar de referencia, confirmando su correspondencia unívoca dentro del expediente RAD-2026-010.

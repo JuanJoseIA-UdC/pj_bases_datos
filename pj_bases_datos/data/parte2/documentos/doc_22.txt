@@ -1,0 +1,17 @@
+DICTAMEN PERICIAL DE INFORMÁTICA FORENSE
+Número de dictamen: DIC-INF-2026-008
+Radicado asociado: RAD-2026-008
+Fecha de emisión: 18 de febrero de 2026
+Perito responsable: Ing. Mateo Salazar Ríos (CC-1053800108), Laboratorio de Informática Forense
+
+1. RECEPCIÓN DE EVIDENCIA Y VERIFICACIÓN DE CUSTODIA
+El 11 de febrero de 2026 a las 08:15 horas ingresó al Laboratorio de Informática Forense el elemento rotulado como EV-008-01, entregado por la custodio Marcela Orozco Restrepo (CC-1053800107) y recibido por el suscrito perito. Al momento de la inspección externa, la bolsa antiestática con cierre térmico y el precinto número PREC-2026-008-A se encontraban intactos, legibles y sin señales de apertura previa ni manipulación térmica. Se procedió a la apertura por el extremo opuesto al sello original para conservar el precinto adherido al embalaje.
+
+2. METODOLOGÍA DE ADQUISICIÓN Y GENERACIÓN DE SUBMUESTRA
+Con el propósito de preservar la integridad absoluta del medio original, se retiró la cubierta inferior del portátil Dell Latitude 5420 y se extrajo su unidad de estado sólido interna SSD NVMe de 512 GB. La unidad fue conectada a la estación forense 02 mediante un bloqueador físico de escritura Tableau T8u, impidiendo cualquier modificación de sectores durante la lectura. A las 14:20 horas del 11 de febrero de 2026 se completó la adquisición forense bit a bit en formato EnCase E01, generando la submuestra digital identificada con el código de rótulo EV-008-01-S1. El cálculo criptográfico de verificación arrojó el mismo valor hash SHA-256 (9f84c2e1b7a04d53...) tanto en el disco fuente como en la imagen adquirida. La submuestra EV-008-01-S1 fue almacenada en un disco externo de respaldo dentro de una caja rígida sellada a las 15:00 horas con el precinto PREC-2026-008-B en estado intacto, quedando bajo custodia inicial del perito.
+
+3. ANÁLISIS TÉCNICO DEL SISTEMA DE ARCHIVOS Y REGISTROS
+El examen forense se efectuó exclusivamente sobre la copia verificada EV-008-01-S1 utilizando la plataforma Autopsy y herramientas de extracción de eventos de Windows. La revisión del registro de seguridad (Security.evtx) y de los registros de Terminal Services reveló una sesión entrante mediante Protocolo de Escritorio Remoto (RDP) iniciada el 9 de febrero de 2026 a las 02:14 horas, autenticada con las credenciales del perfil local de tesorería desde una dirección IP externa no perteneciente a la red corporativa. Cuatro minutos después del inicio de sesión, los registros de PowerShell evidenciaron la ejecución de un script ofuscado en Base64 alojado temporalmente en la carpeta C:\Users\Tesoreria\AppData\Local\Temp\sync_upd.ps1.
+
+4. HALLAZGOS SOBRE CREDENCIALES Y CONCLUSIONES PERICIALES
+Al decodificar el contenido del script ofuscado se comprobó que su función principal consistía en consultar el almacén protegido de contraseñas del navegador corporativo y exportar en texto plano las claves de acceso al portal bancario y los certificados de firma digital. El archivo temporal fue eliminado a las 02:39 horas, pero sus bloques residuales fueron recuperados desde el espacio no asignado de la partición NTFS. En conclusión, el análisis técnico confirma de manera fehaciente la existencia de un acceso remoto no autorizado a través de RDP desde una IP externa, la ejecución de código PowerShell ofuscado y la extracción ilícita de credenciales bancarias desde el equipo EV-008-01.

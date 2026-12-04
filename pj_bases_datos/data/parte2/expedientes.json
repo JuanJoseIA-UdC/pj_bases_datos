@@ -1,0 +1,680 @@
+{
+  "funcionarios": [
+    {
+      "documento_identidad": "CC-1053800105",
+      "nombre_completo": "Dra. Laura Sofía Mejía",
+      "rol": "fiscal",
+      "institucion": "Fiscalía Seccional Caldas",
+      "correo_institucional": "laura.mejia@fiscalia-sim.gov.co"
+    },
+    {
+      "documento_identidad": "CC-1053800106",
+      "nombre_completo": "Andrés Felipe Giraldo",
+      "rol": "investigador",
+      "institucion": "CTI Seccional Manizales",
+      "correo_institucional": "andres.giraldo@cti-sim.gov.co"
+    },
+    {
+      "documento_identidad": "CC-1053800107",
+      "nombre_completo": "Marcela Orozco Restrepo",
+      "rol": "custodio",
+      "institucion": "Almacén Central de Evidencias",
+      "correo_institucional": "marcela.orozco@almacen-sim.gov.co"
+    },
+    {
+      "documento_identidad": "CC-1053800108",
+      "nombre_completo": "Ing. Mateo Salazar Ríos",
+      "rol": "perito",
+      "institucion": "Laboratorio de Informática Forense",
+      "correo_institucional": "mateo.salazar@forense-sim.gov.co"
+    },
+    {
+      "documento_identidad": "CC-1053800109",
+      "nombre_completo": "Diana Carolina Quintero",
+      "rol": "perito",
+      "institucion": "Laboratorio Regional de Criminalística",
+      "correo_institucional": "diana.quintero@forense-sim.gov.co"
+    }
+  ],
+  "expedientes": [
+    {
+      "codigo_radicado": "RAD-2026-008",
+      "delito_investigado": "Acceso abusivo a sistema informático y transferencia no consentida de activos",
+      "fecha_apertura": "2026-02-10",
+      "estado": "en_peritaje",
+      "fiscal_asignado_doc": "CC-1053800105",
+      "evidencias": [
+        {
+          "codigo_rotulo": "EV-008-01",
+          "tipo_evidencia": "digital",
+          "descripcion_macroscopica": "Computador portátil Dell Latitude 5420 color gris con etiqueta de activo fija",
+          "lugar_fijacion": "Oficina de tesorería, piso 3, sede administrativa",
+          "fecha_hora_hallazgo": "2026-02-10T09:15:00-05:00",
+          "estado": "en_laboratorio",
+          "evidencia_padre_rotulo": null,
+          "recolector_doc": "CC-1053800106",
+          "custodio_inicial_doc": "CC-1053800106",
+          "embalajes": [
+            {
+              "tipo_recipiente": "Bolsa antiestática con cierre térmico",
+              "numero_precinto": "PREC-2026-008-A",
+              "estado_precinto": "intacto",
+              "fecha_sellado": "2026-02-10T09:40:00-05:00"
+            }
+          ],
+          "transferencias_custodia": [
+            {
+              "numero_precinto_ref": "PREC-2026-008-A",
+              "funcionario_entrega_doc": "CC-1053800106",
+              "funcionario_recibe_doc": "CC-1053800107",
+              "fecha_hora": "2026-02-10T11:30:00-05:00",
+              "motivo_traslado": "Ingreso inicial al almacén de evidencias",
+              "condicion_embalaje": "Bolsa antiestática sellada sin rasgaduras",
+              "observaciones": "Registro fotográfico de ingreso completo"
+            },
+            {
+              "numero_precinto_ref": "PREC-2026-008-A",
+              "funcionario_entrega_doc": "CC-1053800107",
+              "funcionario_recibe_doc": "CC-1053800108",
+              "fecha_hora": "2026-02-11T08:15:00-05:00",
+              "motivo_traslado": "Remisión para adquisición forense de disco SSD",
+              "condicion_embalaje": "Precinto intacto y legible",
+              "observaciones": "Recibido en laboratorio con bloqueador de escritura"
+            }
+          ]
+        },
+        {
+          "codigo_rotulo": "EV-008-01-S1",
+          "tipo_evidencia": "digital",
+          "descripcion_macroscopica": "Copia forense bit a bit (formato E01) de SSD NVMe de 512 GB con hash SHA-256 verificado",
+          "lugar_fijacion": "Laboratorio de Informática Forense, estación 02",
+          "fecha_hora_hallazgo": "2026-02-11T14:20:00-05:00",
+          "estado": "en_laboratorio",
+          "evidencia_padre_rotulo": "EV-008-01",
+          "recolector_doc": "CC-1053800108",
+          "custodio_inicial_doc": "CC-1053800108",
+          "embalajes": [
+            {
+              "tipo_recipiente": "Caja rígida para disco duro externo de respaldo",
+              "numero_precinto": "PREC-2026-008-B",
+              "estado_precinto": "intacto",
+              "fecha_sellado": "2026-02-11T15:00:00-05:00"
+            }
+          ],
+          "transferencias_custodia": []
+        }
+      ],
+      "peritajes": [
+        {
+          "numero_dictamen": "DIC-INF-2026-008",
+          "disciplina": "informatica_forense",
+          "metodologia_aplicada": "Adquisición con bloqueador de escritura Tableau, cálculo SHA-256 y análisis de logs con Autopsy",
+          "analisis_tecnico": "Se identificó conexión RDP no autorizada a las 02:14 horas y ejecución de script PowerShell ofuscado",
+          "conclusiones": "Se confirma acceso remoto no autorizado desde IP externa y extracción de credenciales bancarias",
+          "fecha_emision": "2026-02-18",
+          "perito_doc": "CC-1053800108",
+          "evidencias_analizadas": ["EV-008-01", "EV-008-01-S1"]
+        }
+      ],
+      "documentos_forenses": [
+        {
+          "titulo": "Acta de inspección y fijación en oficina de tesorería RAD-2026-008",
+          "tipo_documento": "acta_inspeccion",
+          "idioma": "es",
+          "fecha_documento": "2026-02-10",
+          "ruta_archivo": "data/parte2/documentos/doc_21.txt",
+          "numero_dictamen_ref": null
+        },
+        {
+          "titulo": "Dictamen pericial de adquisición y análisis de disco SSD RAD-2026-008",
+          "tipo_documento": "dictamen_pericial",
+          "idioma": "es",
+          "fecha_documento": "2026-02-18",
+          "ruta_archivo": "data/parte2/documentos/doc_22.txt",
+          "numero_dictamen_ref": "DIC-INF-2026-008"
+        },
+        {
+          "titulo": "Anexo técnico de línea de tiempo de accesos RDP y scripts RAD-2026-008",
+          "tipo_documento": "informe_tecnico",
+          "idioma": "es",
+          "fecha_documento": "2026-02-19",
+          "ruta_archivo": "data/parte2/documentos/doc_23.txt",
+          "numero_dictamen_ref": "DIC-INF-2026-008"
+        }
+      ]
+    },
+    {
+      "codigo_radicado": "RAD-2026-009",
+      "delito_investigado": "Lesiones personales con arma de fuego en vía pública",
+      "fecha_apertura": "2026-02-22",
+      "estado": "en_peritaje",
+      "fiscal_asignado_doc": "CC-1053800105",
+      "evidencias": [
+        {
+          "codigo_rotulo": "EV-009-01",
+          "tipo_evidencia": "fisica",
+          "descripcion_macroscopica": "Pistola semiautomática calibre 9mm con número de serie parcialmente limado y proveedor vacío",
+          "lugar_fijacion": "Callejón lateral, sector galería, junto a contenedor metálico",
+          "fecha_hora_hallazgo": "2026-02-22T22:10:00-05:00",
+          "estado": "en_laboratorio",
+          "evidencia_padre_rotulo": null,
+          "recolector_doc": "CC-1053800106",
+          "custodio_inicial_doc": "CC-1053800106",
+          "embalajes": [
+            {
+              "tipo_recipiente": "Caja de cartón reforzado con sujeción por bridas plásticas",
+              "numero_precinto": "PREC-2026-009-A",
+              "estado_precinto": "intacto",
+              "fecha_sellado": "2026-02-22T22:45:00-05:00"
+            }
+          ],
+          "transferencias_custodia": [
+            {
+              "numero_precinto_ref": "PREC-2026-009-A",
+              "funcionario_entrega_doc": "CC-1053800106",
+              "funcionario_recibe_doc": "CC-1053800109",
+              "fecha_hora": "2026-02-23T07:50:00-05:00",
+              "motivo_traslado": "Entrega directa a laboratorio de balística",
+              "condicion_embalaje": "Caja sellada con cinta de seguridad intacta",
+              "observaciones": "Arma verificada descargada antes del ingreso"
+            }
+          ]
+        },
+        {
+          "codigo_rotulo": "EV-009-01-S1",
+          "tipo_evidencia": "fisica",
+          "descripcion_macroscopica": "Hisopado de algodón estéril tomado de la corredera y recámara para detección de residuos de disparo",
+          "lugar_fijacion": "Laboratorio de Balística, mesa de inspección 01",
+          "fecha_hora_hallazgo": "2026-02-23T10:15:00-05:00",
+          "estado": "en_laboratorio",
+          "evidencia_padre_rotulo": "EV-009-01",
+          "recolector_doc": "CC-1053800109",
+          "custodio_inicial_doc": "CC-1053800109",
+          "embalajes": [
+            {
+              "tipo_recipiente": "Tubo de ensayo plástico con tapa rosca y sello",
+              "numero_precinto": "PREC-2026-009-B",
+              "estado_precinto": "intacto",
+              "fecha_sellado": "2026-02-23T10:30:00-05:00"
+            }
+          ],
+          "transferencias_custodia": []
+        },
+        {
+          "codigo_rotulo": "EV-009-02",
+          "tipo_evidencia": "fisica",
+          "descripcion_macroscopica": "Dos vainillas percutidas calibre 9mm marca Indumil con deformación en boca",
+          "lugar_fijacion": "Calzada peatonal, a 3.4 metros del punto de impacto",
+          "fecha_hora_hallazgo": "2026-02-22T22:20:00-05:00",
+          "estado": "en_laboratorio",
+          "evidencia_padre_rotulo": null,
+          "recolector_doc": "CC-1053800106",
+          "custodio_inicial_doc": "CC-1053800106",
+          "embalajes": [
+            {
+              "tipo_recipiente": "Sobre de papel manila acolchado",
+              "numero_precinto": "PREC-2026-009-C",
+              "estado_precinto": "intacto",
+              "fecha_sellado": "2026-02-22T22:50:00-05:00"
+            }
+          ],
+          "transferencias_custodia": [
+            {
+              "numero_precinto_ref": "PREC-2026-009-C",
+              "funcionario_entrega_doc": "CC-1053800106",
+              "funcionario_recibe_doc": "CC-1053800109",
+              "fecha_hora": "2026-02-23T07:55:00-05:00",
+              "motivo_traslado": "Cotejo microscópico en laboratorio de balística",
+              "condicion_embalaje": "Sobre cerrado sin signos de manipulación",
+              "observaciones": "Recibido junto con EV-009-01"
+            }
+          ]
+        }
+      ],
+      "peritajes": [
+        {
+          "numero_dictamen": "DIC-BAL-2026-009",
+          "disciplina": "balistica",
+          "metodologia_aplicada": "Microscopía comparativa de marcas de aguja percutora y extractor, y prueba de disparos patrón",
+          "analisis_tecnico": "Las microestrías de cierre y marca de percutor en ambas vainillas coinciden con la pistola EV-009-01",
+          "conclusiones": "Las dos vainillas calibre 9mm fueron percutidas por el arma de fuego incautada",
+          "fecha_emision": "2026-03-02",
+          "perito_doc": "CC-1053800109",
+          "evidencias_analizadas": ["EV-009-01", "EV-009-01-S1", "EV-009-02"]
+        }
+      ],
+      "documentos_forenses": [
+        {
+          "titulo": "Acta de inspección del lugar de los hechos y recolección balística RAD-2026-009",
+          "tipo_documento": "acta_inspeccion",
+          "idioma": "es",
+          "fecha_documento": "2026-02-22",
+          "ruta_archivo": "data/parte2/documentos/doc_24.txt",
+          "numero_dictamen_ref": null
+        },
+        {
+          "titulo": "Dictamen de balística comparativa y residuos de disparo RAD-2026-009",
+          "tipo_documento": "dictamen_pericial",
+          "idioma": "es",
+          "fecha_documento": "2026-03-02",
+          "ruta_archivo": "data/parte2/documentos/doc_25.txt",
+          "numero_dictamen_ref": "DIC-BAL-2026-009"
+        },
+        {
+          "titulo": "Informe de restauración química parcial de número serial RAD-2026-009",
+          "tipo_documento": "informe_tecnico",
+          "idioma": "es",
+          "fecha_documento": "2026-03-04",
+          "ruta_archivo": "data/parte2/documentos/doc_26.txt",
+          "numero_dictamen_ref": "DIC-BAL-2026-009"
+        }
+      ]
+    },
+    {
+      "codigo_radicado": "RAD-2026-010",
+      "delito_investigado": "Hurto calificado en vivienda mediante escalamiento",
+      "fecha_apertura": "2026-03-05",
+      "estado": "en_peritaje",
+      "fiscal_asignado_doc": "CC-1053800105",
+      "evidencias": [
+        {
+          "codigo_rotulo": "EV-010-01",
+          "tipo_evidencia": "fisica",
+          "descripcion_macroscopica": "Tres tarjetas de levantamiento con huellas dactilares latentes reveladas con polvo magnético negro",
+          "lugar_fijacion": "Marco interno de ventana corrediza en segundo piso",
+          "fecha_hora_hallazgo": "2026-03-05T11:00:00-05:00",
+          "estado": "en_laboratorio",
+          "evidencia_padre_rotulo": null,
+          "recolector_doc": "CC-1053800106",
+          "custodio_inicial_doc": "CC-1053800106",
+          "embalajes": [
+            {
+              "tipo_recipiente": "Sobre de papel manila rotulado con sello adhesivo",
+              "numero_precinto": "PREC-2026-010-A",
+              "estado_precinto": "intacto",
+              "fecha_sellado": "2026-03-05T11:30:00-05:00"
+            }
+          ],
+          "transferencias_custodia": [
+            {
+              "numero_precinto_ref": "PREC-2026-010-A",
+              "funcionario_entrega_doc": "CC-1053800106",
+              "funcionario_recibe_doc": "CC-1053800107",
+              "fecha_hora": "2026-03-05T14:00:00-05:00",
+              "motivo_traslado": "Custodia temporal en almacén central",
+              "condicion_embalaje": "Sobre sellado y firmado por recolector",
+              "observaciones": "Sin novedades"
+            },
+            {
+              "numero_precinto_ref": "PREC-2026-010-A",
+              "funcionario_entrega_doc": "CC-1053800107",
+              "funcionario_recibe_doc": "CC-1053800109",
+              "fecha_hora": "2026-03-06T08:30:00-05:00",
+              "motivo_traslado": "Cotejo dactiloscópico en sistema AFIS",
+              "condicion_embalaje": "Precinto íntegro",
+              "observaciones": "Ingresado a sección de lofoscopia"
+            }
+          ]
+        }
+      ],
+      "peritajes": [
+        {
+          "numero_dictamen": "DIC-LOF-2026-010",
+          "disciplina": "lofoscopia",
+          "metodologia_aplicada": "Análisis ACE-V (Análisis, Comparación, Evaluación y Verificación) sobre 14 puntos característicos",
+          "analisis_tecnico": "La tarjeta 2 presenta cresta bifurcada, islote y terminaciones con nitidez apta para cotejo",
+          "conclusiones": "Se obtuvo coincidencia positiva con 14 puntos característicos frente a registro decadactilar de referencia",
+          "fecha_emision": "2026-03-12",
+          "perito_doc": "CC-1053800109",
+          "evidencias_analizadas": ["EV-010-01"]
+        }
+      ],
+      "documentos_forenses": [
+        {
+          "titulo": "Acta de inspección ocular y revelado de huellas latentes RAD-2026-010",
+          "tipo_documento": "acta_inspeccion",
+          "idioma": "es",
+          "fecha_documento": "2026-03-05",
+          "ruta_archivo": "data/parte2/documentos/doc_27.txt",
+          "numero_dictamen_ref": null
+        },
+        {
+          "titulo": "Informe de trazabilidad de custodia en almacén central RAD-2026-010",
+          "tipo_documento": "informe_custodia",
+          "idioma": "es",
+          "fecha_documento": "2026-03-06",
+          "ruta_archivo": "data/parte2/documentos/doc_28.txt",
+          "numero_dictamen_ref": null
+        },
+        {
+          "titulo": "Dictamen pericial lofoscópico método ACE-V RAD-2026-010",
+          "tipo_documento": "dictamen_pericial",
+          "idioma": "es",
+          "fecha_documento": "2026-03-12",
+          "ruta_archivo": "data/parte2/documentos/doc_29.txt",
+          "numero_dictamen_ref": "DIC-LOF-2026-010"
+        }
+      ]
+    },
+    {
+      "codigo_radicado": "RAD-2026-011",
+      "delito_investigado": "Suplantación de identidad y estafa mediante mensajería móvil",
+      "fecha_apertura": "2026-03-18",
+      "estado": "en_peritaje",
+      "fiscal_asignado_doc": "CC-1053800105",
+      "evidencias": [
+        {
+          "codigo_rotulo": "EV-011-01",
+          "tipo_evidencia": "digital",
+          "descripcion_macroscopica": "Teléfono inteligente Samsung Galaxy A54 color negro con pantalla bloqueada y bandeja SIM presente",
+          "lugar_fijacion": "Diligencia de allanamiento, habitación principal, mesa de noche",
+          "fecha_hora_hallazgo": "2026-03-18T06:40:00-05:00",
+          "estado": "en_laboratorio",
+          "evidencia_padre_rotulo": null,
+          "recolector_doc": "CC-1053800106",
+          "custodio_inicial_doc": "CC-1053800106",
+          "embalajes": [
+            {
+              "tipo_recipiente": "Bolsa Faraday inhibidora de señal RF",
+              "numero_precinto": "PREC-2026-011-A",
+              "estado_precinto": "intacto",
+              "fecha_sellado": "2026-03-18T06:55:00-05:00"
+            }
+          ],
+          "transferencias_custodia": [
+            {
+              "numero_precinto_ref": "PREC-2026-011-A",
+              "funcionario_entrega_doc": "CC-1053800106",
+              "funcionario_recibe_doc": "CC-1053800108",
+              "fecha_hora": "2026-03-18T09:10:00-05:00",
+              "motivo_traslado": "Extracción lógica y física en laboratorio móvil",
+              "condicion_embalaje": "Bolsa Faraday cerrada con precinto numérico intacto",
+              "observaciones": "Dispositivo permaneció aislado de red celular"
+            }
+          ]
+        }
+      ],
+      "peritajes": [
+        {
+          "numero_dictamen": "DIC-INF-2026-011",
+          "disciplina": "informatica_forense",
+          "metodologia_aplicada": "Extracción del sistema de archivos, preservación de bases SQLite y verificación de metadatos EXIF",
+          "analisis_tecnico": "Se recuperaron 42 conversaciones eliminadas y comprobantes bancarios editados en galería local",
+          "conclusiones": "El equipo contenía plantillas alteradas de comprobantes de transferencia y registros de envío masivo",
+          "fecha_emision": "2026-03-25",
+          "perito_doc": "CC-1053800108",
+          "evidencias_analizadas": ["EV-011-01"]
+        }
+      ],
+      "documentos_forenses": [
+        {
+          "titulo": "Acta de allanamiento e incautación de dispositivo móvil RAD-2026-011",
+          "tipo_documento": "acta_inspeccion",
+          "idioma": "es",
+          "fecha_documento": "2026-03-18",
+          "ruta_archivo": "data/parte2/documentos/doc_30.txt",
+          "numero_dictamen_ref": null
+        },
+        {
+          "titulo": "Dictamen de extracción forense móvil y bases de datos SQLite RAD-2026-011",
+          "tipo_documento": "dictamen_pericial",
+          "idioma": "es",
+          "fecha_documento": "2026-03-25",
+          "ruta_archivo": "data/parte2/documentos/doc_31.txt",
+          "numero_dictamen_ref": "DIC-INF-2026-011"
+        },
+        {
+          "titulo": "Informe de análisis de metadatos EXIF en comprobantes alterados RAD-2026-011",
+          "tipo_documento": "informe_tecnico",
+          "idioma": "es",
+          "fecha_documento": "2026-03-26",
+          "ruta_archivo": "data/parte2/documentos/doc_32.txt",
+          "numero_dictamen_ref": "DIC-INF-2026-011"
+        }
+      ]
+    },
+    {
+      "codigo_radicado": "RAD-2026-012",
+      "delito_investigado": "Daño en bien ajeno y disparo de arma de fuego contra fachada comercial",
+      "fecha_apertura": "2026-04-02",
+      "estado": "en_peritaje",
+      "fiscal_asignado_doc": "CC-1053800105",
+      "evidencias": [
+        {
+          "codigo_rotulo": "EV-012-01",
+          "tipo_evidencia": "fisica",
+          "descripcion_macroscopica": "Proyectil encamisado de cobre deformado en ojiva, recuperado de marco de madera",
+          "lugar_fijacion": "Fachada local comercial, columna izquierda a 1.65 m del suelo",
+          "fecha_hora_hallazgo": "2026-04-02T07:30:00-05:00",
+          "estado": "en_laboratorio",
+          "evidencia_padre_rotulo": null,
+          "recolector_doc": "CC-1053800106",
+          "custodio_inicial_doc": "CC-1053800106",
+          "embalajes": [
+            {
+              "tipo_recipiente": "Caja plástica transparente con espuma protectora",
+              "numero_precinto": "PREC-2026-012-A",
+              "estado_precinto": "intacto",
+              "fecha_sellado": "2026-04-02T08:00:00-05:00"
+            }
+          ],
+          "transferencias_custodia": [
+            {
+              "numero_precinto_ref": "PREC-2026-012-A",
+              "funcionario_entrega_doc": "CC-1053800106",
+              "funcionario_recibe_doc": "CC-1053800109",
+              "fecha_hora": "2026-04-02T10:20:00-05:00",
+              "motivo_traslado": "Determinación de calibre, peso y trayectoria",
+              "condicion_embalaje": "Caja rígida sellada sin alteraciones",
+              "observaciones": "Peso preliminar no medido en escena"
+            }
+          ]
+        }
+      ],
+      "peritajes": [
+        {
+          "numero_dictamen": "DIC-BAL-2026-012",
+          "disciplina": "balistica",
+          "metodologia_aplicada": "Pesaje en balanza analítica, medición de rayado helicoidal y reconstrucción de trayectoria con láser",
+          "analisis_tecnico": "El proyectil pesa 7.45 gramos y presenta seis estrías dextrógiras compatibles con calibre 9mm Luger",
+          "conclusiones": "El disparo se realizó con ángulo ascendente de 12 grados desde aproximadamente 8 metros de distancia",
+          "fecha_emision": "2026-04-10",
+          "perito_doc": "CC-1053800109",
+          "evidencias_analizadas": ["EV-012-01"]
+        }
+      ],
+      "documentos_forenses": [
+        {
+          "titulo": "Acta de fijación fotográfica y recuperación de proyectil RAD-2026-012",
+          "tipo_documento": "acta_inspeccion",
+          "idioma": "es",
+          "fecha_documento": "2026-04-02",
+          "ruta_archivo": "data/parte2/documentos/doc_33.txt",
+          "numero_dictamen_ref": null
+        },
+        {
+          "titulo": "Dictamen de balística de efectos y trayectoria láser RAD-2026-012",
+          "tipo_documento": "dictamen_pericial",
+          "idioma": "es",
+          "fecha_documento": "2026-04-10",
+          "ruta_archivo": "data/parte2/documentos/doc_34.txt",
+          "numero_dictamen_ref": "DIC-BAL-2026-012"
+        },
+        {
+          "titulo": "Informe de morfometría y estrías del proyectil EV-012-01 RAD-2026-012",
+          "tipo_documento": "informe_tecnico",
+          "idioma": "es",
+          "fecha_documento": "2026-04-11",
+          "ruta_archivo": "data/parte2/documentos/doc_35.txt",
+          "numero_dictamen_ref": "DIC-BAL-2026-012"
+        }
+      ]
+    },
+    {
+      "codigo_radicado": "RAD-2026-013",
+      "delito_investigado": "Falsedad en documento privado y uso de pagaré adulterado",
+      "fecha_apertura": "2026-04-16",
+      "estado": "en_peritaje",
+      "fiscal_asignado_doc": "CC-1053800105",
+      "evidencias": [
+        {
+          "codigo_rotulo": "EV-013-01",
+          "tipo_evidencia": "fisica",
+          "descripcion_macroscopica": "Pagaré original No. 45892 impreso en papel bond tamaño oficio con firma manuscrita en tinta azul",
+          "lugar_fijacion": "Carpeta contractual entregada en despacho fiscal",
+          "fecha_hora_hallazgo": "2026-04-16T15:00:00-05:00",
+          "estado": "en_laboratorio",
+          "evidencia_padre_rotulo": null,
+          "recolector_doc": "CC-1053800106",
+          "custodio_inicial_doc": "CC-1053800106",
+          "embalajes": [
+            {
+              "tipo_recipiente": "Funda plástica rígida libre de ácido dentro de sobre sellado",
+              "numero_precinto": "PREC-2026-013-A",
+              "estado_precinto": "intacto",
+              "fecha_sellado": "2026-04-16T15:20:00-05:00"
+            }
+          ],
+          "transferencias_custodia": [
+            {
+              "numero_precinto_ref": "PREC-2026-013-A",
+              "funcionario_entrega_doc": "CC-1053800106",
+              "funcionario_recibe_doc": "CC-1053800109",
+              "fecha_hora": "2026-04-17T08:40:00-05:00",
+              "motivo_traslado": "Estudio documentológico y grafológico",
+              "condicion_embalaje": "Sobre sin dobleces y precinto intacto",
+              "observaciones": "Documento preservado sin perforaciones"
+            }
+          ]
+        }
+      ],
+      "peritajes": [
+        {
+          "numero_dictamen": "DIC-DOC-2026-013",
+          "disciplina": "documentologia",
+          "metodologia_aplicada": "Inspección con luz ultravioleta, infrarroja (VSC) y microscopía estereoscópica de trazos y tintas",
+          "analisis_tecnico": "Se detectó borrado químico en la cifra numérica y adición de un cero con tinta de distinta fluorescencia",
+          "conclusiones": "El pagaré presenta adulteración física por adición en el monto y firma ejecutada con presión irregular",
+          "fecha_emision": "2026-04-24",
+          "perito_doc": "CC-1053800109",
+          "evidencias_analizadas": ["EV-013-01"]
+        }
+      ],
+      "documentos_forenses": [
+        {
+          "titulo": "Acta de recepción y embalaje de pagaré dubitado RAD-2026-013",
+          "tipo_documento": "acta_inspeccion",
+          "idioma": "es",
+          "fecha_documento": "2026-04-16",
+          "ruta_archivo": "data/parte2/documentos/doc_36.txt",
+          "numero_dictamen_ref": null
+        },
+        {
+          "titulo": "Dictamen pericial de documentología y espectroscopía de tintas RAD-2026-013",
+          "tipo_documento": "dictamen_pericial",
+          "idioma": "es",
+          "fecha_documento": "2026-04-24",
+          "ruta_archivo": "data/parte2/documentos/doc_37.txt",
+          "numero_dictamen_ref": "DIC-DOC-2026-013"
+        },
+        {
+          "titulo": "Informe comparativo de trazos manuscritos y presión de firma RAD-2026-013",
+          "tipo_documento": "informe_tecnico",
+          "idioma": "es",
+          "fecha_documento": "2026-04-25",
+          "ruta_archivo": "data/parte2/documentos/doc_38.txt",
+          "numero_dictamen_ref": "DIC-DOC-2026-013"
+        }
+      ]
+    },
+    {
+      "codigo_radicado": "RAD-2026-014",
+      "delito_investigado": "Corrupción de alimentos y suministro de bebida adulterada",
+      "fecha_apertura": "2026-05-03",
+      "estado": "en_peritaje",
+      "fiscal_asignado_doc": "CC-1053800105",
+      "evidencias": [
+        {
+          "codigo_rotulo": "EV-014-01",
+          "tipo_evidencia": "fisica",
+          "descripcion_macroscopica": "Botella de vidrio ámbar de 375 ml con líquido incoloro y etiqueta comercial sin estampilla",
+          "lugar_fijacion": "Bodega posterior de establecimiento nocturno, estante inferior",
+          "fecha_hora_hallazgo": "2026-05-03T01:15:00-05:00",
+          "estado": "en_laboratorio",
+          "evidencia_padre_rotulo": null,
+          "recolector_doc": "CC-1053800106",
+          "custodio_inicial_doc": "CC-1053800106",
+          "embalajes": [
+            {
+              "tipo_recipiente": "Contenedor térmico hermético con separador acolchado",
+              "numero_precinto": "PREC-2026-014-A",
+              "estado_precinto": "intacto",
+              "fecha_sellado": "2026-05-03T01:40:00-05:00"
+            }
+          ],
+          "transferencias_custodia": [
+            {
+              "numero_precinto_ref": "PREC-2026-014-A",
+              "funcionario_entrega_doc": "CC-1053800106",
+              "funcionario_recibe_doc": "CC-1053800109",
+              "fecha_hora": "2026-05-03T08:00:00-05:00",
+              "motivo_traslado": "Análisis toxicológico y cuantificación de alcoholes",
+              "condicion_embalaje": "Contenedor refrigerado con precinto intacto",
+              "observaciones": "Mantenido a 4 grados Celsius durante traslado"
+            }
+          ]
+        },
+        {
+          "codigo_rotulo": "EV-014-01-S1",
+          "tipo_evidencia": "fisica",
+          "descripcion_macroscopica": "Alícuota líquida de 10 ml extraída de EV-014-01 para cromatografía de gases",
+          "lugar_fijacion": "Laboratorio de Toxicología, cabina de extracción 03",
+          "fecha_hora_hallazgo": "2026-05-03T11:20:00-05:00",
+          "estado": "en_laboratorio",
+          "evidencia_padre_rotulo": "EV-014-01",
+          "recolector_doc": "CC-1053800109",
+          "custodio_inicial_doc": "CC-1053800109",
+          "embalajes": [
+            {
+              "tipo_recipiente": "Vial de vidrio borosilicato con septum hermético",
+              "numero_precinto": "PREC-2026-014-B",
+              "estado_precinto": "intacto",
+              "fecha_sellado": "2026-05-03T11:35:00-05:00"
+            }
+          ],
+          "transferencias_custodia": []
+        }
+      ],
+      "peritajes": [
+        {
+          "numero_dictamen": "DIC-TOX-2026-014",
+          "disciplina": "toxicologia",
+          "metodologia_aplicada": "Cromatografía de gases acoplada a detector de ionización de llama (GC-FID)",
+          "analisis_tecnico": "La alícuota EV-014-01-S1 registró concentración de metanol de 1840 mg/100 ml de alcohol anhidro",
+          "conclusiones": "La bebida excede ampliamente el límite sanitario permitido de metanol y resulta no apta para consumo humano",
+          "fecha_emision": "2026-05-09",
+          "perito_doc": "CC-1053800109",
+          "evidencias_analizadas": ["EV-014-01", "EV-014-01-S1"]
+        }
+      ],
+      "documentos_forenses": [
+        {
+          "titulo": "Acta de incautación de licor sospechoso y cadena de frío RAD-2026-014",
+          "tipo_documento": "acta_inspeccion",
+          "idioma": "es",
+          "fecha_documento": "2026-05-03",
+          "ruta_archivo": "data/parte2/documentos/doc_39.txt",
+          "numero_dictamen_ref": null
+        },
+        {
+          "titulo": "Dictamen toxicológico por cromatografía de gases GC-FID RAD-2026-014",
+          "tipo_documento": "dictamen_pericial",
+          "idioma": "es",
+          "fecha_documento": "2026-05-09",
+          "ruta_archivo": "data/parte2/documentos/doc_40.txt",
+          "numero_dictamen_ref": "DIC-TOX-2026-014"
+        }
+      ]
+    }
+  ]
+}

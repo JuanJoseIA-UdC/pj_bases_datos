@@ -1,0 +1,72 @@
+[
+  {
+    "id_pregunta_ref": 11,
+    "codigo_radicado": "RAD-2026-008",
+    "tipo_consulta": "hecho_puntual",
+    "texto_pregunta": "En el expediente RAD-2026-008, ¿desde qué dirección IP externa y con qué cuenta se realizó el acceso RDP exitoso, y qué número de precinto se asignó a la submuestra digital EV-008-01-S1?",
+    "ground_truth": "El acceso RDP exitoso en el expediente RAD-2026-008 se produjo el 9 de febrero de 2026 a las 02:14:03 horas desde la dirección IP externa 185.220.101.44 utilizando la cuenta tesoreria_01. La submuestra digital EV-008-01-S1 quedó sellada en una caja rígida con el precinto PREC-2026-008-B en estado intacto."
+  },
+  {
+    "id_pregunta_ref": 12,
+    "codigo_radicado": "RAD-2026-008",
+    "tipo_consulta": "multiparafo",
+    "texto_pregunta": "¿Qué acciones ejecutó el script PowerShell ofuscado sync_upd.ps1 en el equipo EV-008-01 y qué artefactos forenses permitieron recuperar su contenido tras ser borrado?",
+    "ground_truth": "El script sync_upd.ps1 ejecutó tres rutinas: primero enumeró los perfiles del navegador corporativo y copió las bases 'Login Data' y 'Local State'; segundo invocó la API local DPAPI para descifrar las contraseñas del portal bancario; y tercero empaquetó los datos en backup_0902.zip y los exfiltró mediante una petición HTTP POST a las 02:23:19 horas. Aunque el atacante borró los archivos a las 02:39 horas, los rastros se recuperaron desde el espacio no asignado de la partición NTFS, las entradas huérfanas de la tabla maestra de archivos ($MFT) y los registros de Script Block Logging (evento ID 4104)."
+  },
+  {
+    "id_pregunta_ref": 13,
+    "codigo_radicado": "RAD-2026-009",
+    "tipo_consulta": "hecho_puntual",
+    "texto_pregunta": "¿Qué reactivo químico se utilizó para la restauración del número serial limado de la pistola EV-009-01 y qué secuencia alfanumérica se logró recuperar?",
+    "ground_truth": "Se utilizó reactivo de Fry (solución de cloruro cúprico, ácido clorhídrico y agua destilada) mediante ciclos alternos de revenido químico. Tras el cuarto ciclo se recuperó la secuencia parcial 'K9-4821?', confirmando con certeza los dígitos 4, 8, 2 y 1, mientras que el séptimo carácter no fue concluyente aunque su curvatura sugiere un 3 o un 8."
+  },
+  {
+    "id_pregunta_ref": 14,
+    "codigo_radicado": "RAD-2026-009",
+    "tipo_consulta": "multiparafo",
+    "texto_pregunta": "En el expediente RAD-2026-009, ¿cómo demostraron los análisis químicos y microscópicos la relación entre la pistola EV-009-01, la submuestra EV-009-01-S1 y las vainillas EV-009-02?",
+    "ground_truth": "El hisopado EV-009-01-S1 tomado de la corredera y recámara de la pistola EV-009-01 dio positivo para nitratos, nitritos y trazas de plomo, bario y antimonio compatibles con disparo reciente. Posteriormente se hicieron tres disparos patrón con EV-009-01 y el cotejo microscópico a 20x y 40x con las dos vainillas Indumil 9mm (EV-009-02) mostró plena correspondencia en la huella de la aguja percutora, las microestrías del espaldón (bloque de cierre), la marca de la uña extractora y la deformación en la boca, concluyendo que fueron percutidas unívocamente por esa pistola."
+  },
+  {
+    "id_pregunta_ref": 15,
+    "codigo_radicado": "RAD-2026-010",
+    "tipo_consulta": "multiparafo",
+    "texto_pregunta": "Respecto al elemento EV-010-01 del expediente RAD-2026-010, ¿por qué únicamente la tarjeta 2 permitió una identificación positiva en el método ACE-V y bajo qué condiciones fue custodiado el sobre en el Almacén Central antes de ir a lofoscopia?",
+    "ground_truth": "La tarjeta 1 se descartó por arrastre lateral severo debido a deslizamiento palmar y la tarjeta 3 por conservar solo seis puntos característicos, por debajo del umbral técnico. La tarjeta 2 presentó una presilla interna nítida que logró coincidencia positiva en AFIS y verificación a ciegas con 14 puntos característicos frente al dedo índice derecho de referencia. Antes de llegar a lofoscopia el 6 de marzo a las 08:30 horas con precinto PREC-2026-010-A íntegro, el sobre permaneció en el Almacén Central en la bóveda de evidencias documentales, anaquel B-04, en posición horizontal dentro de una bandeja rígida a 19 grados Celsius y 48% de humedad relativa."
+  },
+  {
+    "id_pregunta_ref": 16,
+    "codigo_radicado": "RAD-2026-011",
+    "tipo_consulta": "hecho_puntual",
+    "texto_pregunta": "¿Qué etiqueta de software de edición apareció en los metadatos EXIF de los comprobantes bancarios recuperados del teléfono EV-011-01 y en cuántos de los 29 archivos analizados estuvo presente?",
+    "ground_truth": "En 26 de los 29 comprobantes bancarios analizados del teléfono Samsung Galaxy A54 (EV-011-01) se encontró la etiqueta 'Software: PixelLab Mobile v2.1' junto con rastros de exportación JPEG con perfil de color modificado."
+  },
+  {
+    "id_pregunta_ref": 17,
+    "codigo_radicado": "RAD-2026-011",
+    "tipo_consulta": "multiparafo",
+    "texto_pregunta": "¿Qué hallazgos combinados en bases de datos SQLite, metadatos EXIF y análisis de nivel de error (ELA) confirmaron que los comprobantes del expediente RAD-2026-011 fueron falsificados en el dispositivo EV-011-01?",
+    "ground_truth": "En SQLite (msgstore.db y msgstore.db-wal) se recuperaron 42 conversaciones eliminadas con patrones de suplantación y registros de envío masivo, además de 14 plantillas bancarias en blanco en /DCIM/Edited. El análisis EXIF detectó la etiqueta PixelLab Mobile v2.1 en 26 de 29 comprobantes con fechas de modificación inferiores a tres minutos antes de su envío. El análisis ELA reveló alta discrepancia de compresión exactamente sobre el valor transferido, el número de referencia y el nombre del beneficiario, y al cruzar con la tabla message_media se confirmó que 19 comprobantes adulterados fueron enviados directamente a víctimas denunciantes."
+  },
+  {
+    "id_pregunta_ref": 18,
+    "codigo_radicado": "RAD-2026-012",
+    "tipo_consulta": "hecho_puntual",
+    "texto_pregunta": "Según el dictamen DIC-BAL-2026-012, ¿cuál fue la masa neta del proyectil EV-012-01, cuántas estrías y en qué sentido presentó, y desde qué ángulo y distancia aproximada se efectuó el disparo?",
+    "ground_truth": "El proyectil EV-012-01 registró una masa neta de 7.45 gramos (aproximadamente 115 granos) y presentó seis estrías dextrógiras compatibles con calibre 9mm Luger. La reconstrucción láser determinó un disparo con ángulo vertical ascendente de 12 grados desde una distancia aproximada de 8 metros de la fachada comercial."
+  },
+  {
+    "id_pregunta_ref": 19,
+    "codigo_radicado": "RAD-2026-013",
+    "tipo_consulta": "multiparafo",
+    "texto_pregunta": "¿Qué hallazgos ópticos (luz ultravioleta e infrarroja) y grafológicos demostraron que el pagaré No. 45892 (EV-013-01) fue adulterado en su monto y que su firma no es auténtica?",
+    "ground_truth": "Bajo luz ultravioleta de 365 nm se detectó un halo de fluorescencia apagada propio de borrado químico en la casilla del monto, y bajo luminiscencia infrarroja a 780 nm el último dígito '0' adicionado (que cambió $8.000.000 a $80.000.000) mostró una fluorescencia distinta a la de los demás caracteres, coincidiendo en respuesta espectral con la tinta de la firma dubitada. Grafológicamente, frente a seis firmas indubitadas, la firma del pagaré presentó un surco de presión profundo y uniforme, cinco botones de detención con exceso de tinta, un enlace inicial reconstruido en dos tiempos, inclinación de 6 grados frente a los 18 grados originales y microtemblores propios de imitación servil."
+  },
+  {
+    "id_pregunta_ref": 20,
+    "codigo_radicado": "RAD-2026-014",
+    "tipo_consulta": "hecho_puntual",
+    "texto_pregunta": "En el expediente RAD-2026-014, ¿qué concentración de metanol arrojó la cromatografía de gases sobre la alícuota EV-014-01-S1, qué precinto se asignó a esa submuestra y a qué temperatura se mantuvo la botella original EV-014-01 durante su traslado?",
+    "ground_truth": "La cromatografía de gases GC-FID sobre la alícuota EV-014-01-S1 determinó una concentración promedio de metanol de 1840 mg/100 ml de alcohol anhidro (más de dieciocho veces el límite sanitario de 100 mg/100 ml AA). La submuestra EV-014-01-S1 fue sellada en un vial con el precinto PREC-2026-014-B, y la botella original EV-014-01 se trasladó en un contenedor térmico refrigerado mantenido a 4 grados Celsius."
+  }
+]

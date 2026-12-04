@@ -1,0 +1,17 @@
+ACTA DE ALLANAMIENTO E INCAUTACIÓN DE DISPOSITIVO MÓVIL
+Radicado: RAD-2026-011
+Fecha de diligencia: 18 de marzo de 2026
+Despacho asignado: Fiscalía Seccional Caldas — Dra. Laura Sofía Mejía (CC-1053800105)
+Investigador recolector: Andrés Felipe Giraldo (CC-1053800106), CTI Seccional Manizales
+
+1. APERTURA DE LA DILIGENCIA Y CONTEXTO INVESTIGATIVO
+Siendo las 06:15 horas del 18 de marzo de 2026, personal del Cuerpo Técnico de Investigación (CTI) Seccional Manizales dio cumplimiento a la orden de registro y allanamiento expedida dentro del radicado RAD-2026-011 por los delitos de suplantación de identidad y estafa mediante mensajería móvil. La indagación se originó a partir de múltiples denuncias ciudadanas en las que las víctimas recibieron mensajes de WhatsApp haciéndose pasar por familiares en situación de emergencia económica, acompañados de falsos comprobantes de transferencia bancaria para inducir consignaciones urgentes.
+
+2. HALLAZGO Y FIJACIÓN DEL DISPOSITIVO EN ESCENA
+Durante la inspección de la habitación principal del inmueble, siendo las 06:40 horas, se localizó sobre la mesa de noche un teléfono inteligente marca Samsung, modelo Galaxy A54, de color negro, con funda de silicona transparente, pantalla encendida pero bloqueada mediante patrón de seguridad y bandeja de tarjeta SIM presente en el borde superior. En la barra de notificaciones de la pantalla bloqueada se observaban alertas activas de conexión de datos móviles y red Wi-Fi. Se realizó la fijación fotográfica en planos general, medio y primer plano con testigo métrico, registrando el estado visible de la pantalla y asignándole el código de rótulo EV-011-01.
+
+3. PROCEDIMIENTO DE AISLAMIENTO DE RED Y EMBALAJE
+Dado que los dispositivos móviles conectados a redes celulares o inalámbricas pueden recibir comandos remotos de borrado de fábrica o restablecimiento de cuenta, no se intentó desbloquear el equipo ni manipular la pantalla táctil para activar el modo avión desde el menú desplegable. En su lugar, siguiendo el protocolo de preservación de evidencia móvil, a las 06:55 horas el teléfono EV-011-01 fue introducido de inmediato en una bolsa Faraday inhibidora de señal de radiofrecuencia (RF), verificando el cierre hermético de doble pliegue y asegurando la abertura con el precinto numérico único PREC-2026-011-A en estado intacto.
+
+4. CUSTODIA INICIAL Y REMISIÓN URGENTE AL LABORATORIO
+El investigador Andrés Felipe Giraldo asumió la custodia inicial del elemento EV-011-01 desde el instante de su incautación. Con el fin de evitar el

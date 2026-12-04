@@ -1,0 +1,17 @@
+ACTA DE INSPECCIÓN JUDICIAL Y FIJACIÓN DE EVIDENCIA DIGITAL
+Radicado: RAD-2026-008
+Fecha de diligencia: 10 de febrero de 2026
+Despacho asignado: Fiscalía Seccional Caldas — Dra. Laura Sofía Mejía (CC-1053800105)
+Investigador recolector: Andrés Felipe Giraldo (CC-1053800106), CTI Seccional Manizales
+
+1. CONTEXTO Y APERTURA DE LA DILIGENCIA
+Siendo las 08:50 horas del 10 de febrero de 2026, personal del Cuerpo Técnico de Investigación (CTI) Seccional Manizales se presentó en la oficina de tesorería, ubicada en el piso 3 de la sede administrativa, en atención a la denuncia instaurada por acceso abusivo a sistema informático y transferencia no consentida de activos. La diligencia se realizó en presencia del jefe de seguridad informática de la entidad afectada, quien manifestó que durante la madrugada del 9 de febrero se registraron tres operaciones de dispersión bancaria por fuera del horario autorizado desde el equipo asignado a la coordinación de pagos.
+
+2. DESCRIPCIÓN MACROSCÓPICA Y FIJACIÓN DEL ELEMENTO
+A las 09:15 horas se procedió a la fijación fotográfica de plano general, plano medio y primer plano del puesto de trabajo número cuatro. Sobre el escritorio principal se halló un computador portátil marca Dell, modelo Latitude 5420, de color gris metálico, con etiqueta de activo fijo institucional adherida en la cubierta inferior y cargador conectado a la toma regulada. El equipo se encontraba encendido en pantalla de bloqueo del sistema operativo Windows, sin periféricos de almacenamiento externo conectados en sus puertos USB ni lectores de tarjetas ocupados. Se asignó al elemento el código de rótulo EV-008-01 y se documentó su número de serie físico en el formato de inventario de escena.
+
+3. PROCEDIMIENTO DE AISLAMIENTO Y EMBALAJE
+Siguiendo el protocolo de preservación de evidencia digital para equipos corporativos con sospecha de intrusión remota, se desconectó el cable de red Ethernet del puerto lateral y se verificó mediante el interruptor físico y los indicadores luminosos la interrupción de la conectividad inalámbrica para evitar el borrado remoto de registros. Posteriormente se ejecutó el apagado controlado documentando la hora exacta de cierre. A las 09:40 horas, el computador portátil EV-008-01 fue introducido en una bolsa antiestática con cierre térmico de seguridad, asegurada con el precinto único número PREC-2026-008-A, el cual quedó en estado intacto, firmado por el recolector y por el testigo de la entidad.
+
+4. INICIO DE CADENA DE CUSTODIA Y TRASLADO
+El investigador Andrés Felipe Giraldo asumió la custodia inicial del elemento EV-008-01 desde el momento de su recolección y sellado en la oficina de tesorería. Siendo las 11:30 horas del mismo 10 de febrero de 2026, se realizó la primera transferencia de custodia en el Almacén Central de Evidencias, donde la funcionaria Marcela Orozco Restrepo (CC-1053800107) recibió la bolsa antiestática sellada sin rasgaduras y con el precinto PREC-2026-008-A legible e íntegro. Se dejó constancia fotográfica del ingreso al almacén a la espera de la orden de remisión al Laboratorio de Informática Forense para la adquisición bit a bit de la unidad de almacenamiento interna.

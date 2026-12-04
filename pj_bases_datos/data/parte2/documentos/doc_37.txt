@@ -1,0 +1,17 @@
+DICTAMEN PERICIAL DE DOCUMENTOLOGÍA Y ESPECTROSCOPÍA DE TINTAS
+Número de dictamen: DIC-DOC-2026-013
+Radicado asociado: RAD-2026-013
+Fecha de emisión: 24 de abril de 2026
+Perito responsable: Diana Carolina Quintero (CC-1053800109), Laboratorio Regional de Criminalística
+
+1. RECEPCIÓN DE EVIDENCIA Y VERIFICACIÓN DE CUSTODIA
+El 17 de abril de 2026 a las 08:40 horas ingresó al Laboratorio Regional de Criminalística el elemento rotulado como EV-013-01, entregado por el investigador Andrés Felipe Giraldo (CC-1053800106) dentro del expediente RAD-2026-013. El sobre de papel manila rígido se recibió sin dobleces y con el precinto PREC-2026-013-A completamente intacto. En su interior, protegido por una funda plástica rígida libre de ácido, se encontró el pagaré original número 45892 impreso en papel bond tamaño oficio con firma manuscrita en tinta azul, preservado sin perforaciones ni pliegues.
+
+2. METODOLOGÍA DE ANÁLISIS FÍSICO Y ÓPTICO
+El pagaré EV-013-01 fue sometido a examen no destructivo mediante comparador videoespectral (VSC) utilizando fuentes de luz blanca incidente, luz rasante, radiación ultravioleta (254 nm y 365 nm) e infrarrojo cercano (entre 645 nm y 1000 nm), complementado con microscopía estereoscópica a aumentos de 10x a 45x. El objetivo técnico fue evaluar la homogeneidad del sustrato de papel, la composición óptica de las tintas manuscritas en la casilla de valor numérico y las características estructurales de la firma dubitada.
+
+3. HALLAZGOS SOBRE ADULTERACIÓN QUÍMICA Y ADICIÓN DE TINTAS
+Bajo radiación ultravioleta de 365 nm se observó un halo de fluorescencia apagada y alteración del blanqueador óptico del papel bond exactamente sobre el extremo derecho de la casilla del monto numérico y sobre la línea de valor en letras, evidencia típica de la aplicación localizada de un agente decolorante (borrado químico) para eliminar el trazo original de cierre de cifra. Al inspeccionar los dígitos bajo luminiscencia infrarroja a 780 nm, los siete primeros caracteres ("8.000.00") respondieron de manera uniforme absorbiendo la radiación, mientras que el último dígito "0" adicionado al final exhibió una respuesta de fluorescencia claramente distinta, demostrando que fue trazado con un bolígrafo de tinta azul de formulación química diferente. Bajo microscopía estereoscópica se constató además un leve levantamiento de fibras de celulosa y corrimiento del pigmento en la zona tratada químicamente.
+
+4. EVALUACIÓN PRELIMINAR DE LA FIRMA Y CONCLUSIONES PERICIALES
+Complementariamente, la observación microscópica de la firma manuscrita en tinta azul evidenció paradas abruptas, temblores de inseguridad en curvas descendentes y una presión irregular impropia de un trazo espontáneo. En conclusión, el análisis documentológico y espectral del elemento EV-013-01 determina de forma concluyente que el pagaré No. 45892 presenta adulteración física mediante borrado químico y adición de un cero con tinta de distinta fluorescencia para alterar el monto original, así como una firma ejecutada con presión irregular compatible con imitación.

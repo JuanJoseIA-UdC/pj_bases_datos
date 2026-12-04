@@ -1,0 +1,19 @@
+DICTAMEN PERICIAL DE BALÍSTICA COMPARATIVA Y RESIDUOS DE DISPARO
+Número de dictamen: DIC-BAL-2026-009
+Radicado asociado: RAD-2026-009
+Fecha de emisión: 2 de marzo de 2026
+Perito responsable: Diana Carolina Quintero (CC-1053800109), Laboratorio Regional de Criminalística
+
+1. RECEPCIÓN DE EVIDENCIAS Y TOMA DE SUBMUESTRA
+El 23 de febrero de 2026 se recibieron directamente del investigador Andrés Felipe Giraldo (CC-1053800106) dos elementos materiales probatorios: la pistola semiautomática calibre 9mm rotulada como EV-009-01 (recibida a las 07:50 horas en caja sellada con cinta de seguridad y precinto PREC-2026-009-A intacto, verificada descargada) y las dos vainillas percutidas marca Indumil rotuladas como EV-009-02 (recibidas a las 07:55 horas en sobre manila acolchado con precinto PREC-2026-009-C intacto).
+
+Antes de efectuar cualquier prueba de disparo patrón, a las 10:15 horas en la mesa de inspección 01 del Laboratorio de Balística, se tomó una submuestra consistente en un hisopado de algodón estéril impregnado con ácido nítrico diluido sobre la corredera interna y la recámara de EV-009-01 para detección de residuos de disparo. A esta submuestra se le asignó el código de rótulo EV-009-01-S1, quedando embalada a las 10:30 horas en un tubo de ensayo plástico con tapa rosca y sello bajo el precinto PREC-2026-009-B en estado intacto, bajo custodia inicial de la suscrita perito.
+
+2. METODOLOGÍA DE PRUEBA DE DISPAROS PATRÓN Y ANÁLISIS QUÍMICO
+La submuestra EV-009-01-S1 fue sometida a prueba colorimétrica de nitritos y análisis instrumental complementario, arrojando presencia positiva de nitratos, nitritos y trazas metálicas de plomo, bario y antimonio compatibles con deflagración reciente de pólvora sin humo. Posteriormente, se verificó el estado mecánico de los sistemas de seguridad y disparo de la pistola EV-009-01, comprobando que el arma era plenamente apta para producir disparos. Se efectuaron tres disparos patrón en tanque recuperador de agua utilizando munición calibre 9mm Luger de referencia, recolectando las vainillas testigo para su cotejo.
+
+3. COTEJO MICROSCÓPICO COMPARATIVO
+Las dos vainillas dubitadas del elemento EV-009-02 fueron limpiadas en baño ultrasónico suave y montadas en el microscopio de comparación balística Leica junto con las vainillas testigo obtenidas de la pistola EV-009-01. El análisis a aumentos de 20x y 40x evidenció plena correspondencia morfológica y dimensional en tres zonas críticas: la huella de percusión hemisférica producida por la aguja percutora, las microestrías paralelas de la cara del bloque de cierre (espaldón) y la marca de arrastre dejada por la uña extractora sobre la garganta del culote. Adicionalmente, la deformación leve en la boca de ambas vainillas concuerda con la geometría de la ventana de eyección del arma incautada.
+
+4. CONCLUSIONES PERICIALES
+Con fundamento en la microscopía comparativa y la verificación química sobre la submuestra EV-009-01-S1, se concluye que: primero, la pistola semiautomática EV-009-01 presenta residuos compatibles con disparo reciente y se encuentra en condiciones mecánicas aptas para disparar; segundo, las dos vainillas calibre 9mm marca Indumil rotuladas como EV-009-02 fueron percutidas de manera unívoca por la pistola EV-009-01 incautada en el expediente RAD-2026-009.
