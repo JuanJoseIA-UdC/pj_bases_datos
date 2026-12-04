@@ -1,0 +1,8 @@
+psycopg[binary]>=3.2.0
+python-dotenv>=1.0.0
+sentence-transformers>=3.0.0
+open-clip-torch>=2.26.0
+pillow>=10.0.0
+groq>=0.11.0
+ragas>=0.2.0
+datasets>=2.20.0
