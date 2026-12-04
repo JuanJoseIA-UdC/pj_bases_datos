@@ -1,84 +1,59 @@
-# Entrega 1 — Sistema híbrido relacional-vectorial
+# Sistema Híbrido Relacional-Vectorial para Evidencias Forenses (RAG)
 
-Proyecto de Bases de Datos Relacionales, Universidad de Caldas. Dominio:
-gestión de expedientes y cadena de custodia de evidencias forenses ficticias.
+Proyecto final de Bases de Datos Relacionales, Universidad de Caldas.  
+Dominio: gestión de expedientes judiciales, cadena de custodia de evidencias forenses físicas y digitales (datos ficticios) y recuperación aumentada por generación (RAG) con evaluación RAGAS.
 
-## Contenido
+## Entorno y arquitectura
 
-| Archivo | Propósito |
+El sistema opera sobre **Neon Serverless PostgreSQL** con la extensión **pgvector** habilitada de forma nativa:
+- **Motor:** PostgreSQL 16 (Neon Cloud — AWS)
+- **Extensión vectorial:** `pgvector` (`VECTOR(384)` para texto y `VECTOR(512)` para imágenes)
+- **Embeddings de texto (español):** `intfloat/multilingual-e5-small` (384 dims, con prefijos `"passage: "` y `"query: "`)
+- **Embeddings multimodales (imagen / texto-imagen):** `CLIP ViT-B/32` (512 dims)
+- **LLM generador (RAG):** Groq API (`llama-3.1-8b-instant`, `temperature = 0.0`)
+
+## Contenido del repositorio
+
+| Archivo / Carpeta | Propósito |
 |---|---|
-| `compose.yaml` | PostgreSQL 16 con pgvector, puerto local y volumen persistente. |
-| `.env.example` | Plantilla de configuración, sin credenciales reales. |
-| `sql/schema.sql` | DDL de 14 tablas, restricciones, seis triggers y dos índices HNSW. |
+| `.env.example` | Plantilla de variables de entorno (`DATABASE_URL` y `GROQ_API_KEY`), sin credenciales reales. |
+| `requirements.txt` | Dependencias de Python para carga relacional, embeddings, pipeline RAG y evaluación RAGAS. |
+| `sql/schema.sql` | DDL del esquema relacional y vectorial, restricciones, triggers de custodia e integridad y dos índices HNSW coseno. |
 | `sql/pruebas_schema.sql` | Casos válidos e inválidos con datos ficticios y `ROLLBACK`. |
-| `scripts/validar_entrega.ps1` | Arranque, creación inicial del esquema y validación en PowerShell. |
+| `scripts/validar_entrega.ps1` | Aplicación del esquema y ejecución de pruebas de integridad en Neon desde PowerShell. |
+| `scripts/00_seed_relacional.py` | Carga relacional idempotente en Neon a partir del corpus en `data/`. |
+| `data/` | Corpus ficticio dividido en `parte1/` y `parte2/` (expedientes, documentos `.txt`, fotografías y preguntas de evaluación). |
+| `docs/protocolo.md` | Protocolo experimental fijo para la comparación de estrategias de chunking (`fixed-size`, `sentence-aware`, `semantic`). |
 
-El informe académico, los anexos y la guía del docente se mantienen localmente
-en `docs/` y se entregan por separado. Esa carpeta está excluida de Git y no
-forma parte de una copia descargada del repositorio.
+## Configuración inicial
 
-## Ejecutar y comprobar
+Requisitos: Python 3.10 o posterior, cliente `psql` (opcional para scripts SQL) y acceso a una base de datos en **Neon Serverless** con `pgvector`.
 
-Requisitos en Windows: PowerShell 5.1 o posterior y Docker Desktop abierto con
-el motor Linux funcionando.
-En PowerShell, desde esta carpeta:
+1. Clonar el repositorio, ubicarse en `pj_bases_datos/` y crear el archivo `.env` a partir de la plantilla:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+   Luego completar `DATABASE_URL` (conexión directa a Neon) y `GROQ_API_KEY` dentro de `.env`.
 
-```powershell
-.\scripts\validar_entrega.ps1
-```
+2. Crear un entorno virtual e instalar las dependencias de Python:
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
 
-El script crea `.env` con una contraseña aleatoria si no existe, inicia el
-servicio y espera a que esté disponible. Crea el esquema únicamente cuando
-`public` está vacío. Si ya existen 14 tablas, ejecuta las pruebas sin volver a
-crear el esquema; si la estructura no corresponde al proyecto, la validación
-falla. No borra tablas ni volúmenes.
+3. Validar el esquema SQL en Neon (requiere `psql` en el `PATH`):
+   ```powershell
+   .\scripts\validar_entrega.ps1
+   ```
 
-Las pruebas insertan datos ficticios en las 14 tablas, comprueban restricciones
-y consultas vectoriales básicas y revierten la transacción. El registro final
-se genera localmente en `docs/evidencias/validacion_sql.txt`, incluyendo los fallos
-si los hubiera. El script crea esa carpeta si no existe; su contenido no se sube
-a GitHub. La configuración resuelta y la contraseña no se escriben en ese archivo.
+4. Ejecutar la carga relacional idempotente del corpus disponible en `data/`:
+   ```powershell
+   python scripts/00_seed_relacional.py
+   ```
 
-Para otro sistema operativo, configurar `.env` a partir de `.env.example` e
-iniciar el servicio con `docker compose up -d --wait db`. Ejecutar
-`sql/schema.sql` una sola vez en una base vacía y luego `sql/pruebas_schema.sql`
-con `psql -X -v ON_ERROR_STOP=1` conectado al servidor.
+## Protocolo experimental
 
-## Uso cotidiano
+Los parámetros fijos del experimento de fragmentación (`fixed-size`, `sentence-aware` y `semantic`), el tope de 192 tokens por chunk, la recuperación (`top_k = 5`, `top_k_img = 2`) y las métricas de evaluación RAGAS están documentados en [`docs/protocolo.md`](docs/protocolo.md).
 
-```powershell
-# Estado del contenedor
-docker compose ps
-
-# Consola SQL con los valores predeterminados de .env.example
-docker compose exec db psql -X -U postgres -d cadena_custodia
-
-# Detener y volver a iniciar sin eliminar el volumen
-docker compose stop db
-docker compose up -d --wait db
-```
-
-En la consola SQL, `\dt` lista las tablas y `\q` permite salir.
-Desde una herramienta externa, conectar a `127.0.0.1:5433`, base
-`cadena_custodia`, usuario `postgres` y la contraseña del archivo local `.env`.
-Si se personalizan usuario o base en `.env`, adaptar el comando de consola.
-
-## Estado de la entrega
-
-Verificado el **13/10/2026** con PostgreSQL **16.15** y pgvector **0.8.7**:
-14 tablas creadas, dos índices HNSW coseno, pruebas SQL aprobadas y cero registros
-de prueba persistentes. El script reportó 33 comprobaciones SQL correctas y pudo
-repetirse sin recrear las tablas. Los vectores utilizados son sintéticos; estas
-pruebas no certifican calidad semántica, rendimiento ni concurrencia entre sesiones.
-
-Esta entrega contiene diseño, configuración, esquema y pruebas. Los modelos de
-embeddings, la ingesta de archivos, el pipeline RAG y la evaluación experimental
-se implementarán en la entrega 2. Sus tablas se incluyen ahora porque son parte
-del diseño requerido.
-
-El informe académico y el plan de experimento de chunking forman parte de la
-entrega documental separada. Las evidencias pueden obtenerse ejecutando el script
-y adjuntando el archivo de resultados generado localmente.
-
-`.env` está excluido de Git y debe permanecer local. `docker compose down -v`
-elimina el volumen: no se necesita para ejecutar ni repetir estas pruebas.
+`.env` y `outputs/` están excluidos de Git para evitar exponer credenciales o artefactos locales.
