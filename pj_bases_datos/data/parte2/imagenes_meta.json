@@ -1,0 +1,302 @@
+[
+  {
+    "codigo_foto": "FOTO-031",
+    "evidencia_rotulo": "EV-008-01",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "plano_general",
+    "descripcion_tecnica": "Plano general del puesto de trabajo 4 en oficina de tesorería con computador portátil Dell Latitude 5420 encendido sobre el escritorio.",
+    "url_almacenamiento": "data/parte2/imagenes/img_31.jpg",
+    "fecha_captura": "2026-02-10T09:15:00-05:00",
+    "etiquetas": ["oficina", "portatil", "escritorio", "escena", "informatica_forense"]
+  },
+  {
+    "codigo_foto": "FOTO-032",
+    "evidencia_rotulo": "EV-008-01",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "primer_plano",
+    "descripcion_tecnica": "Primer plano de la cubierta inferior y puertos laterales del portátil EV-008-01 sin dispositivos USB conectados antes del embalaje.",
+    "url_almacenamiento": "data/parte2/imagenes/img_32.jpg",
+    "fecha_captura": "2026-02-10T09:25:00-05:00",
+    "etiquetas": ["portatil", "puertos_usb", "evidencia_digital", "fijacion"]
+  },
+  {
+    "codigo_foto": "FOTO-033",
+    "evidencia_rotulo": "EV-008-01",
+    "numero_dictamen_ref": "DIC-INF-2026-008",
+    "tipo_encuadre": "primer_plano",
+    "descripcion_tecnica": "Extracción de unidad SSD NVMe de 512 GB del portátil EV-008-01 en estación forense 02 previa conexión al bloqueador de escritura.",
+    "url_almacenamiento": "data/parte2/imagenes/img_33.jpg",
+    "fecha_captura": "2026-02-11T10:05:00-05:00",
+    "etiquetas": ["ssd", "nvme", "hardware", "laboratorio", "adquisicion"]
+  },
+  {
+    "codigo_foto": "FOTO-034",
+    "evidencia_rotulo": "EV-008-01-S1",
+    "numero_dictamen_ref": "DIC-INF-2026-008",
+    "tipo_encuadre": "plano_medio",
+    "descripcion_tecnica": "Disco duro externo de respaldo que aloja la copia forense E01 (EV-008-01-S1) junto a su caja rígida y precinto PREC-2026-008-B.",
+    "url_almacenamiento": "data/parte2/imagenes/img_34.jpg",
+    "fecha_captura": "2026-02-11T14:55:00-05:00",
+    "etiquetas": ["disco_externo", "submuestra", "embalaje", "precinto"]
+  },
+  {
+    "codigo_foto": "FOTO-035",
+    "evidencia_rotulo": "EV-008-01-S1",
+    "numero_dictamen_ref": "DIC-INF-2026-008",
+    "tipo_encuadre": "primer_plano",
+    "descripcion_tecnica": "Captura de consola forense mostrando registros de eventos RDP y decodificación del script PowerShell ofuscado sync_upd.ps1.",
+    "url_almacenamiento": "data/parte2/imagenes/img_35.jpg",
+    "fecha_captura": "2026-02-15T11:20:00-05:00",
+    "etiquetas": ["codigo", "terminal", "powershell", "logs", "intrusión"]
+  },
+  {
+    "codigo_foto": "FOTO-036",
+    "evidencia_rotulo": "EV-009-01",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "plano_general",
+    "descripcion_tecnica": "Plano general del callejón lateral junto al contenedor metálico donde fue hallada la pistola semiautomática calibre 9mm EV-009-01.",
+    "url_almacenamiento": "data/parte2/imagenes/img_36.jpg",
+    "fecha_captura": "2026-02-22T22:10:00-05:00",
+    "etiquetas": ["pistola", "arma_de_fuego", "balistica", "escena"]
+  },
+  {
+    "codigo_foto": "FOTO-037",
+    "evidencia_rotulo": "EV-009-01",
+    "numero_dictamen_ref": "DIC-BAL-2026-009",
+    "tipo_encuadre": "macro",
+    "descripcion_tecnica": "Fotografía macro del costado izquierdo del armazón de EV-009-01 mostrando el número serial parcialmente restaurado tras revenido químico.",
+    "url_almacenamiento": "data/parte2/imagenes/img_37.jpg",
+    "fecha_captura": "2026-03-03T15:10:00-05:00",
+    "etiquetas": ["serial", "metal", "pistola", "restauracion_quimica", "macro"]
+  },
+  {
+    "codigo_foto": "FOTO-038",
+    "evidencia_rotulo": "EV-009-02",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "primer_plano",
+    "descripcion_tecnica": "Primer plano con testigo métrico de las dos vainillas percutidas calibre 9mm marca Indumil (EV-009-02) sobre la calzada peatonal.",
+    "url_almacenamiento": "data/parte2/imagenes/img_38.jpg",
+    "fecha_captura": "2026-02-22T22:22:00-05:00",
+    "etiquetas": ["vainillas", "casquillos", "9mm", "balistica", "escena"]
+  },
+  {
+    "codigo_foto": "FOTO-039",
+    "evidencia_rotulo": "EV-009-01-S1",
+    "numero_dictamen_ref": "DIC-BAL-2026-009",
+    "tipo_encuadre": "primer_plano",
+    "descripcion_tecnica": "Tubo de ensayo plástico con tapa rosca y sello PREC-2026-009-B conteniendo el hisopado de residuos de disparo EV-009-01-S1.",
+    "url_almacenamiento": "data/parte2/imagenes/img_39.jpg",
+    "fecha_captura": "2026-02-23T10:32:00-05:00",
+    "etiquetas": ["hisopado", "tubo_ensayo", "submuestra", "residuos_disparo"]
+  },
+  {
+    "codigo_foto": "FOTO-040",
+    "evidencia_rotulo": "EV-009-02",
+    "numero_dictamen_ref": "DIC-BAL-2026-009",
+    "tipo_encuadre": "macro",
+    "descripcion_tecnica": "Vista en microscopio de comparación balística de las marcas de aguja percutora y espaldón entre vainilla dubitada EV-009-02 y testigo.",
+    "url_almacenamiento": "data/parte2/imagenes/img_40.jpg",
+    "fecha_captura": "2026-02-27T14:40:00-05:00",
+    "etiquetas": ["microscopio", "cotejo_balistico", "vainillas", "laboratorio"]
+  },
+  {
+    "codigo_foto": "FOTO-041",
+    "evidencia_rotulo": "EV-010-01",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "plano_general",
+    "descripcion_tecnica": "Plano general de la ventana corrediza de aluminio en el segundo piso con el seguro desplazado como punto de ingreso.",
+    "url_almacenamiento": "data/parte2/imagenes/img_41.jpg",
+    "fecha_captura": "2026-03-05T10:45:00-05:00",
+    "etiquetas": ["ventana", "aluminio", "escena", "hurto", "escalamiento"]
+  },
+  {
+    "codigo_foto": "FOTO-042",
+    "evidencia_rotulo": "EV-010-01",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "macro",
+    "descripcion_tecnica": "Impresión dactilar latente revelada con polvo magnético negro sobre el marco interno de la ventana corrediza antes del levantamiento.",
+    "url_almacenamiento": "data/parte2/imagenes/img_42.jpg",
+    "fecha_captura": "2026-03-05T11:05:00-05:00",
+    "etiquetas": ["huella_dactilar", "polvo_magnetico", "lofoscopia", "macro"]
+  },
+  {
+    "codigo_foto": "FOTO-043",
+    "evidencia_rotulo": "EV-010-01",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "plano_medio",
+    "descripcion_tecnica": "Sobre de papel manila rotulado con precinto PREC-2026-010-A intacto conteniendo las tres tarjetas de levantamiento EV-010-01.",
+    "url_almacenamiento": "data/parte2/imagenes/img_43.jpg",
+    "fecha_captura": "2026-03-05T11:32:00-05:00",
+    "etiquetas": ["sobre_manila", "embalaje", "precinto", "custodia"]
+  },
+  {
+    "codigo_foto": "FOTO-044",
+    "evidencia_rotulo": "EV-010-01",
+    "numero_dictamen_ref": "DIC-LOF-2026-010",
+    "tipo_encuadre": "macro",
+    "descripcion_tecnica": "Digitalización a 1000 dpi de la tarjeta 2 de EV-010-01 con marcación de los 14 puntos característicos coincidentes en método ACE-V.",
+    "url_almacenamiento": "data/parte2/imagenes/img_44.jpg",
+    "fecha_captura": "2026-03-10T09:50:00-05:00",
+    "etiquetas": ["huella_dactilar", "afis", "puntos_caracteristicos", "lofoscopia"]
+  },
+  {
+    "codigo_foto": "FOTO-045",
+    "evidencia_rotulo": "EV-011-01",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "plano_medio",
+    "descripcion_tecnica": "Teléfono inteligente Samsung Galaxy A54 color negro hallado sobre la mesa de noche de la habitación principal durante el allanamiento.",
+    "url_almacenamiento": "data/parte2/imagenes/img_45.jpg",
+    "fecha_captura": "2026-03-18T06:42:00-05:00",
+    "etiquetas": ["telefono", "smartphone", "allanamiento", "evidencia_digital"]
+  },
+  {
+    "codigo_foto": "FOTO-046",
+    "evidencia_rotulo": "EV-011-01",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "plano_medio",
+    "descripcion_tecnica": "Embalaje del dispositivo EV-011-01 dentro de bolsa Faraday inhibidora de señal RF cerrada con precinto numérico PREC-2026-011-A.",
+    "url_almacenamiento": "data/parte2/imagenes/img_46.jpg",
+    "fecha_captura": "2026-03-18T06:56:00-05:00",
+    "etiquetas": ["bolsa_faraday", "embalaje", "aislamiento_rf", "precinto"]
+  },
+  {
+    "codigo_foto": "FOTO-047",
+    "evidencia_rotulo": "EV-011-01",
+    "numero_dictamen_ref": "DIC-INF-2026-011",
+    "tipo_encuadre": "plano_medio",
+    "descripcion_tecnica": "Teléfono EV-011-01 conectado a estación de extracción forense móvil en laboratorio para preservación de bases de datos SQLite.",
+    "url_almacenamiento": "data/parte2/imagenes/img_47.jpg",
+    "fecha_captura": "2026-03-19T10:15:00-05:00",
+    "etiquetas": ["extraccion_movil", "smartphone", "laboratorio", "informatica_forense"]
+  },
+  {
+    "codigo_foto": "FOTO-048",
+    "evidencia_rotulo": "EV-011-01",
+    "numero_dictamen_ref": "DIC-INF-2026-011",
+    "tipo_encuadre": "primer_plano",
+    "descripcion_tecnica": "Visualización forense de comprobante bancario editado y mapa de análisis de nivel de error (ELA) sobre campos de monto y referencia.",
+    "url_almacenamiento": "data/parte2/imagenes/img_48.jpg",
+    "fecha_captura": "2026-03-24T16:00:00-05:00",
+    "etiquetas": ["comprobante", "estafa", "metadatos_exif", "edicion_digital"]
+  },
+  {
+    "codigo_foto": "FOTO-049",
+    "evidencia_rotulo": "EV-012-01",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "plano_general",
+    "descripcion_tecnica": "Plano general de la fachada comercial mostrando fractura del vidrio lateral izquierdo y orificio de impacto a 1.65 m en la columna.",
+    "url_almacenamiento": "data/parte2/imagenes/img_49.jpg",
+    "fecha_captura": "2026-04-02T07:32:00-05:00",
+    "etiquetas": ["vidrio_roto", "fachada", "impacto_bala", "escena"]
+  },
+  {
+    "codigo_foto": "FOTO-050",
+    "evidencia_rotulo": "EV-012-01",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "macro",
+    "descripcion_tecnica": "Primer plano con testigo métrico del proyectil encamisado de cobre EV-012-01 deformado en su ojiva tras su recuperación del marco de madera.",
+    "url_almacenamiento": "data/parte2/imagenes/img_50.jpg",
+    "fecha_captura": "2026-04-02T07:48:00-05:00",
+    "etiquetas": ["proyectil", "bala", "cobre", "9mm", "macro"]
+  },
+  {
+    "codigo_foto": "FOTO-051",
+    "evidencia_rotulo": "EV-012-01",
+    "numero_dictamen_ref": "DIC-BAL-2026-012",
+    "tipo_encuadre": "primer_plano",
+    "descripcion_tecnica": "Pesaje del proyectil EV-012-01 en balanza analítica digital registrando masa neta de 7.45 gramos en el Laboratorio de Balística.",
+    "url_almacenamiento": "data/parte2/imagenes/img_51.jpg",
+    "fecha_captura": "2026-04-04T09:20:00-05:00",
+    "etiquetas": ["balanza", "pesaje", "proyectil", "laboratorio"]
+  },
+  {
+    "codigo_foto": "FOTO-052",
+    "evidencia_rotulo": "EV-012-01",
+    "numero_dictamen_ref": "DIC-BAL-2026-012",
+    "tipo_encuadre": "plano_medio",
+    "descripcion_tecnica": "Reconstrucción de trayectoria balística con varilla de alineación y haz láser verde evidenciando ángulo ascendente de 12 grados.",
+    "url_almacenamiento": "data/parte2/imagenes/img_52.jpg",
+    "fecha_captura": "2026-04-06T18:45:00-05:00",
+    "etiquetas": ["laser", "trayectoria", "balistica", "reconstruccion"]
+  },
+  {
+    "codigo_foto": "FOTO-053",
+    "evidencia_rotulo": "EV-013-01",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "plano_medio",
+    "descripcion_tecnica": "Anverso completo del pagaré original No. 45892 (EV-013-01) impreso en papel bond tamaño oficio con firma manuscrita en tinta azul.",
+    "url_almacenamiento": "data/parte2/imagenes/img_53.jpg",
+    "fecha_captura": "2026-04-16T15:05:00-05:00",
+    "etiquetas": ["pagare", "documento", "firma", "documentologia"]
+  },
+  {
+    "codigo_foto": "FOTO-054",
+    "evidencia_rotulo": "EV-013-01",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "plano_medio",
+    "descripcion_tecnica": "Sobre rígido tamaño oficio con funda libre de ácido y precinto PREC-2026-013-A intacto empleado para preservar el pagaré EV-013-01.",
+    "url_almacenamiento": "data/parte2/imagenes/img_54.jpg",
+    "fecha_captura": "2026-04-16T15:22:00-05:00",
+    "etiquetas": ["sobre", "embalaje", "precinto", "documentologia"]
+  },
+  {
+    "codigo_foto": "FOTO-055",
+    "evidencia_rotulo": "EV-013-01",
+    "numero_dictamen_ref": "DIC-DOC-2026-013",
+    "tipo_encuadre": "macro",
+    "descripcion_tecnica": "Inspección bajo luz ultravioleta de 365 nm y luminiscencia infrarroja en la casilla de monto mostrando borrado químico y adición del cero final.",
+    "url_almacenamiento": "data/parte2/imagenes/img_55.jpg",
+    "fecha_captura": "2026-04-21T11:10:00-05:00",
+    "etiquetas": ["luz_uv", "infrarrojo", "tintas", "adulteracion", "macro"]
+  },
+  {
+    "codigo_foto": "FOTO-056",
+    "evidencia_rotulo": "EV-013-01",
+    "numero_dictamen_ref": "DIC-DOC-2026-013",
+    "tipo_encuadre": "macro",
+    "descripcion_tecnica": "Detalle microscópico a 35x de la firma manuscrita en tinta azul evidenciando botones de detención, presión irregular y microtemblores.",
+    "url_almacenamiento": "data/parte2/imagenes/img_56.jpg",
+    "fecha_captura": "2026-04-23T14:30:00-05:00",
+    "etiquetas": ["firma", "grafologia", "tinta_azul", "lupa", "macro"]
+  },
+  {
+    "codigo_foto": "FOTO-057",
+    "evidencia_rotulo": "EV-014-01",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "plano_medio",
+    "descripcion_tecnica": "Botella de vidrio ámbar de 375 ml con líquido incoloro y etiqueta comercial sin estampilla hallada en la bodega posterior.",
+    "url_almacenamiento": "data/parte2/imagenes/img_57.jpg",
+    "fecha_captura": "2026-05-03T01:18:00-05:00",
+    "etiquetas": ["botella_ambar", "licor", "toxicologia", "escena"]
+  },
+  {
+    "codigo_foto": "FOTO-058",
+    "evidencia_rotulo": "EV-014-01",
+    "numero_dictamen_ref": null,
+    "tipo_encuadre": "plano_medio",
+    "descripcion_tecnica": "Contenedor térmico hermético refrigerado a 4 grados Celsius con precinto PREC-2026-014-A intacto para cadena de frío de EV-014-01.",
+    "url_almacenamiento": "data/parte2/imagenes/img_58.jpg",
+    "fecha_captura": "2026-05-03T01:42:00-05:00",
+    "etiquetas": ["contenedor_termico", "cadena_frio", "embalaje", "precinto"]
+  },
+  {
+    "codigo_foto": "FOTO-059",
+    "evidencia_rotulo": "EV-014-01-S1",
+    "numero_dictamen_ref": "DIC-TOX-2026-014",
+    "tipo_encuadre": "primer_plano",
+    "descripcion_tecnica": "Vial de vidrio borosilicato con septum hermético y precinto PREC-2026-014-B conteniendo la alícuota líquida de 10 ml EV-014-01-S1.",
+    "url_almacenamiento": "data/parte2/imagenes/img_59.jpg",
+    "fecha_captura": "2026-05-03T11:36:00-05:00",
+    "etiquetas": ["vial", "alicuota", "submuestra", "toxicologia"]
+  },
+  {
+    "codigo_foto": "FOTO-060",
+    "evidencia_rotulo": "EV-014-01-S1",
+    "numero_dictamen_ref": "DIC-TOX-2026-014",
+    "tipo_encuadre": "plano_medio",
+    "descripcion_tecnica": "Cromatógrafo de gases acoplado a detector de ionización de llama (GC-FID) durante la corrida de cuantificación de metanol en EV-014-01-S1.",
+    "url_almacenamiento": "data/parte2/imagenes/img_60.jpg",
+    "fecha_captura": "2026-05-06T10:15:00-05:00",
+    "etiquetas": ["cromatografia", "laboratorio", "metanol", "toxicologia"]
+  }
+]
