@@ -1,0 +1,19 @@
+DICTAMEN PERICIAL TOXICOLÓGICO POR CROMATOGRAFÍA DE GASES (GC-FID)
+Número de dictamen: DIC-TOX-2026-014
+Radicado asociado: RAD-2026-014
+Fecha de emisión: 9 de mayo de 2026
+Perito responsable: Diana Carolina Quintero (CC-1053800109), Laboratorio Regional de Criminalística
+
+1. RECEPCIÓN DE LA EVIDENCIA Y TOMA DE SUBMUESTRA (ALÍCUOTA)
+El 3 de mayo de 2026 a las 08:00 horas ingresó al Laboratorio Regional de Criminalística el elemento rotulado como EV-014-01, remitido por el investigador Andrés Felipe Giraldo (CC-1053800106) dentro del expediente RAD-2026-014. El contenedor térmico hermético refrigerado llegó a 4 grados Celsius y con el precinto PREC-2026-014-A en estado intacto. Al retirar el envase de vidrio ámbar de 375 ml se confirmó la presencia de un líquido incoloro en una botella con etiqueta comercial sin estampilla de control fiscal.
+
+A las 11:20 horas del mismo 3 de mayo de 2026, en la cabina de extracción 03 del Laboratorio de Toxicología, se procedió a homogeneizar suavemente el contenido original y extraer mediante pipeta volumétrica calibrada una alícuota líquida de exactamente 10 mililitros destinada al análisis instrumental por cromatografía de gases. A esta submuestra se le asignó el código de rótulo EV-014-01-S1, quedando envasada a las 11:35 horas dentro de un vial de vidrio borosilicato con septum hermético sellado con el precinto PREC-2026-014-B en estado intacto, bajo custodia inicial de la suscrita perito.
+
+2. METODOLOGÍA ANALÍTICA INSTRUMENTAL
+El análisis cualitativo y cuantitativo de compuestos volátiles y alcoholes se realizó sobre la alícuota EV-014-01-S1 empleando cromatografía de gases acoplada a detector de ionización de llama (GC-FID) con columna capilar específica para alcoholes y muestreador automático de espacio de cabeza (headspace). Se utilizó n-propanol como estándar interno y curvas de calibración certificadas de cinco puntos para etanol, metanol, acetaldehído, isopropanol y alcoholes superiores, ejecutando las inyecciones por triplicado junto con blancos de reactivo y controles de calidad certificados.
+
+3. RESULTADOS DE CUANTIFICACIÓN DE ALCOHOLES
+Los cromatogramas obtenidos a partir de la submuestra EV-014-01-S1 arrojaron un grado alcohólico total de 29.4 por ciento volumen/volumen y un pico prominente en el tiempo de retención característico del metanol, sin interferencias de matriz. La cuantificación promedio de las tres réplicas determinó una concentración de metanol de 1840 miligramos por cada 100 mililitros de alcohol anhidro (1840 mg/100 ml AA), valor que supera en más de dieciocho veces el límite máximo sanitario reglamentario permitido para bebidas destiladas de consumo humano (100 mg/100 ml AA). Adicionalmente se detectaron trazas menores de acetona compatibles con el uso de alcohol industrial desnaturalizado en la mezcla ilícita.
+
+4. CONCLUSIONES PERICIALES
+Con base en los resultados obtenidos mediante cromatografía de gases acoplada a detector de ionización de llama (GC-FID) sobre la submuestra EV-014-01-S1 derivada de la botella EV-014-01, se concluye que el líquido incautado contiene una concentración de metanol de 1840 mg/100 ml de alcohol anhidro, excediendo ampliamente el límite sanitario permitido y resultando altamente tóxico y no apto para el consumo humano dentro del expediente RAD-2026-014.

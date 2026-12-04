@@ -1,0 +1,17 @@
+DICTAMEN PERICIAL DE EXTRACCIÓN FORENSE MÓVIL Y BASES DE DATOS SQLITE
+Número de dictamen: DIC-INF-2026-011
+Radicado asociado: RAD-2026-011
+Fecha de emisión: 25 de marzo de 2026
+Perito responsable: Ing. Mateo Salazar Ríos (CC-1053800108), Laboratorio de Informática Forense
+
+1. RECEPCIÓN DEL ELEMENTO Y VERIFICACIÓN DE AISLAMIENTO
+El 18 de marzo de 2026 a las 09:10 horas ingresó al Laboratorio de Informática Forense el teléfono inteligente Samsung Galaxy A54 color negro, rotulado como EV-011-01, entregado por el investigador Andrés Felipe Giraldo (CC-1053800106). El dispositivo llegó dentro de una bolsa Faraday inhibidora de señal RF cerrada con el precinto numérico PREC-2026-011-A en estado intacto. Antes de abrir la bolsa, el equipo fue trasladado a la cabina apantallada del laboratorio móvil para garantizar la continuidad del aislamiento de red celular y Wi-Fi durante todo el procedimiento técnico.
+
+2. METODOLOGÍA DE EXTRACCIÓN Y PRESERVACIÓN
+Al verificar el nivel de carga en 38 por ciento, se conectó el dispositivo a una fuente regulada de laboratorio y se procedió a la extracción completa del sistema de archivos mediante herramienta forense certificada, obteniendo una copia lógica avanzada y física de las particiones de datos de usuario. Se calcularon los resúmenes criptográficos SHA-256 sobre el contenedor extraído para asegurar su inmutabilidad y se aislaron las bases de datos SQLite correspondientes a las aplicaciones de mensajería instantánea, el registro de llamadas, los contactos y la galería local de medios.
+
+3. ANÁLISIS DE BASES DE DATOS SQLITE Y CONVERSACIONES ELIMINADAS
+El examen de la base de datos `msgstore.db` y de sus archivos asociados de registro anticipado (`msgstore.db-wal` y páginas libres de SQLite) permitió recuperar cuarenta y dos (42) conversaciones eliminadas recientemente por el usuario entre el 1 y el 17 de marzo de 2026. En treinta y siete de dichas conversaciones se comprobó un patrón idéntico de suplantación: el remitente iniciaba el contacto desde una línea prepago recién activada utilizando fotografías de perfil descargadas de redes sociales de terceros, solicitaba préstamos de urgencia y remitía capturas de supuestas transferencias bancarias programadas. Asimismo, en la tabla de listas de difusión se hallaron registros de envío masivo hacia más de ciento veinte números telefónicos organizados por prefijo regional.
+
+4. HALLAZGOS EN GALERÍA LOCAL Y CONCLUSIONES PERICIALES
+En la carpeta de almacenamiento local `/DCIM/Edited` y en la caché de una aplicación de edición gráfica se ubicaron catorce plantillas en blanco de comprobantes de transferencia de dos

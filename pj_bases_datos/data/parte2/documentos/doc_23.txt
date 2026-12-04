@@ -1,0 +1,17 @@
+ANEXO TÉCNICO: LÍNEA DE TIEMPO DE ACCESOS RDP Y ANÁLISIS DE SCRIPTS
+Dictamen de referencia: DIC-INF-2026-008
+Radicado asociado: RAD-2026-008
+Fecha de documento: 19 de febrero de 2026
+Autor: Ing. Mateo Salazar Ríos (CC-1053800108), Laboratorio de Informática Forense
+
+1. PROPÓSITO Y ALCANCE DEL ANEXO
+El presente anexo complementa el dictamen pericial DIC-INF-2026-008 detallando la reconstrucción cronológica exacta de los eventos ejecutados sobre la copia forense EV-008-01-S1 entre las 02:00 y las 03:00 horas del 9 de febrero de 2026 (huso horario UTC-5). Todas las marcas temporales fueron normalizadas a partir de los artefactos NTFS ($MFT), el registro de eventos de Windows y el historial del navegador Chrome instalado en el equipo portátil Dell Latitude 5420 (EV-008-01).
+
+2. SECUENCIA CRONOLÓGICA DE LA INTRUSIÓN
+A las 02:11:08 horas se detectaron catorce intentos fallidos consecutivos de autenticación sobre el puerto TCP 3389 (evento ID 4625) originados desde la dirección IP externa 185.220.101.44. A las 02:14:03 horas se produjo un inicio de sesión exitoso tipo 10 (RemoteInteractive, evento ID 4624) con la cuenta de usuario tesoreria_01, estableciendo control gráfico completo del escritorio. A las 02:16:45 horas el atacante abrió una consola de PowerShell con la política de ejecución omitida (-ExecutionPolicy Bypass) y descargó el archivo sync_upd.ps1 en el directorio temporal del perfil.
+
+3. DESCOMPOSICIÓN DEL SCRIPT POWERSHELL OFUSCADO
+El bloque codificado en Base64 recuperado de la submuestra EV-008-01-S1 contenía tres rutinas secuenciales. La primera rutina enumeraba los perfiles activos del navegador corporativo y copiaba la base de datos SQLite "Login Data" junto con el archivo "Local State" hacia una subcarpeta oculta. La segunda rutina invocaba la API criptográfica local del usuario (DPAPI) aprovechando la sesión activa para descifrar las contraseñas almacenadas del portal financiero institucional. La tercera rutina empaquetaba los resultados en un archivo comprimido llamado backup_0902.zip y ejecutaba una petición HTTP POST hacia un servidor externo no registrado en la lista blanca de la entidad, completada a las 02:23:19 horas.
+
+4. OPERACIONES POSTERIORES Y LIMPIEZA DE RASTROS
+Entre las 02:26:00 y las 02:35:40 horas el historial de navegación refleja el ingreso directo al portal bancario corporativo y la carga de un lote de dispersión hacia tres cuentas receptoras nuevas que nunca habían figurado en los pagos históricos de la tesorería. A las 02:39:12 horas se ejecutó un comando de borrado forzado sobre sync_upd.ps1 y backup_0902.zip, seguido del cierre formal de la sesión RDP a las 02:41:05 horas (evento ID 4634). Aunque el atacante eliminó los archivos temporales, los registros de Script Block Logging (evento ID 4104) y las entradas huérfanas de la tabla maestra de archivos preservaron la evidencia íntegra de cada comando ejecutado, respaldando plenamente las conclusiones de acceso no autorizado y sustracción de credenciales consignadas en el dictamen principal.
