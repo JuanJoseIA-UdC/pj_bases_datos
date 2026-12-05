@@ -1,543 +1,573 @@
 [
-  {
-    "id_img_ref": "img_01",
-    "id_doc_ref": "doc_01",
-    "codigo_expediente": "EXP-001",
-    "codigo_evidencia": "EV-001-A",
-    "ruta_archivo": "imagenes/img_01.jpg",
-    "descripcion": "Vista general de la vitrina principal de un comercio simulado, con superficie de vidrio y piso contiguo.",
-    "etiquetas": [
-      "vitrina",
-      "vidrio",
-      "inspeccion",
-      "general"
-    ],
-    "tipo_encuadre": "general",
-    "fecha_captura": "2026-03-15T09:16:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_02",
-    "id_doc_ref": "doc_03",
-    "codigo_expediente": "EXP-001",
-    "codigo_evidencia": "EV-001-A",
-    "ruta_archivo": "imagenes/img_02.jpg",
-    "descripcion": "Detalle de una impresión dactilar latente simulada sobre vidrio, con crestas parciales, zonas borrosas y discontinuidades.",
-    "etiquetas": [
-      "huella",
-      "vidrio",
-      "lofoscopia",
-      "macro"
-    ],
-    "tipo_encuadre": "macro",
-    "fecha_captura": "2026-03-15T09:18:00-05:00",
-    "numero_dictamen": "PER-001-A",
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_03",
-    "id_doc_ref": "doc_01",
-    "codigo_expediente": "EXP-001",
-    "codigo_evidencia": "EV-001-B",
-    "ruta_archivo": "imagenes/img_03.jpg",
-    "descripcion": "Vista de detalle de tres fragmentos de vidrio de borde irregular sobre una superficie clara; el hallazgo simulado se registró en el piso junto a la vitrina.",
-    "etiquetas": [
-      "vidrio",
-      "fragmentos",
-      "inspeccion",
-      "detalle"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-03-15T09:27:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_04",
-    "id_doc_ref": "doc_01",
-    "codigo_expediente": "EXP-001",
-    "codigo_evidencia": "EV-001-A",
-    "ruta_archivo": "imagenes/img_04.jpg",
-    "descripcion": "Sobre de manila cerrado que representa el embalaje EMB-001-A con precinto SELLO-98421, según el registro simulado.",
-    "etiquetas": [
-      "embalaje",
-      "sobre",
-      "precinto",
-      "huella"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-03-15T09:42:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_05",
-    "id_doc_ref": "doc_01",
-    "codigo_expediente": "EXP-001",
-    "codigo_evidencia": "EV-001-B",
-    "ruta_archivo": "imagenes/img_05.jpg",
-    "descripcion": "Caja rígida de protección cerrada que representa el embalaje EMB-001-B con precinto SELLO-98422, según el registro simulado.",
-    "etiquetas": [
-      "embalaje",
-      "caja",
-      "precinto",
-      "vidrio"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-03-15T09:52:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_06",
-    "id_doc_ref": "doc_04",
-    "codigo_expediente": "EXP-002",
-    "codigo_evidencia": "EV-002-A",
-    "ruta_archivo": "imagenes/img_06.jpg",
-    "descripcion": "Memoria USB negra sin marca visible sobre superficie gris, junto a una escala. Representa el dispositivo de 32 GB según el acta simulada.",
-    "etiquetas": [
-      "usb",
-      "memoria",
-      "digital",
-      "detalle"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-04-06T09:12:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_07",
-    "id_doc_ref": "doc_04",
-    "codigo_expediente": "EXP-002",
-    "codigo_evidencia": "EV-002-B",
-    "ruta_archivo": "imagenes/img_07.jpg",
-    "descripcion": "Computador portátil gris con tapa abierta y pantalla negra sobre escritorio de madera. Representa el equipo registrado como apagado, sin análisis de contenido.",
-    "etiquetas": [
-      "portatil",
-      "computador",
-      "digital",
-      "general"
-    ],
-    "tipo_encuadre": "general",
-    "fecha_captura": "2026-04-06T09:22:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_08",
-    "id_doc_ref": "doc_04",
-    "codigo_expediente": "EXP-002",
-    "codigo_evidencia": "EV-002-A",
-    "ruta_archivo": "imagenes/img_08.jpg",
-    "descripcion": "Memoria USB negra dentro de una bolsa con cierre rojo, representación del embalaje antiestático EMB-002-A con precinto SELLO-98501 según el acta, antes de su apertura autorizada.",
-    "etiquetas": [
-      "usb",
-      "embalaje",
-      "bolsa",
-      "antiestatica",
-      "precinto"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-04-06T09:27:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_09",
-    "id_doc_ref": "doc_06",
-    "codigo_expediente": "EXP-002",
-    "codigo_evidencia": "EV-002-C",
-    "ruta_archivo": "imagenes/img_09.jpg",
-    "descripcion": "Unidad SSD externa gris oscura con puerto USB-C, representación del soporte de la copia digital usb_exp002.dd. La imagen no demuestra el contenido almacenado.",
-    "etiquetas": [
-      "ssd",
-      "copia_forense",
-      "digital",
-      "almacenamiento"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-04-07T10:20:00-05:00",
-    "numero_dictamen": "PER-002-A",
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_10",
-    "id_doc_ref": "doc_05",
-    "codigo_expediente": "EXP-002",
-    "codigo_evidencia": "EV-002-C",
-    "ruta_archivo": "imagenes/img_10.jpg",
-    "descripcion": "Estuche rígido negro cerrado con pestillos, representación del embalaje EMB-002-C y del precinto SELLO-98503 registrado en el escenario ficticio. El precinto no es visible en la imagen.",
-    "etiquetas": [
-      "ssd",
-      "embalaje",
-      "estuche",
-      "precinto"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-04-07T10:37:00-05:00",
-    "numero_dictamen": "PER-002-A",
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_11",
-    "id_doc_ref": "doc_07",
-    "codigo_expediente": "EXP-003",
-    "codigo_evidencia": "EV-003-A",
-    "ruta_archivo": "imagenes/img_11.jpg",
-    "descripcion": "Dos fragmentos de plástico rojo translúcido con bordes irregulares sobre fondo gris; compatibles visualmente con una carcasa de luz automotriz.",
-    "etiquetas": [
-      "plastico",
-      "rojo",
-      "fragmentos",
-      "automotriz"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-05-12T09:12:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_12",
-    "id_doc_ref": "doc_07",
-    "codigo_expediente": "EXP-003",
-    "codigo_evidencia": "EV-003-B",
-    "ruta_archivo": "imagenes/img_12.jpg",
-    "descripcion": "Escamas de pintura azul de apariencia metálica sobre soporte blanco, representadas en acercamiento; no permiten establecer su composición ni procedencia.",
-    "etiquetas": [
-      "pintura",
-      "azul",
-      "escamas",
-      "macro"
-    ],
-    "tipo_encuadre": "macro",
-    "fecha_captura": "2026-05-12T09:27:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_13",
-    "id_doc_ref": "doc_08",
-    "codigo_expediente": "EXP-003",
-    "codigo_evidencia": "EV-003-A",
-    "ruta_archivo": "imagenes/img_13.jpg",
-    "descripcion": "Caja rígida de cartón cerrada con cinta roja, representación del embalaje EMB-003-A y del precinto SELLO-98601 registrado en el escenario ficticio; el número no es visible.",
-    "etiquetas": [
-      "embalaje",
-      "caja",
-      "precinto",
-      "plastico"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-05-12T09:37:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_14",
-    "id_doc_ref": "doc_08",
-    "codigo_expediente": "EXP-003",
-    "codigo_evidencia": "EV-003-B",
-    "ruta_archivo": "imagenes/img_14.jpg",
-    "descripcion": "Sobre de papel kraft cerrado con cinta transparente, representación del embalaje EMB-003-B y del precinto SELLO-98602 registrado en el escenario ficticio; el número no es visible.",
-    "etiquetas": [
-      "embalaje",
-      "sobre",
-      "precinto",
-      "pintura"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-05-12T09:47:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_15",
-    "id_doc_ref": "doc_12",
-    "codigo_expediente": "EXP-004",
-    "codigo_evidencia": "EV-004-A",
-    "ruta_archivo": "imagenes/img_15.jpg",
-    "descripcion": "Hoja simulada de documento administrativo cuestionado con bloques gráficos de texto, diferencias aparentes de alineación y trazo abstracto azul; incluye marcador EV-004-A.",
-    "etiquetas": [
-      "documento",
-      "firma",
-      "tinta_azul",
-      "documentologia"
-    ],
-    "tipo_encuadre": "general",
-    "fecha_captura": "2026-06-10T09:12:00-05:00",
-    "numero_dictamen": "PER-004-A",
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_16",
-    "id_doc_ref": "doc_12",
-    "codigo_expediente": "EXP-004",
-    "codigo_evidencia": "EV-004-B",
-    "ruta_archivo": "imagenes/img_16.jpg",
-    "descripcion": "Hoja de referencia administrativa simulada con bloques gráficos de texto y trazo abstracto azul; marcador EV-004-B y aviso de uso académico.",
-    "etiquetas": [
-      "documento",
-      "referencia",
-      "firma",
-      "tinta_azul"
-    ],
-    "tipo_encuadre": "general",
-    "fecha_captura": "2026-06-10T09:27:00-05:00",
-    "numero_dictamen": "PER-004-A",
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_17",
-    "id_doc_ref": "doc_11",
-    "codigo_expediente": "EXP-004",
-    "codigo_evidencia": "EV-004-A",
-    "ruta_archivo": "imagenes/img_17.jpg",
-    "descripcion": "Carpeta rígida de cartón kraft cerrada con cinta roja, representación de EMB-004-A y del precinto SELLO-98701; el número no es visible.",
-    "etiquetas": [
-      "embalaje",
-      "carpeta",
-      "precinto",
-      "documento"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-06-10T09:37:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_18",
-    "id_doc_ref": "doc_11",
-    "codigo_expediente": "EXP-004",
-    "codigo_evidencia": "EV-004-B",
-    "ruta_archivo": "imagenes/img_18.jpg",
-    "descripcion": "Carpeta rígida azul cerrada con cinta roja, representación de EMB-004-B y del precinto SELLO-98702; el número no es visible.",
-    "etiquetas": [
-      "embalaje",
-      "carpeta",
-      "precinto",
-      "referencia"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-06-10T09:47:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_19",
-    "id_doc_ref": "doc_15",
-    "codigo_expediente": "EXP-005",
-    "codigo_evidencia": "EV-005-A",
-    "ruta_archivo": "imagenes/img_19.jpg",
-    "descripcion": "Fragmento de madera parcialmente carbonizada, de superficie negra e irregular, grietas visibles y fibras de madera expuestas.",
-    "etiquetas": [
-      "madera",
-      "carbonizacion",
-      "incendio",
-      "materiales"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-07-08T09:12:00-05:00",
-    "numero_dictamen": "PER-005-A",
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_20",
-    "id_doc_ref": "doc_15",
-    "codigo_expediente": "EXP-005",
-    "codigo_evidencia": "EV-005-B",
-    "ruta_archivo": "imagenes/img_20.jpg",
-    "descripcion": "Fragmento de cable con aislamiento oscuro agrietado y deformado, con hilos metálicos expuestos.",
-    "etiquetas": [
-      "cable",
-      "aislamiento",
-      "deterioro_termico",
-      "incendio"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-07-08T09:27:00-05:00",
-    "numero_dictamen": "PER-005-A",
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_21",
-    "id_doc_ref": "doc_14",
-    "codigo_expediente": "EXP-005",
-    "codigo_evidencia": "EV-005-A",
-    "ruta_archivo": "imagenes/img_21.jpg",
-    "descripcion": "Recipiente metálico cilíndrico con tapa cerrada, representación de EMB-005-A asociado al precinto SELLO-98801; el número y el precinto no son visibles.",
-    "etiquetas": [
-      "embalaje",
-      "recipiente_metalico",
-      "madera",
-      "custodia"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-07-08T09:37:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_22",
-    "id_doc_ref": "doc_14",
-    "codigo_expediente": "EXP-005",
-    "codigo_evidencia": "EV-005-B",
-    "ruta_archivo": "imagenes/img_22.jpg",
-    "descripcion": "Caja rígida de cartón cerrada con cinta roja, representación de EMB-005-B asociado al precinto SELLO-98802; el número no es visible.",
-    "etiquetas": [
-      "embalaje",
-      "caja",
-      "precinto",
-      "cable"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-07-08T09:47:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_23",
-    "id_doc_ref": "doc_18",
-    "codigo_expediente": "EXP-006",
-    "codigo_evidencia": "EV-006-A",
-    "ruta_archivo": "imagenes/img_23.jpg",
-    "descripcion": "Destornillador de mango amarillo y negro, vástago metálico y desgaste superficial visible. Incluye una tarjeta de identificación simulada.",
-    "etiquetas": [
-      "herramienta",
-      "destornillador",
-      "metal",
-      "amarillo"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-08-19T09:08:00-05:00",
-    "numero_dictamen": "PER-006-A",
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_24",
-    "id_doc_ref": "doc_18",
-    "codigo_expediente": "EXP-006",
-    "codigo_evidencia": "EV-006-B",
-    "ruta_archivo": "imagenes/img_24.jpg",
-    "descripcion": "Fragmento metálico gris de borde irregular con dos marcas lineales superficiales y tarjeta de identificación simulada.",
-    "etiquetas": [
-      "fragmento_metalico",
-      "metal",
-      "marcas",
-      "detalle"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-08-19T09:23:00-05:00",
-    "numero_dictamen": "PER-006-A",
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_25",
-    "id_doc_ref": "doc_17",
-    "codigo_expediente": "EXP-006",
-    "codigo_evidencia": "EV-006-A",
-    "ruta_archivo": "imagenes/img_25.jpg",
-    "descripcion": "Caja rígida de cartón cerrada con cinta roja y etiqueta sintética EMB-006-A, SELLO-98901.",
-    "etiquetas": [
-      "embalaje",
-      "caja",
-      "precinto",
-      "herramienta"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-08-19T09:32:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_26",
-    "id_doc_ref": "doc_17",
-    "codigo_expediente": "EXP-006",
-    "codigo_evidencia": "EV-006-B",
-    "ruta_archivo": "imagenes/img_26.jpg",
-    "descripcion": "Sobre acolchado amarillo cerrado con cinta roja y etiqueta sintética EMB-006-B, SELLO-98902.",
-    "etiquetas": [
-      "embalaje",
-      "sobre_acolchado",
-      "precinto",
-      "metal"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-08-19T09:47:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_27",
-    "id_doc_ref": "doc_19",
-    "codigo_expediente": "EXP-007",
-    "codigo_evidencia": "EV-007-A",
-    "ruta_archivo": "imagenes/img_27.jpg",
-    "descripcion": "Cámara de videovigilancia tipo domo de carcasa blanca y cubierta oscura transparente, con rótulo sintético EV-007-A.",
-    "etiquetas": [
-      "camara",
-      "videovigilancia",
-      "domo",
-      "electronica"
-    ],
-    "tipo_encuadre": "general",
-    "fecha_captura": "2026-09-16T09:12:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_28",
-    "id_doc_ref": "doc_19",
-    "codigo_expediente": "EXP-007",
-    "codigo_evidencia": "EV-007-B",
-    "ruta_archivo": "imagenes/img_28.jpg",
-    "descripcion": "Tarjeta microSD negra con rótulo sintético EV-007-B; la capacidad impresa es ilustrativa.",
-    "etiquetas": [
-      "microsd",
-      "tarjeta_memoria",
-      "almacenamiento",
-      "electronica"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-09-16T09:27:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_29",
-    "id_doc_ref": "doc_19",
-    "codigo_expediente": "EXP-007",
-    "codigo_evidencia": "EV-007-A",
-    "ruta_archivo": "imagenes/img_29.jpg",
-    "descripcion": "Caja rígida de cartón cerrada con cinta roja y etiqueta sintética EMB-007-A, SELLO-99001.",
-    "etiquetas": [
-      "embalaje",
-      "caja",
-      "precinto",
-      "camara"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-09-16T09:37:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  },
-  {
-    "id_img_ref": "img_30",
-    "id_doc_ref": "doc_19",
-    "codigo_expediente": "EXP-007",
-    "codigo_evidencia": "EV-007-B",
-    "ruta_archivo": "imagenes/img_30.jpg",
-    "descripcion": "Bolsa antiestática plateada con tarjeta visible, cinta roja y etiqueta sintética EMB-007-B, SELLO-99002.",
-    "etiquetas": [
-      "embalaje",
-      "bolsa_antiestatica",
-      "precinto",
-      "microsd"
-    ],
-    "tipo_encuadre": "detalle",
-    "fecha_captura": "2026-09-16T09:52:00-05:00",
-    "numero_dictamen": null,
-    "origen": "imagen_sintetica_academica"
-  }
+    {
+        "id_img_ref": "img_01",
+        "id_doc_ref": "doc_01",
+        "etiquetas": [
+            "vitrina",
+            "vidrio",
+            "inspeccion",
+            "general"
+        ],
+        "tipo_encuadre": "general",
+        "fecha_captura": "2026-03-15T09:16:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-001",
+        "evidencia_rotulo": "EV-001-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_01.jpg",
+        "descripcion_tecnica": "Vista general de la vitrina principal de un comercio simulado, con superficie de vidrio y piso contiguo.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-001"
+    },
+    {
+        "id_img_ref": "img_02",
+        "id_doc_ref": "doc_03",
+        "etiquetas": [
+            "huella",
+            "vidrio",
+            "lofoscopia",
+            "macro"
+        ],
+        "tipo_encuadre": "macro",
+        "fecha_captura": "2026-03-15T09:18:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-001",
+        "evidencia_rotulo": "EV-001-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_02.jpg",
+        "descripcion_tecnica": "Detalle de una impresión dactilar latente simulada sobre vidrio, con crestas parciales, zonas borrosas y discontinuidades.",
+        "numero_dictamen_ref": "PER-001-A",
+        "codigo_foto": "FOTO-002"
+    },
+    {
+        "id_img_ref": "img_03",
+        "id_doc_ref": "doc_01",
+        "etiquetas": [
+            "vidrio",
+            "fragmentos",
+            "inspeccion",
+            "detalle"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-03-15T09:27:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-001",
+        "evidencia_rotulo": "EV-001-B",
+        "url_almacenamiento": "data/parte1/imagenes/img_03.jpg",
+        "descripcion_tecnica": "Vista de detalle de tres fragmentos de vidrio de borde irregular sobre una superficie clara; el hallazgo simulado se registró en el piso junto a la vitrina.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-003"
+    },
+    {
+        "id_img_ref": "img_04",
+        "id_doc_ref": "doc_01",
+        "etiquetas": [
+            "embalaje",
+            "sobre",
+            "precinto",
+            "huella"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-03-15T09:42:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-001",
+        "evidencia_rotulo": "EV-001-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_04.jpg",
+        "descripcion_tecnica": "Sobre de manila cerrado que representa el embalaje EMB-001-A con precinto SELLO-98421, según el registro simulado.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-004"
+    },
+    {
+        "id_img_ref": "img_05",
+        "id_doc_ref": "doc_01",
+        "etiquetas": [
+            "embalaje",
+            "caja",
+            "precinto",
+            "vidrio"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-03-15T09:52:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-001",
+        "evidencia_rotulo": "EV-001-B",
+        "url_almacenamiento": "data/parte1/imagenes/img_05.jpg",
+        "descripcion_tecnica": "Caja rígida de protección cerrada que representa el embalaje EMB-001-B con precinto SELLO-98422, según el registro simulado.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-005"
+    },
+    {
+        "id_img_ref": "img_06",
+        "id_doc_ref": "doc_04",
+        "etiquetas": [
+            "usb",
+            "memoria",
+            "digital",
+            "detalle"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-04-06T09:12:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-002",
+        "evidencia_rotulo": "EV-002-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_06.jpg",
+        "descripcion_tecnica": "Memoria USB negra sin marca visible sobre superficie gris, junto a una escala. Representa el dispositivo de 32 GB según el acta simulada.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-006"
+    },
+    {
+        "id_img_ref": "img_07",
+        "id_doc_ref": "doc_04",
+        "etiquetas": [
+            "portatil",
+            "computador",
+            "digital",
+            "general"
+        ],
+        "tipo_encuadre": "general",
+        "fecha_captura": "2026-04-06T09:22:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-002",
+        "evidencia_rotulo": "EV-002-B",
+        "url_almacenamiento": "data/parte1/imagenes/img_07.jpg",
+        "descripcion_tecnica": "Computador portátil gris con tapa abierta y pantalla negra sobre escritorio de madera. Representa el equipo registrado como apagado, sin análisis de contenido.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-007"
+    },
+    {
+        "id_img_ref": "img_08",
+        "id_doc_ref": "doc_04",
+        "etiquetas": [
+            "usb",
+            "embalaje",
+            "bolsa",
+            "antiestatica",
+            "precinto"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-04-06T09:27:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-002",
+        "evidencia_rotulo": "EV-002-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_08.jpg",
+        "descripcion_tecnica": "Memoria USB negra dentro de una bolsa con cierre rojo, representación del embalaje antiestático EMB-002-A con precinto SELLO-98501 según el acta, antes de su apertura autorizada.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-008"
+    },
+    {
+        "id_img_ref": "img_09",
+        "id_doc_ref": "doc_06",
+        "etiquetas": [
+            "ssd",
+            "copia_forense",
+            "digital",
+            "almacenamiento"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-04-07T10:20:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-002",
+        "evidencia_rotulo": "EV-002-C",
+        "url_almacenamiento": "data/parte1/imagenes/img_09.jpg",
+        "descripcion_tecnica": "Unidad SSD externa gris oscura con puerto USB-C, representación del soporte de la copia digital usb_exp002.dd. La imagen no demuestra el contenido almacenado.",
+        "numero_dictamen_ref": "PER-002-A",
+        "codigo_foto": "FOTO-009"
+    },
+    {
+        "id_img_ref": "img_10",
+        "id_doc_ref": "doc_05",
+        "etiquetas": [
+            "ssd",
+            "embalaje",
+            "estuche",
+            "precinto"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-04-07T10:37:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-002",
+        "evidencia_rotulo": "EV-002-C",
+        "url_almacenamiento": "data/parte1/imagenes/img_10.jpg",
+        "descripcion_tecnica": "Estuche rígido negro cerrado con pestillos, representación del embalaje EMB-002-C y del precinto SELLO-98503 registrado en el escenario ficticio. El precinto no es visible en la imagen.",
+        "numero_dictamen_ref": "PER-002-A",
+        "codigo_foto": "FOTO-010"
+    },
+    {
+        "id_img_ref": "img_11",
+        "id_doc_ref": "doc_07",
+        "etiquetas": [
+            "plastico",
+            "rojo",
+            "fragmentos",
+            "automotriz"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-05-12T09:12:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-003",
+        "evidencia_rotulo": "EV-003-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_11.jpg",
+        "descripcion_tecnica": "Dos fragmentos de plástico rojo translúcido con bordes irregulares sobre fondo gris; compatibles visualmente con una carcasa de luz automotriz.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-011"
+    },
+    {
+        "id_img_ref": "img_12",
+        "id_doc_ref": "doc_07",
+        "etiquetas": [
+            "pintura",
+            "azul",
+            "escamas",
+            "macro"
+        ],
+        "tipo_encuadre": "macro",
+        "fecha_captura": "2026-05-12T09:27:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-003",
+        "evidencia_rotulo": "EV-003-B",
+        "url_almacenamiento": "data/parte1/imagenes/img_12.jpg",
+        "descripcion_tecnica": "Escamas de pintura azul de apariencia metálica sobre soporte blanco, representadas en acercamiento; no permiten establecer su composición ni procedencia.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-012"
+    },
+    {
+        "id_img_ref": "img_13",
+        "id_doc_ref": "doc_08",
+        "etiquetas": [
+            "embalaje",
+            "caja",
+            "precinto",
+            "plastico"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-05-12T09:37:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-003",
+        "evidencia_rotulo": "EV-003-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_13.jpg",
+        "descripcion_tecnica": "Caja rígida de cartón cerrada con cinta roja, representación del embalaje EMB-003-A y del precinto SELLO-98601 registrado en el escenario ficticio; el número no es visible.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-013"
+    },
+    {
+        "id_img_ref": "img_14",
+        "id_doc_ref": "doc_08",
+        "etiquetas": [
+            "embalaje",
+            "sobre",
+            "precinto",
+            "pintura"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-05-12T09:47:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-003",
+        "evidencia_rotulo": "EV-003-B",
+        "url_almacenamiento": "data/parte1/imagenes/img_14.jpg",
+        "descripcion_tecnica": "Sobre de papel kraft cerrado con cinta transparente, representación del embalaje EMB-003-B y del precinto SELLO-98602 registrado en el escenario ficticio; el número no es visible.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-014"
+    },
+    {
+        "id_img_ref": "img_15",
+        "id_doc_ref": "doc_12",
+        "etiquetas": [
+            "documento",
+            "firma",
+            "tinta_azul",
+            "documentologia"
+        ],
+        "tipo_encuadre": "general",
+        "fecha_captura": "2026-06-10T09:12:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-004",
+        "evidencia_rotulo": "EV-004-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_15.jpg",
+        "descripcion_tecnica": "Hoja simulada de documento administrativo cuestionado con bloques gráficos de texto, diferencias aparentes de alineación y trazo abstracto azul; incluye marcador EV-004-A.",
+        "numero_dictamen_ref": "PER-004-A",
+        "codigo_foto": "FOTO-015"
+    },
+    {
+        "id_img_ref": "img_16",
+        "id_doc_ref": "doc_12",
+        "etiquetas": [
+            "documento",
+            "referencia",
+            "firma",
+            "tinta_azul"
+        ],
+        "tipo_encuadre": "general",
+        "fecha_captura": "2026-06-10T09:27:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-004",
+        "evidencia_rotulo": "EV-004-B",
+        "url_almacenamiento": "data/parte1/imagenes/img_16.jpg",
+        "descripcion_tecnica": "Hoja de referencia administrativa simulada con bloques gráficos de texto y trazo abstracto azul; marcador EV-004-B y aviso de uso académico.",
+        "numero_dictamen_ref": "PER-004-A",
+        "codigo_foto": "FOTO-016"
+    },
+    {
+        "id_img_ref": "img_17",
+        "id_doc_ref": "doc_11",
+        "etiquetas": [
+            "embalaje",
+            "carpeta",
+            "precinto",
+            "documento"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-06-10T09:37:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-004",
+        "evidencia_rotulo": "EV-004-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_17.jpg",
+        "descripcion_tecnica": "Carpeta rígida de cartón kraft cerrada con cinta roja, representación de EMB-004-A y del precinto SELLO-98701; el número no es visible.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-017"
+    },
+    {
+        "id_img_ref": "img_18",
+        "id_doc_ref": "doc_11",
+        "etiquetas": [
+            "embalaje",
+            "carpeta",
+            "precinto",
+            "referencia"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-06-10T09:47:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-004",
+        "evidencia_rotulo": "EV-004-B",
+        "url_almacenamiento": "data/parte1/imagenes/img_18.jpg",
+        "descripcion_tecnica": "Carpeta rígida azul cerrada con cinta roja, representación de EMB-004-B y del precinto SELLO-98702; el número no es visible.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-018"
+    },
+    {
+        "id_img_ref": "img_19",
+        "id_doc_ref": "doc_15",
+        "etiquetas": [
+            "madera",
+            "carbonizacion",
+            "incendio",
+            "materiales"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-07-08T09:12:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-005",
+        "evidencia_rotulo": "EV-005-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_19.jpg",
+        "descripcion_tecnica": "Fragmento de madera parcialmente carbonizada, de superficie negra e irregular, grietas visibles y fibras de madera expuestas.",
+        "numero_dictamen_ref": "PER-005-A",
+        "codigo_foto": "FOTO-019"
+    },
+    {
+        "id_img_ref": "img_20",
+        "id_doc_ref": "doc_15",
+        "etiquetas": [
+            "cable",
+            "aislamiento",
+            "deterioro_termico",
+            "incendio"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-07-08T09:27:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-005",
+        "evidencia_rotulo": "EV-005-B",
+        "url_almacenamiento": "data/parte1/imagenes/img_20.jpg",
+        "descripcion_tecnica": "Fragmento de cable con aislamiento oscuro agrietado y deformado, con hilos metálicos expuestos.",
+        "numero_dictamen_ref": "PER-005-A",
+        "codigo_foto": "FOTO-020"
+    },
+    {
+        "id_img_ref": "img_21",
+        "id_doc_ref": "doc_14",
+        "etiquetas": [
+            "embalaje",
+            "recipiente_metalico",
+            "madera",
+            "custodia"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-07-08T09:37:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-005",
+        "evidencia_rotulo": "EV-005-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_21.jpg",
+        "descripcion_tecnica": "Recipiente metálico cilíndrico con tapa cerrada, representación de EMB-005-A asociado al precinto SELLO-98801; el número y el precinto no son visibles.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-021"
+    },
+    {
+        "id_img_ref": "img_22",
+        "id_doc_ref": "doc_14",
+        "etiquetas": [
+            "embalaje",
+            "caja",
+            "precinto",
+            "cable"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-07-08T09:47:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-005",
+        "evidencia_rotulo": "EV-005-B",
+        "url_almacenamiento": "data/parte1/imagenes/img_22.jpg",
+        "descripcion_tecnica": "Caja rígida de cartón cerrada con cinta roja, representación de EMB-005-B asociado al precinto SELLO-98802; el número no es visible.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-022"
+    },
+    {
+        "id_img_ref": "img_23",
+        "id_doc_ref": "doc_18",
+        "etiquetas": [
+            "herramienta",
+            "destornillador",
+            "metal",
+            "amarillo"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-08-19T09:08:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-006",
+        "evidencia_rotulo": "EV-006-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_23.jpg",
+        "descripcion_tecnica": "Destornillador de mango amarillo y negro, vástago metálico y desgaste superficial visible. Incluye una tarjeta de identificación simulada.",
+        "numero_dictamen_ref": "PER-006-A",
+        "codigo_foto": "FOTO-023"
+    },
+    {
+        "id_img_ref": "img_24",
+        "id_doc_ref": "doc_18",
+        "etiquetas": [
+            "fragmento_metalico",
+            "metal",
+            "marcas",
+            "detalle"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-08-19T09:23:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-006",
+        "evidencia_rotulo": "EV-006-B",
+        "url_almacenamiento": "data/parte1/imagenes/img_24.jpg",
+        "descripcion_tecnica": "Fragmento metálico gris de borde irregular con dos marcas lineales superficiales y tarjeta de identificación simulada.",
+        "numero_dictamen_ref": "PER-006-A",
+        "codigo_foto": "FOTO-024"
+    },
+    {
+        "id_img_ref": "img_25",
+        "id_doc_ref": "doc_17",
+        "etiquetas": [
+            "embalaje",
+            "caja",
+            "precinto",
+            "herramienta"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-08-19T09:32:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-006",
+        "evidencia_rotulo": "EV-006-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_25.jpg",
+        "descripcion_tecnica": "Caja rígida de cartón cerrada con cinta roja y etiqueta sintética EMB-006-A, SELLO-98901.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-025"
+    },
+    {
+        "id_img_ref": "img_26",
+        "id_doc_ref": "doc_17",
+        "etiquetas": [
+            "embalaje",
+            "sobre_acolchado",
+            "precinto",
+            "metal"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-08-19T09:47:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-006",
+        "evidencia_rotulo": "EV-006-B",
+        "url_almacenamiento": "data/parte1/imagenes/img_26.jpg",
+        "descripcion_tecnica": "Sobre acolchado amarillo cerrado con cinta roja y etiqueta sintética EMB-006-B, SELLO-98902.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-026"
+    },
+    {
+        "id_img_ref": "img_27",
+        "id_doc_ref": "doc_19",
+        "etiquetas": [
+            "camara",
+            "videovigilancia",
+            "domo",
+            "electronica"
+        ],
+        "tipo_encuadre": "general",
+        "fecha_captura": "2026-09-16T09:12:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-007",
+        "evidencia_rotulo": "EV-007-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_27.jpg",
+        "descripcion_tecnica": "Cámara de videovigilancia tipo domo de carcasa blanca y cubierta oscura transparente, con rótulo sintético EV-007-A.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-027"
+    },
+    {
+        "id_img_ref": "img_28",
+        "id_doc_ref": "doc_19",
+        "etiquetas": [
+            "microsd",
+            "tarjeta_memoria",
+            "almacenamiento",
+            "electronica"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-09-16T09:27:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-007",
+        "evidencia_rotulo": "EV-007-B",
+        "url_almacenamiento": "data/parte1/imagenes/img_28.jpg",
+        "descripcion_tecnica": "Tarjeta microSD negra con rótulo sintético EV-007-B; la capacidad impresa es ilustrativa.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-028"
+    },
+    {
+        "id_img_ref": "img_29",
+        "id_doc_ref": "doc_19",
+        "etiquetas": [
+            "embalaje",
+            "caja",
+            "precinto",
+            "camara"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-09-16T09:37:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-007",
+        "evidencia_rotulo": "EV-007-A",
+        "url_almacenamiento": "data/parte1/imagenes/img_29.jpg",
+        "descripcion_tecnica": "Caja rígida de cartón cerrada con cinta roja y etiqueta sintética EMB-007-A, SELLO-99001.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-029"
+    },
+    {
+        "id_img_ref": "img_30",
+        "id_doc_ref": "doc_19",
+        "etiquetas": [
+            "embalaje",
+            "bolsa_antiestatica",
+            "precinto",
+            "microsd"
+        ],
+        "tipo_encuadre": "detalle",
+        "fecha_captura": "2026-09-16T09:52:00-05:00",
+        "origen": "imagen_sintetica_academica",
+        "codigo_radicado": "EXP-007",
+        "evidencia_rotulo": "EV-007-B",
+        "url_almacenamiento": "data/parte1/imagenes/img_30.jpg",
+        "descripcion_tecnica": "Bolsa antiestática plateada con tarjeta visible, cinta roja y etiqueta sintética EMB-007-B, SELLO-99002.",
+        "numero_dictamen_ref": null,
+        "codigo_foto": "FOTO-030"
+    }
 ]
