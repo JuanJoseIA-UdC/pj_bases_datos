@@ -23,6 +23,12 @@ class Validador:
         self.conteos = {}
         self.palabras = {}
 
+    def leer_json(self, ruta):
+        return json.loads(ruta.read_text(encoding='utf-8'))
+
+    def leer_texto(self, ruta):
+        return ruta.read_text(encoding='utf-8')
+
     def check(self, condicion, mensaje):
         if not condicion:
             self.errores.append(mensaje)
@@ -57,7 +63,7 @@ class Validador:
 
     def validar_parte(self, parte):
         base = self.root / 'data' / parte
-        datos, fotos, preguntas = [json.loads((base / f).read_text(encoding='utf-8'))
+        datos, fotos, preguntas = [self.leer_json(base / f)
                                    for f in ('expedientes.json', 'imagenes_meta.json', 'preguntas.json')]
         funcs, exps = datos['funcionarios'], datos['expedientes']
         c = Counter()
@@ -141,7 +147,7 @@ class Validador:
                 p = self.archivo(parte, 'documentos', ruta, k)
                 if p:
                     archivos_doc.add(p)
-                    n = len(p.read_text(encoding='utf-8').split()); self.palabras[ruta] = n
+                    n = len(self.leer_texto(p).split()); self.palabras[ruta] = n
                     self.check(400 <= n <= 800, f'{ruta}: {n} palabras (se requieren 400-800)')
         for f in fotos:
             k = f['codigo_foto']; r = f['evidencia_rotulo']; per = f.get('numero_dictamen_ref')
