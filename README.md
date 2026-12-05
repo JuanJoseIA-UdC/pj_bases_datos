@@ -14,6 +14,11 @@ El sistema opera sobre **Neon Serverless PostgreSQL** con la extensión **pgvect
 
 ## Contenido del repositorio
 
+`pj_bases_datos/` es la raíz del repositorio: contiene `.git/`, este README,
+`.gitignore`, `requirements.txt`, `.env.example` y las carpetas `data/`, `docs/`,
+`scripts/`, `sql/` y `src/`. No se necesita una carpeta contenedora adicional.
+Las rutas `data/parte1/...` y `data/parte2/...` del corpus son relativas a esta raíz.
+
 | Archivo / Carpeta | Propósito |
 |---|---|
 | `.env.example` | Plantilla de variables de entorno (`DATABASE_URL` y `GROQ_API_KEY`), sin credenciales reales. |
@@ -30,7 +35,7 @@ El sistema opera sobre **Neon Serverless PostgreSQL** con la extensión **pgvect
 
 Requisitos: Python 3.10 o posterior, cliente `psql` (opcional para scripts SQL) y acceso a una base de datos en **Neon Serverless** con `pgvector`.
 
-1. Clonar el repositorio, ubicarse en `pj_bases_datos/` y crear el archivo `.env` a partir de la plantilla:
+1. Clonar el repositorio en una carpeta llamada `pj_bases_datos`, entrar en esa raíz (donde está este README) y crear el archivo `.env` a partir de la plantilla:
    ```powershell
    Copy-Item .env.example .env
    ```
@@ -42,6 +47,10 @@ Requisitos: Python 3.10 o posterior, cliente `psql` (opcional para scripts SQL) 
    .\.venv\Scripts\Activate.ps1
    pip install -r requirements.txt
    ```
+
+   En Git Bash, activar el entorno con `source .venv/Scripts/activate`.
+   Si se cambia la ubicación del proyecto, recrear `.venv` en la nueva raíz
+   e instalar las dependencias; no reutilizar sus ejecutables desde la ruta anterior.
 
 3. Para una base nueva y vacía, ejecutar `sql/schema.sql` con `psql -X -v ON_ERROR_STOP=1` o desde el SQL Editor de Neon. Para una base existente, seguir la sección de migración antes de usar el cargador actualizado.
 
