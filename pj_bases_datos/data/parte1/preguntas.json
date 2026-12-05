@@ -54,5 +54,12 @@
     "tipo_consulta": "multiparafo",
     "texto_pregunta": "¿Qué diferencias visuales se observaron en los documentos del expediente EXP-004 y por qué, aunque ambos conservaron sus precintos íntegros, el dictamen PER-004-A no permitió confirmar una falsificación ni atribuir la autoría de las firmas?",
     "ground_truth": "Se observaron diferencias de alineación de algunas líneas del texto de EV-004-A y variaciones aparentes de inclinación y continuidad del trazo de las firmas. EV-004-A y EV-004-B regresaron al almacén con los precintos SELLO-98701 y SELLO-98702 íntegros, respectivamente, sin apertura de las carpetas. La revisión fue documental y fotográfica; no hubo examen directo, ensayos instrumentales, análisis de tintas ni pruebas de presión, y no se disponía de suficientes muestras indubitadas. La continuidad de la custodia no demuestra la autenticidad del contenido ni resuelve esas limitaciones. Las diferencias justifican una revisión complementaria, pero no permiten determinar autenticidad, confirmar falsificación ni atribuir autoría."
+  },
+  {
+    "id_pregunta": 9,
+    "codigo_expediente": "EXP-005",
+    "tipo_consulta": "hecho_puntual",
+    "texto_pregunta": "¿En qué lugar se registró el hallazgo del fragmento de cable EV-005-B en el expediente EXP-005?",
+    "ground_truth": "Cerca de un conducto de la pared lateral de la bodega simulada."
   }
 ]

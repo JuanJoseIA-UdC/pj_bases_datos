@@ -777,5 +777,205 @@
         "numero_dictamen": "PER-004-A"
       }
     ]
+  },
+  {
+    "codigo_expediente": "EXP-005",
+    "titulo": "Investigación del origen de un incendio",
+    "delito_investigado": "Investigación de incendio en bodega",
+    "fecha_apertura": "2026-07-08T08:00:00-05:00",
+    "estado": "en_peritaje",
+    "ciudad": "Manizales",
+    "funcionario_responsable": {
+      "documento_id": "FUNC-005-01",
+      "nombre": "Ricardo Montes",
+      "cargo": "Perito en análisis de incendios y materiales"
+    },
+    "fiscal_asignado_id": "FUNC-005-04",
+    "funcionarios": [
+      {
+        "documento_id": "FUNC-005-01",
+        "nombre": "Ricardo Montes",
+        "cargo": "Perito en análisis de incendios y materiales",
+        "rol": "perito",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-005-01@forense.example"
+      },
+      {
+        "documento_id": "FUNC-005-02",
+        "nombre": "Gabriela León",
+        "cargo": "Custodia de almacén",
+        "rol": "custodio",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-005-02@forense.example"
+      },
+      {
+        "documento_id": "FUNC-005-03",
+        "nombre": "Nicolás Romero",
+        "cargo": "Investigador de campo",
+        "rol": "investigador",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-005-03@forense.example"
+      },
+      {
+        "documento_id": "FUNC-005-04",
+        "nombre": "Lucía Mendoza",
+        "cargo": "Fiscal asignada",
+        "rol": "fiscal",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-005-04@forense.example"
+      }
+    ],
+    "evidencias": [
+      {
+        "codigo_evidencia": "EV-005-A",
+        "tipo": "madera_carbonizada",
+        "descripcion": "Fragmento de madera con superficie negra, irregular y parcialmente carbonizada.",
+        "lugar_fijacion": "Junto a estantería de almacenamiento de bodega simulada",
+        "fecha_hora_hallazgo": "2026-07-08T09:10:00-05:00",
+        "estado": "en_custodia",
+        "recolector_id": "FUNC-005-03",
+        "custodio_inicial_id": "FUNC-005-03",
+        "evidencia_padre_id": null,
+        "embalaje": {
+          "codigo_embalaje": "EMB-005-A",
+          "numero_sello": "SELLO-98801",
+          "tipo_contenedor": "Recipiente metálico cerrado",
+          "estado_precinto": "integro",
+          "fecha_sellado": "2026-07-08T09:35:00-05:00"
+        },
+        "transferencias_custodia": [
+          {
+            "embalaje_id": "EMB-005-A",
+            "fecha_hora": "2026-07-08T11:00:00-05:00",
+            "entrega_funcionario_id": "FUNC-005-03",
+            "recibe_funcionario_id": "FUNC-005-02",
+            "motivo": "Ingreso al almacén",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-005-A",
+            "fecha_hora": "2026-07-09T08:30:00-05:00",
+            "entrega_funcionario_id": "FUNC-005-02",
+            "recibe_funcionario_id": "FUNC-005-01",
+            "motivo": "Entrega para revisión documental y fotográfica",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-005-A",
+            "fecha_hora": "2026-07-09T11:30:00-05:00",
+            "entrega_funcionario_id": "FUNC-005-01",
+            "recibe_funcionario_id": "FUNC-005-02",
+            "motivo": "Retorno al almacén sin apertura del embalaje",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          }
+        ]
+      },
+      {
+        "codigo_evidencia": "EV-005-B",
+        "tipo": "cable_deteriorado",
+        "descripcion": "Fragmento de cable con aislamiento oscuro deteriorado, deformaciones visibles y porción metálica expuesta.",
+        "lugar_fijacion": "Cerca de conducto de pared lateral de bodega simulada",
+        "fecha_hora_hallazgo": "2026-07-08T09:25:00-05:00",
+        "estado": "en_custodia",
+        "recolector_id": "FUNC-005-03",
+        "custodio_inicial_id": "FUNC-005-03",
+        "evidencia_padre_id": null,
+        "embalaje": {
+          "codigo_embalaje": "EMB-005-B",
+          "numero_sello": "SELLO-98802",
+          "tipo_contenedor": "Caja rígida de protección",
+          "estado_precinto": "integro",
+          "fecha_sellado": "2026-07-08T09:45:00-05:00"
+        },
+        "transferencias_custodia": [
+          {
+            "embalaje_id": "EMB-005-B",
+            "fecha_hora": "2026-07-08T11:10:00-05:00",
+            "entrega_funcionario_id": "FUNC-005-03",
+            "recibe_funcionario_id": "FUNC-005-02",
+            "motivo": "Ingreso al almacén",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-005-B",
+            "fecha_hora": "2026-07-09T08:40:00-05:00",
+            "entrega_funcionario_id": "FUNC-005-02",
+            "recibe_funcionario_id": "FUNC-005-01",
+            "motivo": "Entrega para revisión documental y fotográfica",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-005-B",
+            "fecha_hora": "2026-07-09T11:40:00-05:00",
+            "entrega_funcionario_id": "FUNC-005-01",
+            "recibe_funcionario_id": "FUNC-005-02",
+            "motivo": "Retorno al almacén sin apertura del embalaje",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          }
+        ]
+      }
+    ],
+    "peritajes": [
+      {
+        "numero_dictamen": "PER-005-A",
+        "perito_id": "FUNC-005-01",
+        "disciplina": "analisis_incendios_materiales",
+        "metodologia_aplicada": "Revisión documental y fotográfica de ambas evidencias, sin apertura de embalajes ni ensayos químicos, eléctricos o microscópicos.",
+        "analisis_tecnico": "Madera con carbonización aparente y cable con deterioro térmico aparente; no existen mediciones térmicas ni eléctricas ni análisis de residuos químicos.",
+        "conclusiones": "No se puede establecer el origen ni la causa del incendio, confirmar acelerantes, determinar una falla eléctrica como causa o atribuir responsabilidad.",
+        "fecha_emision": "2026-07-10T16:00:00-05:00",
+        "evidencias_analizadas": [
+          "EV-005-A",
+          "EV-005-B"
+        ]
+      }
+    ],
+    "documentos": [
+      {
+        "id_doc_ref": "doc_13",
+        "titulo": "Acta de inspección y recolección EXP-005",
+        "tipo_documento": "acta_inspeccion",
+        "tipo_peritaje": null,
+        "idioma": "es",
+        "fecha": "2026-07-08T10:15:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_13.txt",
+        "numero_dictamen": null
+      },
+      {
+        "id_doc_ref": "doc_14",
+        "titulo": "Registro de cadena de custodia EXP-005",
+        "tipo_documento": "acta_custodia",
+        "tipo_peritaje": null,
+        "idioma": "es",
+        "fecha": "2026-07-09T12:00:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_14.txt",
+        "numero_dictamen": null
+      },
+      {
+        "id_doc_ref": "doc_15",
+        "titulo": "Informe pericial de análisis de incendios y materiales EXP-005",
+        "tipo_documento": "dictamen",
+        "tipo_peritaje": "analisis_incendios_materiales",
+        "idioma": "es",
+        "fecha": "2026-07-10T16:00:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_15.txt",
+        "numero_dictamen": "PER-005-A"
+      }
+    ]
   }
 ]

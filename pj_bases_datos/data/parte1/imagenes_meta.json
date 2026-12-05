@@ -323,5 +323,77 @@
     "fecha_captura": "2026-06-10T09:47:00-05:00",
     "numero_dictamen": null,
     "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_19",
+    "id_doc_ref": "doc_15",
+    "codigo_expediente": "EXP-005",
+    "codigo_evidencia": "EV-005-A",
+    "ruta_archivo": "imagenes/img_19.jpg",
+    "descripcion": "Fragmento de madera parcialmente carbonizada, de superficie negra e irregular, grietas visibles y fibras de madera expuestas.",
+    "etiquetas": [
+      "madera",
+      "carbonizacion",
+      "incendio",
+      "materiales"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-07-08T09:12:00-05:00",
+    "numero_dictamen": "PER-005-A",
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_20",
+    "id_doc_ref": "doc_15",
+    "codigo_expediente": "EXP-005",
+    "codigo_evidencia": "EV-005-B",
+    "ruta_archivo": "imagenes/img_20.jpg",
+    "descripcion": "Fragmento de cable con aislamiento oscuro agrietado y deformado, con hilos metálicos expuestos.",
+    "etiquetas": [
+      "cable",
+      "aislamiento",
+      "deterioro_termico",
+      "incendio"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-07-08T09:27:00-05:00",
+    "numero_dictamen": "PER-005-A",
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_21",
+    "id_doc_ref": "doc_14",
+    "codigo_expediente": "EXP-005",
+    "codigo_evidencia": "EV-005-A",
+    "ruta_archivo": "imagenes/img_21.jpg",
+    "descripcion": "Recipiente metálico cilíndrico con tapa cerrada, representación de EMB-005-A asociado al precinto SELLO-98801; el número y el precinto no son visibles.",
+    "etiquetas": [
+      "embalaje",
+      "recipiente_metalico",
+      "madera",
+      "custodia"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-07-08T09:37:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_22",
+    "id_doc_ref": "doc_14",
+    "codigo_expediente": "EXP-005",
+    "codigo_evidencia": "EV-005-B",
+    "ruta_archivo": "imagenes/img_22.jpg",
+    "descripcion": "Caja rígida de cartón cerrada con cinta roja, representación de EMB-005-B asociado al precinto SELLO-98802; el número no es visible.",
+    "etiquetas": [
+      "embalaje",
+      "caja",
+      "precinto",
+      "cable"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-07-08T09:47:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
   }
 ]

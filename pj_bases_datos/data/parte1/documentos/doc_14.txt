@@ -1,0 +1,22 @@
+REGISTRO DE CADENA DE CUSTODIA EXP-005
+Manizales, 9 de julio de 2026, 12:00. Simulación académica.
+
+1. Identificación y estado inicial
+
+El registro reúne los movimientos de los elementos EV-005-A y EV-005-B asociados al expediente EXP-005. Según el acta de inspección doc_13, ambos quedaron inicialmente a cargo del investigador Nicolás Romero, FUNC-005-03, el 8 de julio de 2026. La muestra de madera carbonizada se identificó a las 09:10 y quedó registrada en el recipiente metálico EMB-005-A, con precinto SELLO-98801 a las 09:35. El fragmento de cable con aislamiento deteriorado se identificó a las 09:25 y se vinculó a la caja rígida EMB-005-B, con precinto SELLO-98802 a las 09:45. Cada elemento conserva su identificación independiente durante todo el historial.
+
+2. Recepción en almacén
+
+A las 11:00 del 8 de julio, Nicolás Romero entregó EV-005-A a Gabriela León, FUNC-005-02, para su ingreso al almacén. El recipiente metálico conservaba el precinto SELLO-98801 sin alteraciones externas visibles. A las 11:10 se realizó la entrega de EV-005-B por los mismos funcionarios, con el precinto SELLO-98802 registrado como íntegro. Ambas entregas se documentaron como movimientos separados, aun cuando las personas que intervinieron fueron las mismas. Desde sus respectivas horas de recepción, Gabriela León quedó a cargo de cada elemento. No se registraron incidentes en estos movimientos simulados.
+
+3. Entrega para revisión pericial
+
+El 9 de julio, a las 08:30, Gabriela León entregó EV-005-A al perito Ricardo Montes, FUNC-005-01, para una revisión documental y fotográfica. A las 08:40 efectuó la entrega de EV-005-B con el mismo propósito. Se conservaron los embalajes EMB-005-A y EMB-005-B y los correspondientes precintos, ambos íntegros. El cambio de custodio se registró como una transferencia de responsabilidad, no como una certificación de la composición de los materiales. El perito dispuso de las fotografías img_19 e img_20 y de las representaciones externas de los embalajes img_21 e img_22. No se autorizó la apertura de los contenedores dentro del ejercicio.
+
+4. Retorno y estado al cierre
+
+A las 11:30 del 9 de julio, Ricardo Montes devolvió EV-005-A a Gabriela León con el precinto SELLO-98801 íntegro. A las 11:40 entregó EV-005-B con el precinto SELLO-98802 igualmente íntegro. En ninguno de los dos casos se registró apertura del embalaje ni cambio de recipiente. A las 12:00 se cerró el registro con Gabriela León como custodia vigente de ambas evidencias, cuyo estado se mantuvo en custodia. Los movimientos registrados son posteriores a las respectivas fechas de hallazgo y sellado, y cada funcionario que entrega coincide con quien tenía la custodia en el movimiento anterior.
+
+5. Alcance del registro
+
+La continuidad descrita permite reconstruir el historial de responsabilidad sobre cada elemento dentro del prototipo. La ausencia de novedades visibles en un precinto no determina la causa de las alteraciones observadas en los materiales. Tampoco constituye una prueba del origen del incendio. Esas cuestiones exceden la finalidad de este registro y se discuten, con sus limitaciones, en el dictamen PER-005-A. Todas las horas, identificadores y actuaciones pertenecen a una simulación académica sin valor judicial real.
