@@ -977,5 +977,205 @@
         "numero_dictamen": "PER-005-A"
       }
     ]
+  },
+  {
+    "codigo_expediente": "EXP-006",
+    "titulo": "Presunto daño a propiedad privada",
+    "delito_investigado": "Presunto daño a propiedad privada",
+    "fecha_apertura": "2026-08-19T08:00:00-05:00",
+    "estado": "en_peritaje",
+    "ciudad": "Manizales",
+    "funcionario_responsable": {
+      "documento_id": "FUNC-006-01",
+      "nombre": "Esteban Rojas",
+      "cargo": "Perito en análisis de marcas y materiales"
+    },
+    "fiscal_asignado_id": "FUNC-006-04",
+    "funcionarios": [
+      {
+        "documento_id": "FUNC-006-01",
+        "nombre": "Esteban Rojas",
+        "cargo": "Perito en análisis de marcas y materiales",
+        "rol": "perito",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-006-01@forense.example"
+      },
+      {
+        "documento_id": "FUNC-006-02",
+        "nombre": "Paula Cárdenas",
+        "cargo": "Custodia de almacén",
+        "rol": "custodio",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-006-02@forense.example"
+      },
+      {
+        "documento_id": "FUNC-006-03",
+        "nombre": "Santiago Medina",
+        "cargo": "Investigador de campo",
+        "rol": "investigador",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-006-03@forense.example"
+      },
+      {
+        "documento_id": "FUNC-006-04",
+        "nombre": "Andrea Beltrán",
+        "cargo": "Fiscal asignada",
+        "rol": "fiscal",
+        "institucion": "Laboratorio académico simulado",
+        "correo_institucional": "func-006-04@forense.example"
+      }
+    ],
+    "evidencias": [
+      {
+        "codigo_evidencia": "EV-006-A",
+        "tipo": "herramienta_manual",
+        "descripcion": "Destornillador de mango amarillo y vástago metálico con desgaste superficial visible.",
+        "lugar_fijacion": "Piso del corredor interior, junto a una mesa de mantenimiento",
+        "fecha_hora_hallazgo": "2026-08-19T09:05:00-05:00",
+        "estado": "en_custodia",
+        "recolector_id": "FUNC-006-03",
+        "custodio_inicial_id": "FUNC-006-03",
+        "evidencia_padre_id": null,
+        "embalaje": {
+          "codigo_embalaje": "EMB-006-A",
+          "numero_sello": "SELLO-98901",
+          "tipo_contenedor": "Caja rígida de protección",
+          "estado_precinto": "integro",
+          "fecha_sellado": "2026-08-19T09:30:00-05:00"
+        },
+        "transferencias_custodia": [
+          {
+            "embalaje_id": "EMB-006-A",
+            "fecha_hora": "2026-08-19T10:45:00-05:00",
+            "entrega_funcionario_id": "FUNC-006-03",
+            "recibe_funcionario_id": "FUNC-006-02",
+            "motivo": "Ingreso al almacén",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-006-A",
+            "fecha_hora": "2026-08-20T09:00:00-05:00",
+            "entrega_funcionario_id": "FUNC-006-02",
+            "recibe_funcionario_id": "FUNC-006-01",
+            "motivo": "Entrega para revisión documental y fotográfica",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-006-A",
+            "fecha_hora": "2026-08-20T12:10:00-05:00",
+            "entrega_funcionario_id": "FUNC-006-01",
+            "recibe_funcionario_id": "FUNC-006-02",
+            "motivo": "Retorno al almacén sin apertura del embalaje",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          }
+        ]
+      },
+      {
+        "codigo_evidencia": "EV-006-B",
+        "tipo": "fragmento_metalico",
+        "descripcion": "Fragmento metálico gris de borde irregular con dos marcas lineales superficiales visibles.",
+        "lugar_fijacion": "Umbral interior de la puerta metálica dañada",
+        "fecha_hora_hallazgo": "2026-08-19T09:20:00-05:00",
+        "estado": "en_custodia",
+        "recolector_id": "FUNC-006-03",
+        "custodio_inicial_id": "FUNC-006-03",
+        "evidencia_padre_id": null,
+        "embalaje": {
+          "codigo_embalaje": "EMB-006-B",
+          "numero_sello": "SELLO-98902",
+          "tipo_contenedor": "Sobre acolchado sellado",
+          "estado_precinto": "integro",
+          "fecha_sellado": "2026-08-19T09:45:00-05:00"
+        },
+        "transferencias_custodia": [
+          {
+            "embalaje_id": "EMB-006-B",
+            "fecha_hora": "2026-08-19T11:05:00-05:00",
+            "entrega_funcionario_id": "FUNC-006-03",
+            "recibe_funcionario_id": "FUNC-006-02",
+            "motivo": "Ingreso al almacén",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-006-B",
+            "fecha_hora": "2026-08-20T09:15:00-05:00",
+            "entrega_funcionario_id": "FUNC-006-02",
+            "recibe_funcionario_id": "FUNC-006-01",
+            "motivo": "Entrega para revisión documental y fotográfica",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          },
+          {
+            "embalaje_id": "EMB-006-B",
+            "fecha_hora": "2026-08-20T12:25:00-05:00",
+            "entrega_funcionario_id": "FUNC-006-01",
+            "recibe_funcionario_id": "FUNC-006-02",
+            "motivo": "Retorno al almacén sin apertura del embalaje",
+            "sello_intacto": true,
+            "condicion_embalaje": "integro",
+            "observaciones": "Sin alteraciones visibles del precinto; registro simulado."
+          }
+        ]
+      }
+    ],
+    "peritajes": [
+      {
+        "numero_dictamen": "PER-006-A",
+        "perito_id": "FUNC-006-01",
+        "disciplina": "analisis_marcas_materiales",
+        "metodologia_aplicada": "Revisión documental y comparación descriptiva de fotografías, sin apertura de embalajes, examen directo ni ensayos instrumentales.",
+        "analisis_tecnico": "Desgaste superficial en el vástago de la herramienta y dos marcas lineales en el fragmento metálico. No existen mediciones comparativas calibradas ni muestras de referencia suficientes.",
+        "conclusiones": "No se puede establecer correspondencia individual entre la herramienta y las marcas, determinar cómo se produjo el daño ni atribuir responsabilidad.",
+        "fecha_emision": "2026-08-21T15:30:00-05:00",
+        "evidencias_analizadas": [
+          "EV-006-A",
+          "EV-006-B"
+        ]
+      }
+    ],
+    "documentos": [
+      {
+        "id_doc_ref": "doc_16",
+        "titulo": "Acta de inspección y recolección EXP-006",
+        "tipo_documento": "acta_inspeccion",
+        "tipo_peritaje": null,
+        "idioma": "es",
+        "fecha": "2026-08-19T10:15:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_16.txt",
+        "numero_dictamen": null
+      },
+      {
+        "id_doc_ref": "doc_17",
+        "titulo": "Registro de cadena de custodia EXP-006",
+        "tipo_documento": "acta_custodia",
+        "tipo_peritaje": null,
+        "idioma": "es",
+        "fecha": "2026-08-20T13:00:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_17.txt",
+        "numero_dictamen": null
+      },
+      {
+        "id_doc_ref": "doc_18",
+        "titulo": "Informe pericial de análisis de marcas y materiales EXP-006",
+        "tipo_documento": "dictamen",
+        "tipo_peritaje": "analisis_marcas_materiales",
+        "idioma": "es",
+        "fecha": "2026-08-21T15:30:00-05:00",
+        "fuente": "Laboratorio académico simulado",
+        "archivo_texto": "documentos/doc_18.txt",
+        "numero_dictamen": "PER-006-A"
+      }
+    ]
   }
 ]

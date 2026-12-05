@@ -1,0 +1,22 @@
+INFORME PERICIAL DE ANÁLISIS DE MARCAS Y MATERIALES EXP-006
+Dictamen PER-006-A. Manizales, 21 de agosto de 2026, 15:30.
+
+1. Objeto y alcance
+
+Esteban Rojas, identificado en la simulación como FUNC-006-01, presenta el análisis descriptivo solicitado para el expediente EXP-006. La pregunta técnica consiste en determinar qué información aportan las representaciones de una herramienta manual y de un fragmento metálico con marcas superficiales. El estudio no pretende reconstruir la forma en que se produjo el daño de la puerta ni establecer la responsabilidad de una persona. Se trata de un ejercicio académico que emplea fotografías sintéticas y datos documentales ficticios, de modo que ninguna de sus conclusiones constituye un dictamen aplicable a un caso judicial real.
+
+2. Material y metodología
+
+Para la revisión se utilizaron el acta de inspección doc_16, el registro de custodia doc_17 y las representaciones img_23 a img_26. Se compararon de forma descriptiva las fotografías de EV-006-A y EV-006-B, identificando apariencia, color, textura y características superficiales. También se verificó la asociación documental entre cada evidencia y su embalaje. No se abrió ninguno de los recipientes, no se efectuó un examen directo y no se realizaron ensayos instrumentales. Las fotografías no proporcionan mediciones comparativas calibradas ni permiten observar con precisión las características microscópicas necesarias para una atribución individual.
+
+3. Observaciones de EV-006-A
+
+La representación de la herramienta muestra un destornillador con mango amarillo y vástago metálico. Se aprecian señales de desgaste superficial, pero su antigüedad y procedencia no pueden determinarse a partir de la imagen. El acta indica que el objeto fue encontrado en un corredor interior, junto a una mesa de mantenimiento. Ese lugar es distinto del sitio en que se registró el fragmento metálico. No hay documentación que establezca cuándo se utilizó la herramienta por última vez. Tampoco se dispone de registros que vinculen el desgaste observado con el daño investigado.
+
+4. Observaciones de EV-006-B y comparación
+
+La fotografía del fragmento metálico gris muestra un borde irregular y dos marcas lineales superficiales. Se desconoce cuándo se formaron esas marcas y no existe una medición calibrada de sus dimensiones. Las semejanzas generales entre superficies metálicas no permiten identificar un origen individual. No se realizaron pruebas comparativas ni se dispone de muestras de referencia suficientes. Las imágenes tampoco permiten confirmar la procedencia del fragmento a partir de la puerta. En consecuencia, la comparación descriptiva no sustenta una correspondencia individual entre la herramienta y las marcas. Esta limitación no equivale a descartar de manera absoluta una relación, sino a reconocer la insuficiencia de los datos disponibles.
+
+5. Custodia, conclusiones y recomendaciones
+
+El registro doc_17 documenta el retorno de EV-006-A y EV-006-B al almacén el 20 de agosto a las 12:10 y 12:25, respectivamente. Paula Cárdenas recibió ambos elementos con los precintos SELLO-98901 y SELLO-98902 registrados como íntegros. Esta continuidad permite asociar la revisión con los códigos de evidencia, pero no aporta una demostración de causalidad. El dictamen concluye que no es posible establecer correspondencia individual entre la herramienta y las marcas, determinar cómo se produjo el daño ni atribuir responsabilidad. Se recomienda conservar los elementos, las imágenes y los registros disponibles, dejando constancia de las limitaciones del estudio. El contenido se destina exclusivamente a evaluar consultas y recuperación de información en el sistema híbrido.

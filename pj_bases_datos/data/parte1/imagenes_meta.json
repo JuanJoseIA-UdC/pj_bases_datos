@@ -395,5 +395,77 @@
     "fecha_captura": "2026-07-08T09:47:00-05:00",
     "numero_dictamen": null,
     "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_23",
+    "id_doc_ref": "doc_18",
+    "codigo_expediente": "EXP-006",
+    "codigo_evidencia": "EV-006-A",
+    "ruta_archivo": "imagenes/img_23.jpg",
+    "descripcion": "Destornillador de mango amarillo y negro, vástago metálico y desgaste superficial visible. Incluye una tarjeta de identificación simulada.",
+    "etiquetas": [
+      "herramienta",
+      "destornillador",
+      "metal",
+      "amarillo"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-08-19T09:08:00-05:00",
+    "numero_dictamen": "PER-006-A",
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_24",
+    "id_doc_ref": "doc_18",
+    "codigo_expediente": "EXP-006",
+    "codigo_evidencia": "EV-006-B",
+    "ruta_archivo": "imagenes/img_24.jpg",
+    "descripcion": "Fragmento metálico gris de borde irregular con dos marcas lineales superficiales y tarjeta de identificación simulada.",
+    "etiquetas": [
+      "fragmento_metalico",
+      "metal",
+      "marcas",
+      "detalle"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-08-19T09:23:00-05:00",
+    "numero_dictamen": "PER-006-A",
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_25",
+    "id_doc_ref": "doc_17",
+    "codigo_expediente": "EXP-006",
+    "codigo_evidencia": "EV-006-A",
+    "ruta_archivo": "imagenes/img_25.jpg",
+    "descripcion": "Caja rígida de cartón cerrada con cinta roja y etiqueta sintética EMB-006-A, SELLO-98901.",
+    "etiquetas": [
+      "embalaje",
+      "caja",
+      "precinto",
+      "herramienta"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-08-19T09:32:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_26",
+    "id_doc_ref": "doc_17",
+    "codigo_expediente": "EXP-006",
+    "codigo_evidencia": "EV-006-B",
+    "ruta_archivo": "imagenes/img_26.jpg",
+    "descripcion": "Sobre acolchado amarillo cerrado con cinta roja y etiqueta sintética EMB-006-B, SELLO-98902.",
+    "etiquetas": [
+      "embalaje",
+      "sobre_acolchado",
+      "precinto",
+      "metal"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-08-19T09:47:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
   }
 ]

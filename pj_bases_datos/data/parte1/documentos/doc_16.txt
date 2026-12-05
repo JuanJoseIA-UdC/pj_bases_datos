@@ -1,0 +1,22 @@
+ACTA DE INSPECCIÓN Y RECOLECCIÓN EXP-006
+Manizales, 19 de agosto de 2026, 10:15.
+
+1. Antecedentes y alcance
+
+El expediente EXP-006 fue abierto a las 08:00 del 19 de agosto de 2026 para representar una investigación por presunto daño a propiedad privada. La fiscal asignada es Andrea Beltrán, identificada con el código FUNC-006-04. El investigador de campo Santiago Medina, FUNC-006-03, documenta una puerta metálica que presenta daños visibles en un inmueble de uso administrativo ficticio. La inspección tiene como finalidad registrar elementos que podrían aportar información a una evaluación posterior. No se ha establecido la causa del daño ni se ha identificado a una persona responsable. Todos los nombres, circunstancias y objetos descritos pertenecen a una simulación académica.
+
+2. Registro de la herramienta
+
+A las 09:05 se registró el hallazgo de EV-006-A, un destornillador de mango amarillo y vástago metálico, en el piso del corredor interior, junto a una mesa de mantenimiento. Se describió desgaste superficial visible en el metal. La ubicación de la herramienta no equivale a una prueba de que hubiera intervenido en el daño de la puerta. No existe información suficiente sobre su uso anterior ni sobre las personas que pudieron haberla utilizado. La representación fotográfica img_23 documentará su apariencia general antes del embalaje. El código asignado permite distinguir este objeto de otros instrumentos similares presentes en los escenarios del corpus.
+
+3. Registro del fragmento metálico
+
+A las 09:20 se registró EV-006-B, un fragmento metálico gris de borde irregular, localizado en el umbral interior de la puerta metálica dañada. En su superficie se distinguieron dos marcas lineales. La fotografía img_24 representará estas características visibles. No se efectuaron mediciones calibradas de profundidad o anchura ni se determinó la composición del fragmento. La cercanía al umbral se incorpora como dato de localización, sin afirmar que el fragmento necesariamente proceda de la puerta. Su relación con la herramienta deberá evaluarse de forma independiente, evitando interpretar una coincidencia espacial como una demostración de contacto.
+
+4. Embalaje y custodia inicial
+
+Santiago Medina quedó registrado como recolector y custodio inicial de ambas evidencias. A las 09:30 se consignó el sellado de la caja rígida EMB-006-A con el precinto SELLO-98901. A las 09:45 se consignó el sellado del sobre acolchado EMB-006-B con el precinto SELLO-98902. Ambos precintos se registraron como íntegros. Las representaciones img_25 e img_26 corresponderán a los exteriores de estos embalajes. Los elementos se mantienen separados y cada código identifica un único objeto dentro del expediente, sin compartir recipientes ni confundir los registros de conservación.
+
+5. Cierre del acta
+
+El documento se emite a las 10:15, antes de los traslados al almacén. Las transferencias posteriores se incorporarán en el registro de cadena de custodia doc_17. Se recomienda conservar las descripciones iniciales y someter las imágenes a una revisión descriptiva por el perito asignado. Cualquier conclusión sobre correspondencia de marcas requeriría información adicional. El acta no certifica un daño real ni una actuación judicial efectiva; su propósito es proporcionar datos coherentes para ejercicios de consulta relacional y recuperación semántica en el sistema académico.
