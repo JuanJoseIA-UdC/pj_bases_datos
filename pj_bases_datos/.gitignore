@@ -4,6 +4,9 @@
 
 # Documentos e informes locales
 #/docs/
+/docs/auditoria/
+/docs/correcciones_f01_f02_f05.md
+/tests/
 
 __pycache__/
 .pytest_cache/

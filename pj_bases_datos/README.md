@@ -21,7 +21,8 @@ El sistema opera sobre **Neon Serverless PostgreSQL** con la extensión **pgvect
 | `sql/schema.sql` | DDL de 15 tablas (incluye `preguntas` con `ground_truth`), restricciones, triggers de custodia e integridad y dos índices HNSW coseno. |
 | `sql/pruebas_schema.sql` | Casos válidos e inválidos con datos ficticios y `ROLLBACK`. |
 | `scripts/validar_entrega.ps1` | Aplicación del esquema y ejecución de pruebas de integridad en Neon desde PowerShell. |
-| `scripts/00_seed_relacional.py` | Carga relacional idempotente en Neon a partir del corpus en `data/`. |
+| `scripts/00_seed_relacional.py` | Prevalidación local y carga estrictamente idempotente; rechaza diferencias y concilia los 305 registros antes de confirmar. |
+| `sql/migracion_f05_3fn.sql` | Migración del esquema anterior de 15 tablas para derivar la evidencia desde el embalaje en transferencias, conservando el historial. |
 | `data/` | Corpus ficticio dividido en `parte1/` y `parte2/` (expedientes, documentos `.txt`, fotografías y preguntas de evaluación). |
 | `docs/protocolo.md` | Protocolo experimental fijo para la comparación de estrategias de chunking (`fixed-size`, `sentence-aware`, `semantic`). |
 
@@ -42,15 +43,30 @@ Requisitos: Python 3.10 o posterior, cliente `psql` (opcional para scripts SQL) 
    pip install -r requirements.txt
    ```
 
-3. Validar el esquema SQL en Neon (requiere `psql` en el `PATH`):
+3. Para una base nueva y vacía, ejecutar `sql/schema.sql` con `psql -X -v ON_ERROR_STOP=1` o desde el SQL Editor de Neon. Para una base existente, seguir la sección de migración antes de usar el cargador actualizado.
+
+4. Prevalidar el corpus completo antes de cualquier conexión (no requiere dependencias de red ni lee `.env`):
    ```powershell
-   .\scripts\validar_entrega.ps1
+   python scripts/00_seed_relacional.py --validate-only
    ```
 
-4. Ejecutar la carga relacional idempotente del corpus disponible en `data/`:
+5. El comando de carga sin `--apply` prueba y revierte la transacción:
    ```powershell
    python scripts/00_seed_relacional.py
    ```
+   Para persistir los datos se requiere añadir explícitamente `--apply`, después de validar el destino y el esquema. Ambos corpus y los TXT se leen en una instantánea antes de abrir la conexión. Cada registro existente debe coincidir en todos sus atributos relacionales; las discrepancias producen error y `ROLLBACK`, sin actualizaciones automáticas.
+
+   El cargador requiere una base dedicada al corpus: comprueba los diez conteos acordados (305 registros) y rechaza sobrantes, sin borrarlos. Durante la transacción bloquea escrituras en esas diez tablas para mantener estable la verificación y la conciliación. Los embeddings, consultas y evaluaciones no forman parte de ese conteo ni se sobrescriben.
+
+### Custodia en 3FN y actualización de bases existentes
+
+En el esquema nuevo, `transferencias_custodia` conserva `embalaje_id` y obtiene la evidencia mediante `JOIN embalajes`. Ya no contiene `evidencia_id`. El origen del embalaje es inmutable y el custodio vigente se deriva de las transferencias de todos sus embalajes.
+
+- Base nueva: usar el `sql/schema.sql` actual; no aplicar después la migración F05.
+- Base con el esquema anterior de 15 tablas: preparar y probar `sql/migracion_f05_3fn.sql` en una copia desechable. Rechaza datos incoherentes y verifica la conservación de todos los eventos antes/después.
+- Esquema histórico de 14 tablas vacío: la migración histórica `sql/migracion_fase0.sql` sigue siendo el primer paso; la migración F05 se aplica después. No sirve para migrar 14 tablas con datos.
+
+Editar estos archivos no despliega la migración. El cargador actualizado necesita el esquema normalizado; no es compatible con una base que conserve la columna redundante obligatoria.
 
 ## Protocolo experimental
 
