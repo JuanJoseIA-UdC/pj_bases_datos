@@ -1,0 +1,29 @@
+INFORME PERICIAL LOFOSCÓPICO EXP-001
+Material ficticio para uso académico. No constituye un documento judicial real.
+Dictamen: PER-001-A. Fecha de emisión: 18 de marzo de 2026, 16:00 (UTC-05:00).
+Perito: Carlos Ramírez, FUNC-01. Disciplina: lofoscopia.
+Fuente: Laboratorio académico simulado.
+
+1. Objeto y delimitación del examen
+
+El presente informe se vincula al expediente EXP-001, abierto el 15 de marzo de 2026 por un presunto hurto agravado en un establecimiento comercial de Manizales. Su objeto es describir la revisión documental y visual de una impresión latente registrada en la superficie exterior de la vitrina principal. El examen se limita a la evidencia EV-001-A. Los fragmentos de vidrio EV-001-B forman parte del mismo expediente, pero no fueron incluidos en este dictamen lofoscópico.
+
+La documentación inicial identifica el hallazgo de la impresión a las 09:15 del 15 de marzo y consigna como recolector y custodio inicial al investigador Andrés Salazar, FUNC-03. La impresión quedó sobre un soporte de conservación asociado al embalaje EMB-001-A, correspondiente a un sobre de manila. El precinto SELLO-98421 fue registrado a las 09:40 en condición íntegra.
+
+2. Antecedentes de custodia y metodología
+
+La evidencia ingresó al almacén a las 11:00 mediante entrega del investigador a Laura Méndez, FUNC-02. Posteriormente, a las 13:00, la custodia fue transferida al perito Carlos Ramírez para una revisión lofoscópica no invasiva. A las 14:30 del mismo día se efectuó el retorno al almacén, quedando nuevamente bajo responsabilidad de Laura Méndez. Los tres movimientos se encuentran asociados al mismo embalaje y no registran alteraciones visibles del precinto.
+
+La metodología aplicada consistió en la revisión de los documentos del expediente y la evaluación visual de la fotografía de la impresión latente, referenciada como img_02 en el corpus académico. No se abrió el embalaje ni se efectuó un examen directo del soporte conservado. La revisión distingue los rasgos visibles en la imagen de las interpretaciones que requerirían material adicional. Las referencias al historial de custodia aportan contexto sobre la conservación, pero no sustituyen una comparación lofoscópica.
+
+3. Observaciones técnicas
+
+En la representación visual se observan crestas parciales, zonas borrosas y discontinuidades. La información disponible no permite determinar una identidad individual a partir de esos rasgos. La presencia de segmentos visibles no equivale a una coincidencia demostrada con una impresión de referencia. Tampoco se dispone de una muestra de referencia para realizar una comparación.
+
+La valoración debe considerar dos limitaciones diferentes. Por una parte, la calidad parcial de la representación visual reduce el alcance de las observaciones que pueden efectuarse. Por otra, la ausencia de una muestra de referencia impide establecer una comparación entre la impresión registrada y una persona determinada. Ninguna de estas limitaciones se resuelve mediante la sola constatación de que los precintos permanecieron íntegros.
+
+4. Conclusiones y recomendaciones
+
+El resultado del examen es no concluyente respecto de la identidad. No es posible establecer a quién pertenece la impresión ni atribuir participación en el hecho investigado. La ubicación del hallazgo y su pertenencia al expediente tampoco constituyen pruebas suficientes de responsabilidad individual.
+
+Se recomienda conservar el registro fotográfico y el soporte de conservación para una eventual comparación autorizada, si posteriormente se dispone de material de referencia pertinente. El dictamen se emite el 18 de marzo de 2026 a las 16:00 y documenta la revisión realizada anteriormente; su fecha de emisión no implica una nueva transferencia de custodia. El último custodio registrado continúa siendo Laura Méndez. El informe queda asociado únicamente al peritaje PER-001-A y, a través de este, al expediente EXP-001.

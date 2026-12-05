@@ -1,0 +1,23 @@
+ACTA DE INSPECCIÓN Y RECOLECCIÓN EXP-002
+Material ficticio de uso académico. No corresponde a una investigación real.
+Fecha de emisión: 6 de abril de 2026, 10:00 (UTC-05:00).
+
+1. Antecedentes y alcance
+
+El expediente EXP-002 se abrió el 6 de abril de 2026 a las 08:00 en Manizales, bajo la responsabilidad de la fiscal ficticia Isabel Lozano, FUNC-002-04. El supuesto de trabajo consiste en un posible acceso no autorizado a información administrativa. La finalidad de la inspección es registrar los elementos que podrían aportar información a una revisión posterior, sin afirmar que se haya cometido una infracción ni vincular a una persona con los hechos. Mateo Vargas, investigador de campo identificado como FUNC-002-03, realizó la diligencia simulada en una oficina académica. Se documentaron los lugares de hallazgo y las características exteriores antes de asignar los códigos de evidencia.
+
+2. Identificación de los elementos
+
+A las 09:10 se registró una memoria USB negra de 32 GB, sin marca visible, ubicada en la bandeja superior de un escritorio de oficina. Se asignó el rótulo EV-002-A. La capacidad indicada es un dato del escenario académico y no una medición obtenida de un dispositivo real. El investigador quedó registrado como recolector y custodio inicial. La imagen img_06 representa el aspecto general de la memoria y permite diferenciarla de los demás elementos del caso. No se estableció durante la inspección quién era su propietario ni cuáles eran los archivos contenidos en ella.
+
+A las 09:20 se registró un computador portátil gris, apagado, situado en el extremo derecho del escritorio. Recibió el código EV-002-B. La imagen img_07 representa el equipo en su estado exterior. El mismo investigador asumió su custodia inicial. El portátil fue incorporado como elemento independiente, no como una submuestra de la memoria USB. En esta etapa no se examinó el contenido del disco ni se estableció una relación técnica entre los dos dispositivos. La presencia de ambos en el escritorio únicamente constituye una circunstancia del escenario simulado.
+
+3. Embalaje y documentación
+
+La memoria USB fue registrada en la bolsa antiestática EMB-002-A, con precinto SELLO-98501, a las 09:25. La imagen img_08 representa esta clase de embalaje. A las 09:40 se registró el computador en la caja rígida EMB-002-B, con precinto SELLO-98502. Ambos precintos se consignaron como íntegros en el momento del sellado. Cada embalaje corresponde exclusivamente a su respectiva evidencia; los códigos no son intercambiables.
+
+El acta conserva la hora de cada evento, el lugar de fijación y los responsables iniciales. Esta separación permite reconstruir más adelante la secuencia de entrega al almacén y distinguir las observaciones exteriores de las conclusiones de un eventual análisis de datos. Las fotografías son representaciones sintéticas y sus rutas se administran en los metadatos del corpus, no constituyen registros originales de una escena real.
+
+4. Cierre
+
+A las 10:00 se cerró el acta de inspección. Los dos elementos quedaron bajo la custodia inicial de Mateo Vargas, pendientes de entrega formal al almacén. La fiscal podrá autorizar el examen especializado de la memoria USB. El computador permanecerá disponible para una eventual revisión posterior. No se generó una imagen forense digital durante esta diligencia; cualquier copia derivada deberá registrarse como evidencia independiente, con su vínculo al elemento de origen y su propia cadena de custodia. El acta no contiene conclusiones sobre responsabilidad, intención o autoría.

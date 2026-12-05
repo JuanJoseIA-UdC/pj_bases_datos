@@ -1,8 +1,12 @@
 """
-Script de carga relacional idempotente para Neon Serverless (PostgreSQL + pgvector).
-Lee data/parte1/ y data/parte2/ e inserta todas las tablas relacionales en orden estricto de FKs.
+Carga relacional para Neon Serverless (PostgreSQL + pgvector).
+Lee data/parte1/ y data/parte2/ en orden de claves foráneas.
+Sin --apply, prueba las inserciones y revierte la transacción (ROLLBACK).
+Con --apply, guarda los cambios (COMMIT).
+Ejecutar una sola instancia del cargador a la vez.
 """
 
+import argparse
 import json
 import os
 import sys
@@ -15,8 +19,7 @@ DATA_PARTES = [ROOT_DIR / "data" / "parte1", ROOT_DIR / "data" / "parte2"]
 
 
 def cargar_json(ruta: Path):
-    if not ruta.exists():
-        return None
+    # No permitir una carga parcial si falta un archivo de alguno de los corpus.
     with ruta.open("r", encoding="utf-8") as f:
         return json.load(f)
 
@@ -240,7 +243,7 @@ def insertar_documento_si_no_existe(
     contenido = leer_texto_documento(doc["ruta_archivo"])
     dictamen_ref = doc.get("numero_dictamen_ref")
 
-    # Regla CHECK XOR: o expediente_id o peritaje_id, nunca ambos
+    # Regla CHECK XOR: o expediente_id o peritaje_id, nunca ambos.
     exp_fk = None if dictamen_ref else expediente_id
     per_fk = peritajes_map[dictamen_ref] if dictamen_ref else None
 
@@ -293,42 +296,69 @@ def insertar_fotografia_si_no_existe(
     )
 
 
-def insertar_pregunta_si_no_existe(cur, preg: dict):
+def insertar_pregunta_si_no_existe(cur, preg: dict, expedientes_map: dict):
+    expediente_id = expedientes_map[preg["codigo_radicado"]]
+
     cur.execute(
-        "SELECT 1 FROM preguntas WHERE texto_pregunta = %s;",
+        """
+        SELECT id, ground_truth, expediente_id
+        FROM preguntas
+        WHERE texto_pregunta = %s;
+        """,
         (preg["texto_pregunta"],),
     )
-    if cur.fetchone():
+    registros = cur.fetchall()
+
+    if len(registros) > 1:
+        raise ValueError("Existen preguntas duplicadas")
+
+    if registros:
+        pregunta_id, ground_truth, expediente_actual = registros[0]
+
+        if ground_truth != preg["ground_truth"]:
+            raise ValueError("Ground truth diferente al registrado")
+
+        if expediente_actual is None:
+            cur.execute(
+                """
+                UPDATE preguntas
+                SET expediente_id = %s
+                WHERE id = %s;
+                """,
+                (expediente_id, pregunta_id),
+            )
+        elif str(expediente_actual) != expediente_id:
+            raise ValueError("La pregunta pertenece a otro expediente")
+
         return
 
     cur.execute(
         """
-        INSERT INTO preguntas (texto_pregunta, ground_truth)
-        VALUES (%s, %s);
+        INSERT INTO preguntas (texto_pregunta, ground_truth, expediente_id)
+        VALUES (%s, %s, %s);
         """,
-        (preg["texto_pregunta"], preg["ground_truth"]),
+        (preg["texto_pregunta"], preg["ground_truth"], expediente_id),
     )
 
 
 def procesar_parte(cur, carpeta: Path, mapas: dict):
     exp_data = cargar_json(carpeta / "expedientes.json")
-    if not exp_data:
-        print(f"[OMITIDO] No existe {carpeta / 'expedientes.json'}")
-        return
+    if not isinstance(exp_data, dict) or not exp_data.get("funcionarios") or not exp_data.get("expedientes"):
+        raise ValueError(f"Corpus vacío o sin adaptar: {carpeta / 'expedientes.json'}")
 
     print(f"[CARGANDO] {carpeta.relative_to(ROOT_DIR)}...")
 
     # 1. Funcionarios
-    for func in exp_data.get("funcionarios", []):
+    for func in exp_data["funcionarios"]:
         fid = obtener_o_insertar_funcionario(cur, func)
         mapas["funcionarios"][func["documento_identidad"]] = fid
 
-    # 2. Expedientes, Evidencias, Embalajes, Transferencias, Peritajes y Documentos
-    for exp in exp_data.get("expedientes", []):
+    # 2. Expedientes
+    for exp in exp_data["expedientes"]:
         exp_id = obtener_o_insertar_expediente(cur, exp, mapas["funcionarios"])
         mapas["expedientes"][exp["codigo_radicado"]] = exp_id
 
-        # 3. Evidencias: primero padres (sin evidencia_padre_rotulo), luego submuestras
+        # 3. Evidencias: primero padres, luego submuestras.
         evidencias = exp.get("evidencias", [])
         evidencias_ordenadas = sorted(
             evidencias, key=lambda e: 0 if not e.get("evidencia_padre_rotulo") else 1
@@ -339,12 +369,12 @@ def procesar_parte(cur, carpeta: Path, mapas: dict):
             )
             mapas["evidencias"][ev["codigo_rotulo"]] = ev_id
 
-            # 4. Embalajes de esta evidencia
+            # 4. Embalajes
             for emb in ev.get("embalajes", []):
                 emb_id = obtener_o_insertar_embalaje(cur, emb, ev_id)
                 mapas["embalajes"][emb["numero_precinto"]] = emb_id
 
-            # 5. Transferencias de custodia ordenadas cronológicamente
+            # 5. Transferencias en orden cronológico
             transferencias = sorted(
                 ev.get("transferencias_custodia", []), key=lambda t: t["fecha_hora"]
             )
@@ -353,7 +383,7 @@ def procesar_parte(cur, carpeta: Path, mapas: dict):
                     cur, tr, ev_id, mapas["embalajes"], mapas["funcionarios"]
                 )
 
-        # 6. Peritajes y 7. Evidencias Analizadas
+        # 6. Peritajes y 7. Evidencias analizadas
         for per in exp.get("peritajes", []):
             per_id = obtener_o_insertar_peritaje(cur, per, exp_id, mapas["funcionarios"])
             mapas["peritajes"][per["numero_dictamen"]] = per_id
@@ -368,23 +398,25 @@ def procesar_parte(cur, carpeta: Path, mapas: dict):
                     (mapas["evidencias"][rotulo], per_id),
                 )
 
-        # 9. Documentos Forenses (XOR expediente vs peritaje)
+        # 8. Documentos forenses (XOR expediente vs peritaje)
         for doc in exp.get("documentos_forenses", []):
             insertar_documento_si_no_existe(cur, doc, exp_id, mapas["peritajes"])
 
-    # 8. Fotografías de evidencia
+    # 9. Fotografías de evidencia
     imagenes_data = cargar_json(carpeta / "imagenes_meta.json")
-    if imagenes_data:
-        for foto in imagenes_data:
-            insertar_fotografia_si_no_existe(
-                cur, foto, mapas["evidencias"], mapas["peritajes"]
-            )
+    if not isinstance(imagenes_data, list) or not imagenes_data:
+        raise ValueError(f"Metadatos fotográficos vacíos o inválidos: {carpeta}")
+    for foto in imagenes_data:
+        insertar_fotografia_si_no_existe(
+            cur, foto, mapas["evidencias"], mapas["peritajes"]
+        )
 
-    # 10. Preguntas con ground_truth
+    # 10. Preguntas con ground_truth y expediente
     preguntas_data = cargar_json(carpeta / "preguntas.json")
-    if preguntas_data:
-        for preg in preguntas_data:
-            insertar_pregunta_si_no_existe(cur, preg)
+    if not isinstance(preguntas_data, list) or not preguntas_data:
+        raise ValueError(f"Preguntas vacías o inválidas: {carpeta}")
+    for preg in preguntas_data:
+        insertar_pregunta_si_no_existe(cur, preg, mapas["expedientes"])
 
 
 def imprimir_resumen(cur):
@@ -400,7 +432,7 @@ def imprimir_resumen(cur):
         "documentos_forenses",
         "preguntas",
     ]
-    print("\n--- RESUMEN DE REGISTROS EN NEON ---")
+    print("\n--- RESUMEN DE REGISTROS EN LA TRANSACCION ---")
     for tabla in tablas:
         cur.execute(f"SELECT COUNT(*) FROM {tabla};")
         total = cur.fetchone()[0]
@@ -408,6 +440,14 @@ def imprimir_resumen(cur):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Carga relacional de ambos corpus")
+    parser.add_argument(
+        "--apply",
+        action="store_true",
+        help="Guardar permanentemente los datos en Neon",
+    )
+    args = parser.parse_args()
+
     load_dotenv(ROOT_DIR / ".env")
     database_url = os.getenv("DATABASE_URL")
     if not database_url:
@@ -422,14 +462,26 @@ def main():
         "peritajes": {},
     }
 
-    with psycopg.connect(database_url) as conn:
+    # Una sola conexión. El cierre explícito evita un COMMIT implícito.
+    conn = psycopg.connect(database_url, autocommit=False)
+    try:
         with conn.cursor() as cur:
             for carpeta in DATA_PARTES:
                 procesar_parte(cur, carpeta, mapas)
-            conn.commit()
             imprimir_resumen(cur)
 
-    print("\nCarga relacional completada exitosamente.")
+        if args.apply:
+            conn.commit()
+            print("\nCarga relacional guardada exitosamente.")
+        else:
+            conn.rollback()
+            print("\nPrueba exitosa. Se ejecutó ROLLBACK.")
+            print("No se guardaron los registros nuevos.")
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 if __name__ == "__main__":

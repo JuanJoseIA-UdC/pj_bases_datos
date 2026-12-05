@@ -1,0 +1,23 @@
+ACTA DE INSPECCIÓN Y RECOLECCIÓN EXP-003
+Material ficticio de uso académico. No corresponde a una actuación judicial real.
+Fecha de registro: 12 de mayo de 2026, 10:15 (UTC-05:00).
+
+1. Antecedentes y alcance
+
+El expediente EXP-003 se abrió a las 08:00 del 12 de mayo de 2026 en Manizales, como ejercicio de documentación de una presunta colisión vehicular. La fiscal ficticia asignada es Mariana Vega, identificada como FUNC-003-04. La inspección de campo se atribuye a Julián Castro, investigador identificado como FUNC-003-03. El propósito del registro es describir los materiales de interés y establecer su identificación individual antes de cualquier traslado. No se conocen velocidades, trayectorias verificadas ni una identificación confirmada de los vehículos involucrados. La ubicación descrita es genérica y no corresponde a una escena real.
+
+El registro diferencia las observaciones realizadas en el escenario simulado de las hipótesis sobre el accidente. La proximidad de dos objetos a un sector de la calzada no acredita que ambos provengan de un mismo vehículo. Por esa razón se asignaron códigos independientes a los elementos y se consignó la localización de cada hallazgo. No se registran víctimas, placas, datos personales de conductores ni declaraciones de testigos en este documento académico.
+
+2. Identificación de los elementos
+
+A las 09:10 se registró la evidencia EV-003-A en la calzada, junto al borde de la zona de inspección. El elemento comprende dos fragmentos de plástico rojo translúcido con bordes irregulares. Su apariencia es compatible de manera general con una carcasa de luz automotriz, pero el registro de campo no permite afirmar que provengan de un modelo o vehículo determinado. La representación visual prevista para img_11 muestra los dos fragmentos sobre un fondo neutro, con el propósito de documentar su aspecto general.
+
+A las 09:25 se registró la evidencia EV-003-B en un sector de la calzada próximo al punto de contacto señalado en la hipótesis del caso. Consiste en pequeñas escamas de pintura azul sobre un soporte de conservación. No se dispone de una pieza completa de carrocería que permita asignarles procedencia. La representación img_12 ilustra la coloración y el aspecto de las escamas. Se conserva una descripción separada porque la pintura y el plástico son materiales distintos y requieren valoraciones específicas.
+
+3. Identificación y preservación
+
+Julián Castro figura como recolector y custodio inicial de ambos elementos. A las 09:35 se registró el sellado de EV-003-A en la caja rígida EMB-003-A con precinto SELLO-98601. A las 09:45 se registró el sellado de EV-003-B en el sobre de papel EMB-003-B con precinto SELLO-98602. En el momento del cierre del acta ambos precintos se describen como íntegros, sin señales visibles de alteración. Las representaciones img_13 e img_14 corresponden respectivamente a los tipos de embalaje utilizados.
+
+4. Cierre del registro
+
+La inspección concluye con dos evidencias independientes, dos embalajes identificados y un custodio inicial común. Los movimientos posteriores deberán quedar consignados en el registro de cadena de custodia. El análisis pericial tendrá carácter descriptivo y deberá distinguir las características visibles de cualquier inferencia sobre su origen. Este registro no permite reconstruir la dinámica de una colisión ni determinar responsabilidad. Los materiales y las fotografías son representaciones sintéticas diseñadas para evaluar la gestión de información forense del proyecto.

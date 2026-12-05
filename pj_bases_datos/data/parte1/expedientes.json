@@ -1,0 +1,1428 @@
+{
+    "funcionarios": [
+        {
+            "cargo": "Perito en lofoscopia",
+            "rol": "perito",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-01@forense.example",
+            "documento_identidad": "FUNC-01",
+            "nombre_completo": "Carlos Ramírez"
+        },
+        {
+            "cargo": "Custodia de almacén",
+            "rol": "custodio",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-02@forense.example",
+            "documento_identidad": "FUNC-02",
+            "nombre_completo": "Laura Méndez"
+        },
+        {
+            "cargo": "Investigador de campo",
+            "rol": "investigador",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-03@forense.example",
+            "documento_identidad": "FUNC-03",
+            "nombre_completo": "Andrés Salazar"
+        },
+        {
+            "cargo": "Fiscal asignada",
+            "rol": "fiscal",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-04@forense.example",
+            "documento_identidad": "FUNC-04",
+            "nombre_completo": "Valentina Ríos"
+        },
+        {
+            "cargo": "Perito en informática forense",
+            "rol": "perito",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-002-01@forense.example",
+            "documento_identidad": "FUNC-002-01",
+            "nombre_completo": "Daniel Pardo"
+        },
+        {
+            "cargo": "Custodia de almacén",
+            "rol": "custodio",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-002-02@forense.example",
+            "documento_identidad": "FUNC-002-02",
+            "nombre_completo": "Camila Torres"
+        },
+        {
+            "cargo": "Investigador de campo",
+            "rol": "investigador",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-002-03@forense.example",
+            "documento_identidad": "FUNC-002-03",
+            "nombre_completo": "Mateo Vargas"
+        },
+        {
+            "cargo": "Fiscal asignada",
+            "rol": "fiscal",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-002-04@forense.example",
+            "documento_identidad": "FUNC-002-04",
+            "nombre_completo": "Isabel Lozano"
+        },
+        {
+            "cargo": "Perito en accidentología vial",
+            "rol": "perito",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-003-01@forense.example",
+            "documento_identidad": "FUNC-003-01",
+            "nombre_completo": "Sebastián Molina"
+        },
+        {
+            "cargo": "Custodia de almacén",
+            "rol": "custodio",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-003-02@forense.example",
+            "documento_identidad": "FUNC-003-02",
+            "nombre_completo": "Natalia Herrera"
+        },
+        {
+            "cargo": "Investigador de campo",
+            "rol": "investigador",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-003-03@forense.example",
+            "documento_identidad": "FUNC-003-03",
+            "nombre_completo": "Julián Castro"
+        },
+        {
+            "cargo": "Fiscal asignada",
+            "rol": "fiscal",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-003-04@forense.example",
+            "documento_identidad": "FUNC-003-04",
+            "nombre_completo": "Mariana Vega"
+        },
+        {
+            "cargo": "Perito en documentología forense",
+            "rol": "perito",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-004-01@forense.example",
+            "documento_identidad": "FUNC-004-01",
+            "nombre_completo": "Alejandro Nieto"
+        },
+        {
+            "cargo": "Custodia de almacén",
+            "rol": "custodio",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-004-02@forense.example",
+            "documento_identidad": "FUNC-004-02",
+            "nombre_completo": "Daniela Ruiz"
+        },
+        {
+            "cargo": "Investigador de campo",
+            "rol": "investigador",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-004-03@forense.example",
+            "documento_identidad": "FUNC-004-03",
+            "nombre_completo": "Felipe Moreno"
+        },
+        {
+            "cargo": "Fiscal asignada",
+            "rol": "fiscal",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-004-04@forense.example",
+            "documento_identidad": "FUNC-004-04",
+            "nombre_completo": "Carolina Silva"
+        },
+        {
+            "cargo": "Perito en análisis de incendios y materiales",
+            "rol": "perito",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-005-01@forense.example",
+            "documento_identidad": "FUNC-005-01",
+            "nombre_completo": "Ricardo Montes"
+        },
+        {
+            "cargo": "Custodia de almacén",
+            "rol": "custodio",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-005-02@forense.example",
+            "documento_identidad": "FUNC-005-02",
+            "nombre_completo": "Gabriela León"
+        },
+        {
+            "cargo": "Investigador de campo",
+            "rol": "investigador",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-005-03@forense.example",
+            "documento_identidad": "FUNC-005-03",
+            "nombre_completo": "Nicolás Romero"
+        },
+        {
+            "cargo": "Fiscal asignada",
+            "rol": "fiscal",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-005-04@forense.example",
+            "documento_identidad": "FUNC-005-04",
+            "nombre_completo": "Lucía Mendoza"
+        },
+        {
+            "cargo": "Perito en análisis de marcas y materiales",
+            "rol": "perito",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-006-01@forense.example",
+            "documento_identidad": "FUNC-006-01",
+            "nombre_completo": "Esteban Rojas"
+        },
+        {
+            "cargo": "Custodia de almacén",
+            "rol": "custodio",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-006-02@forense.example",
+            "documento_identidad": "FUNC-006-02",
+            "nombre_completo": "Paula Cárdenas"
+        },
+        {
+            "cargo": "Investigador de campo",
+            "rol": "investigador",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-006-03@forense.example",
+            "documento_identidad": "FUNC-006-03",
+            "nombre_completo": "Santiago Medina"
+        },
+        {
+            "cargo": "Fiscal asignada",
+            "rol": "fiscal",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-006-04@forense.example",
+            "documento_identidad": "FUNC-006-04",
+            "nombre_completo": "Andrea Beltrán"
+        },
+        {
+            "cargo": "Perito en análisis forense audiovisual",
+            "rol": "perito",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-007-01@forense.example",
+            "documento_identidad": "FUNC-007-01",
+            "nombre_completo": "Martín Acosta"
+        },
+        {
+            "cargo": "Custodia de almacén",
+            "rol": "custodio",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-007-02@forense.example",
+            "documento_identidad": "FUNC-007-02",
+            "nombre_completo": "Sofía Navarro"
+        },
+        {
+            "cargo": "Investigador de campo",
+            "rol": "investigador",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-007-03@forense.example",
+            "documento_identidad": "FUNC-007-03",
+            "nombre_completo": "Diego Cifuentes"
+        },
+        {
+            "cargo": "Fiscal asignada",
+            "rol": "fiscal",
+            "institucion": "Laboratorio académico simulado",
+            "correo_institucional": "func-007-04@forense.example",
+            "documento_identidad": "FUNC-007-04",
+            "nombre_completo": "Elena Restrepo"
+        }
+    ],
+    "expedientes": [
+        {
+            "titulo": "Hurto agravado en establecimiento comercial",
+            "delito_investigado": "Presunto hurto agravado",
+            "fecha_apertura": "2026-03-15T08:00:00-05:00",
+            "estado": "en_peritaje",
+            "ciudad": "Manizales",
+            "funcionario_responsable": {
+                "documento_id": "FUNC-01",
+                "nombre": "Carlos Ramírez",
+                "cargo": "Perito en lofoscopia"
+            },
+            "evidencias": [
+                {
+                    "lugar_fijacion": "Vitrina principal, superficie exterior",
+                    "fecha_hora_hallazgo": "2026-03-15T09:15:00-05:00",
+                    "estado": "en_custodia",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-001-A",
+                            "fecha_hora": "2026-03-15T11:00:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Registro ficticio; precinto sin alteraciones visibles.",
+                            "funcionario_entrega_doc": "FUNC-03",
+                            "funcionario_recibe_doc": "FUNC-02",
+                            "motivo_traslado": "Ingreso al almacén",
+                            "numero_precinto_ref": "SELLO-98421"
+                        },
+                        {
+                            "embalaje_id": "EMB-001-A",
+                            "fecha_hora": "2026-03-15T13:00:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Registro ficticio; precinto sin alteraciones visibles.",
+                            "funcionario_entrega_doc": "FUNC-02",
+                            "funcionario_recibe_doc": "FUNC-01",
+                            "motivo_traslado": "Entrega para revisión lofoscópica no invasiva",
+                            "numero_precinto_ref": "SELLO-98421"
+                        },
+                        {
+                            "embalaje_id": "EMB-001-A",
+                            "fecha_hora": "2026-03-15T14:30:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Registro ficticio; precinto sin alteraciones visibles.",
+                            "funcionario_entrega_doc": "FUNC-01",
+                            "funcionario_recibe_doc": "FUNC-02",
+                            "motivo_traslado": "Retorno al almacén tras revisión documental y fotográfica",
+                            "numero_precinto_ref": "SELLO-98421"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-001-A",
+                    "tipo_evidencia": "huella_dactilar",
+                    "descripcion_macroscopica": "Impresión latente levantada de la vitrina principal sobre soporte de conservación.",
+                    "recolector_doc": "FUNC-03",
+                    "custodio_inicial_doc": "FUNC-03",
+                    "evidencia_padre_rotulo": null,
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-001-A",
+                            "estado_precinto": "integro",
+                            "fecha_sellado": "2026-03-15T09:40:00-05:00",
+                            "numero_precinto": "SELLO-98421",
+                            "tipo_recipiente": "Sobre de manila sellado"
+                        }
+                    ]
+                },
+                {
+                    "lugar_fijacion": "Piso junto a la vitrina principal",
+                    "fecha_hora_hallazgo": "2026-03-15T09:25:00-05:00",
+                    "estado": "en_custodia",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-001-B",
+                            "fecha_hora": "2026-03-15T11:10:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Registro ficticio; precinto sin alteraciones visibles.",
+                            "funcionario_entrega_doc": "FUNC-03",
+                            "funcionario_recibe_doc": "FUNC-02",
+                            "motivo_traslado": "Ingreso al almacén",
+                            "numero_precinto_ref": "SELLO-98422"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-001-B",
+                    "tipo_evidencia": "fragmentos_vidrio",
+                    "descripcion_macroscopica": "Tres fragmentos de vidrio de borde irregular asociados a la vitrina.",
+                    "recolector_doc": "FUNC-03",
+                    "custodio_inicial_doc": "FUNC-03",
+                    "evidencia_padre_rotulo": null,
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-001-B",
+                            "estado_precinto": "integro",
+                            "fecha_sellado": "2026-03-15T09:50:00-05:00",
+                            "numero_precinto": "SELLO-98422",
+                            "tipo_recipiente": "Caja rígida de protección"
+                        }
+                    ]
+                }
+            ],
+            "peritajes": [
+                {
+                    "numero_dictamen": "PER-001-A",
+                    "disciplina": "lofoscopia",
+                    "metodologia_aplicada": "Revisión documental y evaluación visual de la fotografía de la impresión latente, sin apertura del embalaje.",
+                    "analisis_tecnico": "Se observan crestas parciales, zonas borrosas y discontinuidades. No se dispone de muestra de referencia para comparación.",
+                    "conclusiones": "No es posible establecer identidad ni atribuir participación en el hecho. Se recomienda conservar el registro y el soporte para una eventual comparación autorizada.",
+                    "fecha_emision": "2026-03-18T16:00:00-05:00",
+                    "evidencias_analizadas": [
+                        "EV-001-A"
+                    ],
+                    "perito_doc": "FUNC-01"
+                }
+            ],
+            "codigo_radicado": "EXP-001",
+            "fiscal_asignado_doc": "FUNC-04",
+            "documentos_forenses": [
+                {
+                    "id_doc_ref": "doc_01",
+                    "titulo": "Acta de inspección y recolección EXP-001",
+                    "tipo_documento": "acta_inspeccion",
+                    "tipo_peritaje": null,
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-03-15T10:15:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_01.txt",
+                    "numero_dictamen_ref": null
+                },
+                {
+                    "id_doc_ref": "doc_02",
+                    "titulo": "Registro de cadena de custodia EXP-001",
+                    "tipo_documento": "acta_custodia",
+                    "tipo_peritaje": null,
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-03-15T15:00:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_02.txt",
+                    "numero_dictamen_ref": null
+                },
+                {
+                    "id_doc_ref": "doc_03",
+                    "titulo": "Informe pericial lofoscópico EXP-001",
+                    "tipo_documento": "dictamen",
+                    "tipo_peritaje": "lofoscopia",
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-03-18T16:00:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_03.txt",
+                    "numero_dictamen_ref": "PER-001-A"
+                }
+            ]
+        },
+        {
+            "titulo": "Presunto acceso no autorizado a información administrativa",
+            "delito_investigado": "Presunto acceso no autorizado a información",
+            "fecha_apertura": "2026-04-06T08:00:00-05:00",
+            "estado": "en_peritaje",
+            "ciudad": "Manizales",
+            "funcionario_responsable": {
+                "documento_id": "FUNC-002-01",
+                "nombre": "Daniel Pardo",
+                "cargo": "Perito en informática forense"
+            },
+            "evidencias": [
+                {
+                    "lugar_fijacion": "Escritorio de oficina, bandeja superior",
+                    "fecha_hora_hallazgo": "2026-04-06T09:10:00-05:00",
+                    "estado": "en_peritaje",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-002-A",
+                            "fecha_hora": "2026-04-06T10:30:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Precinto íntegro al recibir.",
+                            "funcionario_entrega_doc": "FUNC-002-03",
+                            "funcionario_recibe_doc": "FUNC-002-02",
+                            "motivo_traslado": "Ingreso al almacén",
+                            "numero_precinto_ref": "SELLO-98501"
+                        },
+                        {
+                            "embalaje_id": "EMB-002-A",
+                            "fecha_hora": "2026-04-07T08:30:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Precinto íntegro al recibir; apertura documentada a las 08:45.",
+                            "funcionario_entrega_doc": "FUNC-002-02",
+                            "funcionario_recibe_doc": "FUNC-002-01",
+                            "motivo_traslado": "Entrega para adquisición forense",
+                            "numero_precinto_ref": "SELLO-98501"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-002-A",
+                    "tipo_evidencia": "dispositivo_usb",
+                    "descripcion_macroscopica": "Memoria USB negra de 32 GB, sin marca visible, fuente original de la copia digital simulada.",
+                    "recolector_doc": "FUNC-002-03",
+                    "custodio_inicial_doc": "FUNC-002-03",
+                    "evidencia_padre_rotulo": null,
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-002-A",
+                            "estado_precinto": "abierto_autorizado",
+                            "fecha_sellado": "2026-04-06T09:25:00-05:00",
+                            "numero_precinto": "SELLO-98501",
+                            "tipo_recipiente": "Bolsa antiestática sellada"
+                        }
+                    ]
+                },
+                {
+                    "lugar_fijacion": "Escritorio de oficina, extremo derecho",
+                    "fecha_hora_hallazgo": "2026-04-06T09:20:00-05:00",
+                    "estado": "en_custodia",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-002-B",
+                            "fecha_hora": "2026-04-06T10:40:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Precinto íntegro; equipo sin análisis.",
+                            "funcionario_entrega_doc": "FUNC-002-03",
+                            "funcionario_recibe_doc": "FUNC-002-02",
+                            "motivo_traslado": "Ingreso al almacén",
+                            "numero_precinto_ref": "SELLO-98502"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-002-B",
+                    "tipo_evidencia": "computador_portatil",
+                    "descripcion_macroscopica": "Computador portátil gris, apagado, sin examen de contenido en este dictamen.",
+                    "recolector_doc": "FUNC-002-03",
+                    "custodio_inicial_doc": "FUNC-002-03",
+                    "evidencia_padre_rotulo": null,
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-002-B",
+                            "estado_precinto": "integro",
+                            "fecha_sellado": "2026-04-06T09:40:00-05:00",
+                            "numero_precinto": "SELLO-98502",
+                            "tipo_recipiente": "Caja rígida de protección"
+                        }
+                    ]
+                },
+                {
+                    "lugar_fijacion": "Laboratorio académico simulado, estación de adquisición",
+                    "fecha_hora_hallazgo": "2026-04-07T10:15:00-05:00",
+                    "estado": "en_custodia",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-002-C",
+                            "fecha_hora": "2026-04-07T11:00:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Precinto íntegro; registro de hash incorporado al dictamen.",
+                            "funcionario_entrega_doc": "FUNC-002-01",
+                            "funcionario_recibe_doc": "FUNC-002-02",
+                            "motivo_traslado": "Entrega de soporte con copia maestra",
+                            "numero_precinto_ref": "SELLO-98503"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-002-C",
+                    "tipo_evidencia": "imagen_forense_digital",
+                    "descripcion_macroscopica": "Copia bit a bit simulada de EV-002-A conservada en unidad SSD externa; archivo usb_exp002.dd.",
+                    "recolector_doc": "FUNC-002-01",
+                    "custodio_inicial_doc": "FUNC-002-01",
+                    "evidencia_padre_rotulo": "EV-002-A",
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-002-C",
+                            "estado_precinto": "integro",
+                            "fecha_sellado": "2026-04-07T10:35:00-05:00",
+                            "numero_precinto": "SELLO-98503",
+                            "tipo_recipiente": "Estuche rígido para SSD sellado"
+                        }
+                    ]
+                }
+            ],
+            "peritajes": [
+                {
+                    "numero_dictamen": "PER-002-A",
+                    "disciplina": "informatica_forense",
+                    "metodologia_aplicada": "Adquisición bit a bit simulada de la memoria USB con protección de escritura y comparación SHA-256; revisión de una copia de trabajo.",
+                    "analisis_tecnico": "Valores SHA-256 ilustrativos coincidentes para la fuente y la copia maestra: 461616388b19af61e8f6d6a20c1879dfecfe887fa393d584d787ac1524113e1f. Se registran nombres de archivos administrativos ficticios sin atribución de autoría.",
+                    "conclusiones": "La coincidencia de los hashes en el escenario simulado respalda la integridad de la copia, no demuestra autoría ni acceso no autorizado. El portátil no se examinó.",
+                    "fecha_emision": "2026-04-08T16:00:00-05:00",
+                    "evidencias_analizadas": [
+                        "EV-002-A",
+                        "EV-002-C"
+                    ],
+                    "perito_doc": "FUNC-002-01"
+                }
+            ],
+            "codigo_radicado": "EXP-002",
+            "fiscal_asignado_doc": "FUNC-002-04",
+            "documentos_forenses": [
+                {
+                    "id_doc_ref": "doc_04",
+                    "titulo": "Acta de inspección y recolección EXP-002",
+                    "tipo_documento": "acta_inspeccion",
+                    "tipo_peritaje": null,
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-04-06T10:00:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_04.txt",
+                    "numero_dictamen_ref": null
+                },
+                {
+                    "id_doc_ref": "doc_05",
+                    "titulo": "Registro de cadena de custodia EXP-002",
+                    "tipo_documento": "acta_custodia",
+                    "tipo_peritaje": null,
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-04-07T12:00:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_05.txt",
+                    "numero_dictamen_ref": null
+                },
+                {
+                    "id_doc_ref": "doc_06",
+                    "titulo": "Informe pericial de informática forense EXP-002",
+                    "tipo_documento": "dictamen",
+                    "tipo_peritaje": "informatica_forense",
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-04-08T16:00:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_06.txt",
+                    "numero_dictamen_ref": "PER-002-A"
+                }
+            ]
+        },
+        {
+            "titulo": "Investigación de accidente de tránsito",
+            "delito_investigado": "Hechos asociados a presunta colisión vehicular",
+            "fecha_apertura": "2026-05-12T08:00:00-05:00",
+            "estado": "en_peritaje",
+            "ciudad": "Manizales",
+            "funcionario_responsable": {
+                "documento_id": "FUNC-003-01",
+                "nombre": "Sebastián Molina",
+                "cargo": "Perito en accidentología vial"
+            },
+            "evidencias": [
+                {
+                    "lugar_fijacion": "Calzada, junto al borde de la zona de inspección",
+                    "fecha_hora_hallazgo": "2026-05-12T09:10:00-05:00",
+                    "estado": "en_custodia",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-003-A",
+                            "fecha_hora": "2026-05-12T11:00:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-003-03",
+                            "funcionario_recibe_doc": "FUNC-003-02",
+                            "motivo_traslado": "Ingreso al almacén",
+                            "numero_precinto_ref": "SELLO-98601"
+                        },
+                        {
+                            "embalaje_id": "EMB-003-A",
+                            "fecha_hora": "2026-05-13T08:30:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-003-02",
+                            "funcionario_recibe_doc": "FUNC-003-01",
+                            "motivo_traslado": "Entrega para revisión documental y fotográfica",
+                            "numero_precinto_ref": "SELLO-98601"
+                        },
+                        {
+                            "embalaje_id": "EMB-003-A",
+                            "fecha_hora": "2026-05-13T11:30:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-003-01",
+                            "funcionario_recibe_doc": "FUNC-003-02",
+                            "motivo_traslado": "Retorno al almacén sin apertura del embalaje",
+                            "numero_precinto_ref": "SELLO-98601"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-003-A",
+                    "tipo_evidencia": "fragmentos_plastico",
+                    "descripcion_macroscopica": "Dos fragmentos de plástico rojo translúcido con bordes irregulares, compatibles visualmente con una carcasa de luz automotriz.",
+                    "recolector_doc": "FUNC-003-03",
+                    "custodio_inicial_doc": "FUNC-003-03",
+                    "evidencia_padre_rotulo": null,
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-003-A",
+                            "estado_precinto": "integro",
+                            "fecha_sellado": "2026-05-12T09:35:00-05:00",
+                            "numero_precinto": "SELLO-98601",
+                            "tipo_recipiente": "Caja rígida de protección"
+                        }
+                    ]
+                },
+                {
+                    "lugar_fijacion": "Calzada, sector próximo al punto de contacto señalado",
+                    "fecha_hora_hallazgo": "2026-05-12T09:25:00-05:00",
+                    "estado": "en_custodia",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-003-B",
+                            "fecha_hora": "2026-05-12T11:10:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-003-03",
+                            "funcionario_recibe_doc": "FUNC-003-02",
+                            "motivo_traslado": "Ingreso al almacén",
+                            "numero_precinto_ref": "SELLO-98602"
+                        },
+                        {
+                            "embalaje_id": "EMB-003-B",
+                            "fecha_hora": "2026-05-13T08:40:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-003-02",
+                            "funcionario_recibe_doc": "FUNC-003-01",
+                            "motivo_traslado": "Entrega para revisión documental y fotográfica",
+                            "numero_precinto_ref": "SELLO-98602"
+                        },
+                        {
+                            "embalaje_id": "EMB-003-B",
+                            "fecha_hora": "2026-05-13T11:40:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-003-01",
+                            "funcionario_recibe_doc": "FUNC-003-02",
+                            "motivo_traslado": "Retorno al almacén sin apertura del embalaje",
+                            "numero_precinto_ref": "SELLO-98602"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-003-B",
+                    "tipo_evidencia": "muestra_pintura",
+                    "descripcion_macroscopica": "Una muestra de pequeñas escamas de pintura azul sobre soporte de conservación, sin origen vehicular individualizado.",
+                    "recolector_doc": "FUNC-003-03",
+                    "custodio_inicial_doc": "FUNC-003-03",
+                    "evidencia_padre_rotulo": null,
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-003-B",
+                            "estado_precinto": "integro",
+                            "fecha_sellado": "2026-05-12T09:45:00-05:00",
+                            "numero_precinto": "SELLO-98602",
+                            "tipo_recipiente": "Sobre de papel sellado"
+                        }
+                    ]
+                }
+            ],
+            "peritajes": [
+                {
+                    "numero_dictamen": "PER-003-A",
+                    "disciplina": "accidentologia_vial",
+                    "metodologia_aplicada": "Revisión documental y fotográfica de características macroscópicas de ambas evidencias, sin apertura de embalajes ni ensayos instrumentales.",
+                    "analisis_tecnico": "Los fragmentos rojos presentan translucidez y bordes irregulares; las escamas azules presentan coloración visual semejante entre sí. No hay muestras de referencia de vehículos ni ensayos de composición.",
+                    "conclusiones": "Los registros permiten describir los materiales y su posible asociación general con componentes automotrices, pero no identificar un vehículo específico, reconstruir la colisión ni atribuir responsabilidad.",
+                    "fecha_emision": "2026-05-14T16:00:00-05:00",
+                    "evidencias_analizadas": [
+                        "EV-003-A",
+                        "EV-003-B"
+                    ],
+                    "perito_doc": "FUNC-003-01"
+                }
+            ],
+            "codigo_radicado": "EXP-003",
+            "fiscal_asignado_doc": "FUNC-003-04",
+            "documentos_forenses": [
+                {
+                    "id_doc_ref": "doc_07",
+                    "titulo": "Acta de inspección y recolección EXP-003",
+                    "tipo_documento": "acta_inspeccion",
+                    "tipo_peritaje": null,
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-05-12T10:15:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_07.txt",
+                    "numero_dictamen_ref": null
+                },
+                {
+                    "id_doc_ref": "doc_08",
+                    "titulo": "Registro de cadena de custodia EXP-003",
+                    "tipo_documento": "acta_custodia",
+                    "tipo_peritaje": null,
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-05-13T12:00:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_08.txt",
+                    "numero_dictamen_ref": null
+                },
+                {
+                    "id_doc_ref": "doc_09",
+                    "titulo": "Informe pericial de accidentología vial EXP-003",
+                    "tipo_documento": "dictamen",
+                    "tipo_peritaje": "accidentologia_vial",
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-05-14T16:00:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_09.txt",
+                    "numero_dictamen_ref": "PER-003-A"
+                }
+            ]
+        },
+        {
+            "titulo": "Presunta falsificación documental",
+            "delito_investigado": "Presunta falsificación de documento administrativo",
+            "fecha_apertura": "2026-06-10T08:00:00-05:00",
+            "estado": "en_peritaje",
+            "ciudad": "Manizales",
+            "funcionario_responsable": {
+                "documento_id": "FUNC-004-01",
+                "nombre": "Alejandro Nieto",
+                "cargo": "Perito en documentología forense"
+            },
+            "evidencias": [
+                {
+                    "lugar_fijacion": "Mesa de archivo administrativo simulado",
+                    "fecha_hora_hallazgo": "2026-06-10T09:10:00-05:00",
+                    "estado": "en_custodia",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-004-A",
+                            "fecha_hora": "2026-06-10T11:00:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-004-03",
+                            "funcionario_recibe_doc": "FUNC-004-02",
+                            "motivo_traslado": "Ingreso al almacén",
+                            "numero_precinto_ref": "SELLO-98701"
+                        },
+                        {
+                            "embalaje_id": "EMB-004-A",
+                            "fecha_hora": "2026-06-11T08:30:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-004-02",
+                            "funcionario_recibe_doc": "FUNC-004-01",
+                            "motivo_traslado": "Entrega para revisión documental y fotográfica",
+                            "numero_precinto_ref": "SELLO-98701"
+                        },
+                        {
+                            "embalaje_id": "EMB-004-A",
+                            "fecha_hora": "2026-06-11T11:30:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-004-01",
+                            "funcionario_recibe_doc": "FUNC-004-02",
+                            "motivo_traslado": "Retorno al almacén sin apertura del embalaje",
+                            "numero_precinto_ref": "SELLO-98701"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-004-A",
+                    "tipo_evidencia": "documento_cuestionado",
+                    "descripcion_macroscopica": "Una hoja de documento administrativo simulado, con texto impreso y firma gráfica ficticia en tinta azul; presenta diferencias visuales de alineación.",
+                    "recolector_doc": "FUNC-004-03",
+                    "custodio_inicial_doc": "FUNC-004-03",
+                    "evidencia_padre_rotulo": null,
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-004-A",
+                            "estado_precinto": "integro",
+                            "fecha_sellado": "2026-06-10T09:35:00-05:00",
+                            "numero_precinto": "SELLO-98701",
+                            "tipo_recipiente": "Carpeta rígida sellada"
+                        }
+                    ]
+                },
+                {
+                    "lugar_fijacion": "Carpeta de referencia del archivo simulado",
+                    "fecha_hora_hallazgo": "2026-06-10T09:25:00-05:00",
+                    "estado": "en_custodia",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-004-B",
+                            "fecha_hora": "2026-06-10T11:10:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-004-03",
+                            "funcionario_recibe_doc": "FUNC-004-02",
+                            "motivo_traslado": "Ingreso al almacén",
+                            "numero_precinto_ref": "SELLO-98702"
+                        },
+                        {
+                            "embalaje_id": "EMB-004-B",
+                            "fecha_hora": "2026-06-11T08:40:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-004-02",
+                            "funcionario_recibe_doc": "FUNC-004-01",
+                            "motivo_traslado": "Entrega para revisión documental y fotográfica",
+                            "numero_precinto_ref": "SELLO-98702"
+                        },
+                        {
+                            "embalaje_id": "EMB-004-B",
+                            "fecha_hora": "2026-06-11T11:40:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-004-01",
+                            "funcionario_recibe_doc": "FUNC-004-02",
+                            "motivo_traslado": "Retorno al almacén sin apertura del embalaje",
+                            "numero_precinto_ref": "SELLO-98702"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-004-B",
+                    "tipo_evidencia": "documento_referencia",
+                    "descripcion_macroscopica": "Una hoja de referencia administrativa simulada con texto impreso y firma gráfica ficticia en tinta azul.",
+                    "recolector_doc": "FUNC-004-03",
+                    "custodio_inicial_doc": "FUNC-004-03",
+                    "evidencia_padre_rotulo": null,
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-004-B",
+                            "estado_precinto": "integro",
+                            "fecha_sellado": "2026-06-10T09:45:00-05:00",
+                            "numero_precinto": "SELLO-98702",
+                            "tipo_recipiente": "Carpeta rígida sellada"
+                        }
+                    ]
+                }
+            ],
+            "peritajes": [
+                {
+                    "numero_dictamen": "PER-004-A",
+                    "disciplina": "documentologia_forense",
+                    "metodologia_aplicada": "Comparación visual de registros fotográficos y documentación de ambas hojas, sin apertura de embalajes ni ensayos instrumentales.",
+                    "analisis_tecnico": "Se observan diferencias de alineación del texto y variaciones de inclinación y continuidad aparente entre las firmas gráficas. No se dispone de un conjunto suficiente de muestras indubitadas ni de análisis de tintas o presión.",
+                    "conclusiones": "Las diferencias visuales justifican una revisión complementaria, pero no permiten determinar autenticidad, falsificación ni autoría de las firmas.",
+                    "fecha_emision": "2026-06-12T16:00:00-05:00",
+                    "evidencias_analizadas": [
+                        "EV-004-A",
+                        "EV-004-B"
+                    ],
+                    "perito_doc": "FUNC-004-01"
+                }
+            ],
+            "codigo_radicado": "EXP-004",
+            "fiscal_asignado_doc": "FUNC-004-04",
+            "documentos_forenses": [
+                {
+                    "id_doc_ref": "doc_10",
+                    "titulo": "Acta de inspección y recolección EXP-004",
+                    "tipo_documento": "acta_inspeccion",
+                    "tipo_peritaje": null,
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-06-10T10:15:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_10.txt",
+                    "numero_dictamen_ref": null
+                },
+                {
+                    "id_doc_ref": "doc_11",
+                    "titulo": "Registro de cadena de custodia EXP-004",
+                    "tipo_documento": "acta_custodia",
+                    "tipo_peritaje": null,
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-06-11T12:00:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_11.txt",
+                    "numero_dictamen_ref": null
+                },
+                {
+                    "id_doc_ref": "doc_12",
+                    "titulo": "Informe pericial de documentología forense EXP-004",
+                    "tipo_documento": "dictamen",
+                    "tipo_peritaje": "documentologia_forense",
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-06-12T16:00:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_12.txt",
+                    "numero_dictamen_ref": "PER-004-A"
+                }
+            ]
+        },
+        {
+            "titulo": "Investigación del origen de un incendio",
+            "delito_investigado": "Investigación de incendio en bodega",
+            "fecha_apertura": "2026-07-08T08:00:00-05:00",
+            "estado": "en_peritaje",
+            "ciudad": "Manizales",
+            "funcionario_responsable": {
+                "documento_id": "FUNC-005-01",
+                "nombre": "Ricardo Montes",
+                "cargo": "Perito en análisis de incendios y materiales"
+            },
+            "evidencias": [
+                {
+                    "lugar_fijacion": "Junto a estantería de almacenamiento de bodega simulada",
+                    "fecha_hora_hallazgo": "2026-07-08T09:10:00-05:00",
+                    "estado": "en_custodia",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-005-A",
+                            "fecha_hora": "2026-07-08T11:00:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-005-03",
+                            "funcionario_recibe_doc": "FUNC-005-02",
+                            "motivo_traslado": "Ingreso al almacén",
+                            "numero_precinto_ref": "SELLO-98801"
+                        },
+                        {
+                            "embalaje_id": "EMB-005-A",
+                            "fecha_hora": "2026-07-09T08:30:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-005-02",
+                            "funcionario_recibe_doc": "FUNC-005-01",
+                            "motivo_traslado": "Entrega para revisión documental y fotográfica",
+                            "numero_precinto_ref": "SELLO-98801"
+                        },
+                        {
+                            "embalaje_id": "EMB-005-A",
+                            "fecha_hora": "2026-07-09T11:30:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-005-01",
+                            "funcionario_recibe_doc": "FUNC-005-02",
+                            "motivo_traslado": "Retorno al almacén sin apertura del embalaje",
+                            "numero_precinto_ref": "SELLO-98801"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-005-A",
+                    "tipo_evidencia": "madera_carbonizada",
+                    "descripcion_macroscopica": "Fragmento de madera con superficie negra, irregular y parcialmente carbonizada.",
+                    "recolector_doc": "FUNC-005-03",
+                    "custodio_inicial_doc": "FUNC-005-03",
+                    "evidencia_padre_rotulo": null,
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-005-A",
+                            "estado_precinto": "integro",
+                            "fecha_sellado": "2026-07-08T09:35:00-05:00",
+                            "numero_precinto": "SELLO-98801",
+                            "tipo_recipiente": "Recipiente metálico cerrado"
+                        }
+                    ]
+                },
+                {
+                    "lugar_fijacion": "Cerca de conducto de pared lateral de bodega simulada",
+                    "fecha_hora_hallazgo": "2026-07-08T09:25:00-05:00",
+                    "estado": "en_custodia",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-005-B",
+                            "fecha_hora": "2026-07-08T11:10:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-005-03",
+                            "funcionario_recibe_doc": "FUNC-005-02",
+                            "motivo_traslado": "Ingreso al almacén",
+                            "numero_precinto_ref": "SELLO-98802"
+                        },
+                        {
+                            "embalaje_id": "EMB-005-B",
+                            "fecha_hora": "2026-07-09T08:40:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-005-02",
+                            "funcionario_recibe_doc": "FUNC-005-01",
+                            "motivo_traslado": "Entrega para revisión documental y fotográfica",
+                            "numero_precinto_ref": "SELLO-98802"
+                        },
+                        {
+                            "embalaje_id": "EMB-005-B",
+                            "fecha_hora": "2026-07-09T11:40:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-005-01",
+                            "funcionario_recibe_doc": "FUNC-005-02",
+                            "motivo_traslado": "Retorno al almacén sin apertura del embalaje",
+                            "numero_precinto_ref": "SELLO-98802"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-005-B",
+                    "tipo_evidencia": "cable_deteriorado",
+                    "descripcion_macroscopica": "Fragmento de cable con aislamiento oscuro deteriorado, deformaciones visibles y porción metálica expuesta.",
+                    "recolector_doc": "FUNC-005-03",
+                    "custodio_inicial_doc": "FUNC-005-03",
+                    "evidencia_padre_rotulo": null,
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-005-B",
+                            "estado_precinto": "integro",
+                            "fecha_sellado": "2026-07-08T09:45:00-05:00",
+                            "numero_precinto": "SELLO-98802",
+                            "tipo_recipiente": "Caja rígida de protección"
+                        }
+                    ]
+                }
+            ],
+            "peritajes": [
+                {
+                    "numero_dictamen": "PER-005-A",
+                    "disciplina": "analisis_incendios_materiales",
+                    "metodologia_aplicada": "Revisión documental y fotográfica de ambas evidencias, sin apertura de embalajes ni ensayos químicos, eléctricos o microscópicos.",
+                    "analisis_tecnico": "Madera con carbonización aparente y cable con deterioro térmico aparente; no existen mediciones térmicas ni eléctricas ni análisis de residuos químicos.",
+                    "conclusiones": "No se puede establecer el origen ni la causa del incendio, confirmar acelerantes, determinar una falla eléctrica como causa o atribuir responsabilidad.",
+                    "fecha_emision": "2026-07-10T16:00:00-05:00",
+                    "evidencias_analizadas": [
+                        "EV-005-A",
+                        "EV-005-B"
+                    ],
+                    "perito_doc": "FUNC-005-01"
+                }
+            ],
+            "codigo_radicado": "EXP-005",
+            "fiscal_asignado_doc": "FUNC-005-04",
+            "documentos_forenses": [
+                {
+                    "id_doc_ref": "doc_13",
+                    "titulo": "Acta de inspección y recolección EXP-005",
+                    "tipo_documento": "acta_inspeccion",
+                    "tipo_peritaje": null,
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-07-08T10:15:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_13.txt",
+                    "numero_dictamen_ref": null
+                },
+                {
+                    "id_doc_ref": "doc_14",
+                    "titulo": "Registro de cadena de custodia EXP-005",
+                    "tipo_documento": "acta_custodia",
+                    "tipo_peritaje": null,
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-07-09T12:00:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_14.txt",
+                    "numero_dictamen_ref": null
+                },
+                {
+                    "id_doc_ref": "doc_15",
+                    "titulo": "Informe pericial de análisis de incendios y materiales EXP-005",
+                    "tipo_documento": "dictamen",
+                    "tipo_peritaje": "analisis_incendios_materiales",
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-07-10T16:00:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_15.txt",
+                    "numero_dictamen_ref": "PER-005-A"
+                }
+            ]
+        },
+        {
+            "titulo": "Presunto daño a propiedad privada",
+            "delito_investigado": "Presunto daño a propiedad privada",
+            "fecha_apertura": "2026-08-19T08:00:00-05:00",
+            "estado": "en_peritaje",
+            "ciudad": "Manizales",
+            "funcionario_responsable": {
+                "documento_id": "FUNC-006-01",
+                "nombre": "Esteban Rojas",
+                "cargo": "Perito en análisis de marcas y materiales"
+            },
+            "evidencias": [
+                {
+                    "lugar_fijacion": "Piso del corredor interior, junto a una mesa de mantenimiento",
+                    "fecha_hora_hallazgo": "2026-08-19T09:05:00-05:00",
+                    "estado": "en_custodia",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-006-A",
+                            "fecha_hora": "2026-08-19T10:45:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-006-03",
+                            "funcionario_recibe_doc": "FUNC-006-02",
+                            "motivo_traslado": "Ingreso al almacén",
+                            "numero_precinto_ref": "SELLO-98901"
+                        },
+                        {
+                            "embalaje_id": "EMB-006-A",
+                            "fecha_hora": "2026-08-20T09:00:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-006-02",
+                            "funcionario_recibe_doc": "FUNC-006-01",
+                            "motivo_traslado": "Entrega para revisión documental y fotográfica",
+                            "numero_precinto_ref": "SELLO-98901"
+                        },
+                        {
+                            "embalaje_id": "EMB-006-A",
+                            "fecha_hora": "2026-08-20T12:10:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-006-01",
+                            "funcionario_recibe_doc": "FUNC-006-02",
+                            "motivo_traslado": "Retorno al almacén sin apertura del embalaje",
+                            "numero_precinto_ref": "SELLO-98901"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-006-A",
+                    "tipo_evidencia": "herramienta_manual",
+                    "descripcion_macroscopica": "Destornillador de mango amarillo y vástago metálico con desgaste superficial visible.",
+                    "recolector_doc": "FUNC-006-03",
+                    "custodio_inicial_doc": "FUNC-006-03",
+                    "evidencia_padre_rotulo": null,
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-006-A",
+                            "estado_precinto": "integro",
+                            "fecha_sellado": "2026-08-19T09:30:00-05:00",
+                            "numero_precinto": "SELLO-98901",
+                            "tipo_recipiente": "Caja rígida de protección"
+                        }
+                    ]
+                },
+                {
+                    "lugar_fijacion": "Umbral interior de la puerta metálica dañada",
+                    "fecha_hora_hallazgo": "2026-08-19T09:20:00-05:00",
+                    "estado": "en_custodia",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-006-B",
+                            "fecha_hora": "2026-08-19T11:05:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-006-03",
+                            "funcionario_recibe_doc": "FUNC-006-02",
+                            "motivo_traslado": "Ingreso al almacén",
+                            "numero_precinto_ref": "SELLO-98902"
+                        },
+                        {
+                            "embalaje_id": "EMB-006-B",
+                            "fecha_hora": "2026-08-20T09:15:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-006-02",
+                            "funcionario_recibe_doc": "FUNC-006-01",
+                            "motivo_traslado": "Entrega para revisión documental y fotográfica",
+                            "numero_precinto_ref": "SELLO-98902"
+                        },
+                        {
+                            "embalaje_id": "EMB-006-B",
+                            "fecha_hora": "2026-08-20T12:25:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-006-01",
+                            "funcionario_recibe_doc": "FUNC-006-02",
+                            "motivo_traslado": "Retorno al almacén sin apertura del embalaje",
+                            "numero_precinto_ref": "SELLO-98902"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-006-B",
+                    "tipo_evidencia": "fragmento_metalico",
+                    "descripcion_macroscopica": "Fragmento metálico gris de borde irregular con dos marcas lineales superficiales visibles.",
+                    "recolector_doc": "FUNC-006-03",
+                    "custodio_inicial_doc": "FUNC-006-03",
+                    "evidencia_padre_rotulo": null,
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-006-B",
+                            "estado_precinto": "integro",
+                            "fecha_sellado": "2026-08-19T09:45:00-05:00",
+                            "numero_precinto": "SELLO-98902",
+                            "tipo_recipiente": "Sobre acolchado sellado"
+                        }
+                    ]
+                }
+            ],
+            "peritajes": [
+                {
+                    "numero_dictamen": "PER-006-A",
+                    "disciplina": "analisis_marcas_materiales",
+                    "metodologia_aplicada": "Revisión documental y comparación descriptiva de fotografías, sin apertura de embalajes, examen directo ni ensayos instrumentales.",
+                    "analisis_tecnico": "Desgaste superficial en el vástago de la herramienta y dos marcas lineales en el fragmento metálico. No existen mediciones comparativas calibradas ni muestras de referencia suficientes.",
+                    "conclusiones": "No se puede establecer correspondencia individual entre la herramienta y las marcas, determinar cómo se produjo el daño ni atribuir responsabilidad.",
+                    "fecha_emision": "2026-08-21T15:30:00-05:00",
+                    "evidencias_analizadas": [
+                        "EV-006-A",
+                        "EV-006-B"
+                    ],
+                    "perito_doc": "FUNC-006-01"
+                }
+            ],
+            "codigo_radicado": "EXP-006",
+            "fiscal_asignado_doc": "FUNC-006-04",
+            "documentos_forenses": [
+                {
+                    "id_doc_ref": "doc_16",
+                    "titulo": "Acta de inspección y recolección EXP-006",
+                    "tipo_documento": "acta_inspeccion",
+                    "tipo_peritaje": null,
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-08-19T10:15:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_16.txt",
+                    "numero_dictamen_ref": null
+                },
+                {
+                    "id_doc_ref": "doc_17",
+                    "titulo": "Registro de cadena de custodia EXP-006",
+                    "tipo_documento": "acta_custodia",
+                    "tipo_peritaje": null,
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-08-20T13:00:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_17.txt",
+                    "numero_dictamen_ref": null
+                },
+                {
+                    "id_doc_ref": "doc_18",
+                    "titulo": "Informe pericial de análisis de marcas y materiales EXP-006",
+                    "tipo_documento": "dictamen",
+                    "tipo_peritaje": "analisis_marcas_materiales",
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-08-21T15:30:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_18.txt",
+                    "numero_dictamen_ref": "PER-006-A"
+                }
+            ]
+        },
+        {
+            "titulo": "Investigación de registros de videovigilancia",
+            "delito_investigado": "Presunto daño a bienes, investigación de registros audiovisuales",
+            "fecha_apertura": "2026-09-16T08:00:00-05:00",
+            "estado": "en_peritaje",
+            "ciudad": "Manizales",
+            "funcionario_responsable": {
+                "documento_id": "FUNC-007-01",
+                "nombre": "Martín Acosta",
+                "cargo": "Perito en análisis forense audiovisual"
+            },
+            "evidencias": [
+                {
+                    "lugar_fijacion": "Estante de mantenimiento del corredor de acceso",
+                    "fecha_hora_hallazgo": "2026-09-16T09:10:00-05:00",
+                    "estado": "en_custodia",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-007-A",
+                            "fecha_hora": "2026-09-16T10:50:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-007-03",
+                            "funcionario_recibe_doc": "FUNC-007-02",
+                            "motivo_traslado": "Ingreso al almacén",
+                            "numero_precinto_ref": "SELLO-99001"
+                        },
+                        {
+                            "embalaje_id": "EMB-007-A",
+                            "fecha_hora": "2026-09-17T08:45:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-007-02",
+                            "funcionario_recibe_doc": "FUNC-007-01",
+                            "motivo_traslado": "Entrega para revisión documental y fotográfica",
+                            "numero_precinto_ref": "SELLO-99001"
+                        },
+                        {
+                            "embalaje_id": "EMB-007-A",
+                            "fecha_hora": "2026-09-17T11:50:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-007-01",
+                            "funcionario_recibe_doc": "FUNC-007-02",
+                            "motivo_traslado": "Retorno al almacén sin apertura del embalaje",
+                            "numero_precinto_ref": "SELLO-99001"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-007-A",
+                    "tipo_evidencia": "camara_videovigilancia",
+                    "descripcion_macroscopica": "Cámara de videovigilancia tipo domo, carcasa blanca y cubierta oscura transparente.",
+                    "recolector_doc": "FUNC-007-03",
+                    "custodio_inicial_doc": "FUNC-007-03",
+                    "evidencia_padre_rotulo": null,
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-007-A",
+                            "estado_precinto": "integro",
+                            "fecha_sellado": "2026-09-16T09:35:00-05:00",
+                            "numero_precinto": "SELLO-99001",
+                            "tipo_recipiente": "Caja rígida de protección"
+                        }
+                    ]
+                },
+                {
+                    "lugar_fijacion": "Bandeja del escritorio de control",
+                    "fecha_hora_hallazgo": "2026-09-16T09:25:00-05:00",
+                    "estado": "en_custodia",
+                    "transferencias_custodia": [
+                        {
+                            "embalaje_id": "EMB-007-B",
+                            "fecha_hora": "2026-09-16T11:15:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-007-03",
+                            "funcionario_recibe_doc": "FUNC-007-02",
+                            "motivo_traslado": "Ingreso al almacén",
+                            "numero_precinto_ref": "SELLO-99002"
+                        },
+                        {
+                            "embalaje_id": "EMB-007-B",
+                            "fecha_hora": "2026-09-17T09:00:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-007-02",
+                            "funcionario_recibe_doc": "FUNC-007-01",
+                            "motivo_traslado": "Entrega para revisión documental y fotográfica",
+                            "numero_precinto_ref": "SELLO-99002"
+                        },
+                        {
+                            "embalaje_id": "EMB-007-B",
+                            "fecha_hora": "2026-09-17T12:05:00-05:00",
+                            "sello_intacto": true,
+                            "condicion_embalaje": "integro",
+                            "observaciones": "Sin alteraciones visibles del precinto; registro simulado.",
+                            "funcionario_entrega_doc": "FUNC-007-01",
+                            "funcionario_recibe_doc": "FUNC-007-02",
+                            "motivo_traslado": "Retorno al almacén sin apertura del embalaje",
+                            "numero_precinto_ref": "SELLO-99002"
+                        }
+                    ],
+                    "codigo_rotulo": "EV-007-B",
+                    "tipo_evidencia": "tarjeta_memoria",
+                    "descripcion_macroscopica": "Tarjeta microSD negra encontrada por separado, sin vínculo de origen comprobado con la cámara.",
+                    "recolector_doc": "FUNC-007-03",
+                    "custodio_inicial_doc": "FUNC-007-03",
+                    "evidencia_padre_rotulo": null,
+                    "embalajes": [
+                        {
+                            "codigo_embalaje": "EMB-007-B",
+                            "estado_precinto": "integro",
+                            "fecha_sellado": "2026-09-16T09:50:00-05:00",
+                            "numero_precinto": "SELLO-99002",
+                            "tipo_recipiente": "Bolsa antiestática sellada"
+                        }
+                    ]
+                }
+            ],
+            "peritajes": [
+                {
+                    "numero_dictamen": "PER-007-A",
+                    "disciplina": "analisis_forense_audiovisual",
+                    "metodologia_aplicada": "Revisión de acta, fotografías sintéticas y anotaciones horarias ficticias; sin apertura de embalajes, lectura de memoria ni extracción de video.",
+                    "analisis_tecnico": "Las anotaciones de un registro simulado indican 18:42 y 18:49, sin zona horaria, sincronización ni archivos originales disponibles. La tarjeta se halló por separado y no se acredita su procedencia de la cámara.",
+                    "conclusiones": "No se puede autenticar un video, vincular la tarjeta a la cámara, establecer la hora real o secuencia verificable de los hechos ni identificar personas. Se requiere material original y verificación temporal autorizada.",
+                    "fecha_emision": "2026-09-18T15:45:00-05:00",
+                    "evidencias_analizadas": [
+                        "EV-007-A",
+                        "EV-007-B"
+                    ],
+                    "perito_doc": "FUNC-007-01"
+                }
+            ],
+            "codigo_radicado": "EXP-007",
+            "fiscal_asignado_doc": "FUNC-007-04",
+            "documentos_forenses": [
+                {
+                    "id_doc_ref": "doc_19",
+                    "titulo": "Acta de inspección y cadena de custodia EXP-007",
+                    "tipo_documento": "acta_custodia",
+                    "tipo_peritaje": null,
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-09-17T13:00:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_19.txt",
+                    "numero_dictamen_ref": null
+                },
+                {
+                    "id_doc_ref": "doc_20",
+                    "titulo": "Informe pericial de análisis forense audiovisual EXP-007",
+                    "tipo_documento": "dictamen",
+                    "tipo_peritaje": "analisis_forense_audiovisual",
+                    "idioma": "es",
+                    "fuente": "Laboratorio académico simulado",
+                    "fecha_documento": "2026-09-18T15:45:00-05:00",
+                    "ruta_archivo": "data/parte1/documentos/doc_20.txt",
+                    "numero_dictamen_ref": "PER-007-A"
+                }
+            ]
+        }
+    ]
+}

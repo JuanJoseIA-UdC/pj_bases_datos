@@ -1,0 +1,28 @@
+REGISTRO DE CADENA DE CUSTODIA EXP-001
+Material ficticio para uso académico. No constituye un documento judicial real.
+Fecha de emisión: 15 de marzo de 2026, 15:00 (UTC-05:00).
+Fuente: Laboratorio académico simulado.
+
+1. Alcance y antecedentes
+
+Este registro consolida los movimientos de custodia de las evidencias EV-001-A y EV-001-B, vinculadas al expediente EXP-001, correspondiente a un presunto hurto agravado en un establecimiento comercial de Manizales. Su finalidad es conservar una secuencia verificable de entregas y recepciones, distinguir el custodio inicial del custodio vigente y relacionar cada transferencia con el embalaje utilizado. Los datos se expresan en hora local de Colombia.
+
+Andrés Salazar, FUNC-03, es el investigador que recolectó los dos elementos y asumió su custodia inicial. La impresión latente EV-001-A fue registrada a las 09:15 y su sobre de manila EMB-001-A fue sellado a las 09:40 con el precinto SELLO-98421. Los tres fragmentos de vidrio EV-001-B fueron registrados a las 09:25 y su caja rígida EMB-001-B fue sellada a las 09:50 con el precinto SELLO-98422. Ambos precintos quedaron consignados como íntegros.
+
+2. Movimientos de la evidencia EV-001-A
+
+A las 11:00 del 15 de marzo de 2026, Andrés Salazar entregó la evidencia EV-001-A a Laura Méndez, FUNC-02, responsable de la custodia de almacén. El motivo del traslado fue el ingreso al almacén. La transferencia quedó asociada al embalaje EMB-001-A y se registró el precinto sin alteraciones visibles. Desde ese momento, Laura Méndez pasó a ser la custodia vigente del elemento.
+
+A las 13:00, Laura Méndez entregó EV-001-A al perito Carlos Ramírez, FUNC-01, para una revisión lofoscópica no invasiva. El mismo embalaje y su precinto se registraron como íntegros. La finalidad de esta entrega fue permitir la revisión documental y fotográfica de la impresión latente, sin apertura del sobre de conservación. La recepción por el perito constituye el segundo movimiento de custodia de esta evidencia.
+
+A las 14:30, Carlos Ramírez devolvió la evidencia a Laura Méndez. El motivo registrado fue el retorno al almacén tras la revisión documental y fotográfica. No se consignaron alteraciones visibles del precinto durante esta entrega. Esta es la tercera y última transferencia de EV-001-A incluida en el presente registro. El custodio vigente al cierre del documento es Laura Méndez.
+
+3. Movimiento de la evidencia EV-001-B
+
+La evidencia EV-001-B presenta una trayectoria distinta. A las 11:10, Andrés Salazar entregó los fragmentos de vidrio a Laura Méndez para su ingreso al almacén. Se utilizó el embalaje EMB-001-B, identificado mediante el precinto SELLO-98422, y se consignó su condición íntegra. No se registraron transferencias posteriores de este elemento hasta la emisión del documento a las 15:00. Por consiguiente, Laura Méndez también es su custodia vigente.
+
+4. Revisión de consistencia y cierre
+
+El expediente contiene cuatro transferencias: tres correspondientes a la huella latente y una correspondiente a los fragmentos de vidrio. Las entregas mantienen continuidad entre quien recibe un elemento y quien lo entrega en el movimiento siguiente. Todas las transferencias registradas son posteriores al hallazgo y al sellado de su respectivo embalaje.
+
+Los registros no describen aperturas ni alteraciones visibles de los precintos. Esta constatación se refiere exclusivamente a las observaciones consignadas y no constituye una garantía absoluta sobre la totalidad de circunstancias externas. La cadena de custodia acredita la secuencia registrada de responsables, pero no determina la identidad del autor del presunto hurto. Cualquier análisis especializado deberá documentarse separadamente.

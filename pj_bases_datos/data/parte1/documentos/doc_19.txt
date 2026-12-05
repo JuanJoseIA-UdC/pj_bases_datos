@@ -1,0 +1,21 @@
+ACTA DE INSPECCIÓN Y CADENA DE CUSTODIA EXP-007
+Manizales, 17 de septiembre de 2026, 13:00.
+Material ficticio de uso académico.
+
+1. Antecedentes y alcance
+
+El expediente EXP-007 fue abierto el 16 de septiembre de 2026 a las 08:00, bajo la responsabilidad fiscal de Elena Restrepo (FUNC-007-04), para estudiar la posible utilidad de registros de videovigilancia en una investigación simulada sobre daños a bienes. Diego Cifuentes (FUNC-007-03) realizó la inspección académica de un corredor de acceso y un escritorio de control. El objetivo fue identificar elementos que pudieran estar asociados con la existencia de registros audiovisuales, sin dar por demostrada esa asociación. No se incluyen direcciones reales, nombres de establecimientos ni datos de personas observadas. Esta acta reúne tanto la inspección inicial como las transferencias efectuadas hasta el cierre del día siguiente.
+
+2. Identificación y fijación de los elementos
+
+A las 09:10 del 16 de septiembre se registró EV-007-A, una cámara de videovigilancia tipo domo con carcasa blanca y cubierta oscura transparente, situada en un estante de mantenimiento del corredor de acceso. La representación fotográfica img_27 documenta su apariencia exterior. El dispositivo fue conservado en la caja rígida EMB-007-A, cuyo precinto SELLO-99001 se registró a las 09:35. La fotografía img_29 representa el embalaje cerrado.
+
+A las 09:25 se registró EV-007-B, una tarjeta de memoria microSD negra, encontrada por separado en una bandeja del escritorio de control. Su apariencia corresponde a la fotografía img_28. Se consignó en una bolsa antiestática EMB-007-B, con precinto SELLO-99002 a las 09:50, representada en img_30. No se verificó que la tarjeta hubiera estado instalada en la cámara; por ello ambos elementos se registraron como evidencias independientes, sin relación padre e hijo. Diego Cifuentes figura como recolector y custodio inicial de ambos elementos.
+
+3. Transferencias de custodia
+
+El 16 de septiembre, Diego Cifuentes entregó EV-007-A a Sofía Navarro (FUNC-007-02) a las 10:50 y EV-007-B a las 11:15, para su ingreso al almacén. Los dos precintos se registraron íntegros y no se observaron alteraciones exteriores. El 17 de septiembre, Sofía Navarro entregó la cámara al perito Martín Acosta (FUNC-007-01) a las 08:45 y la tarjeta a las 09:00, para revisión documental y fotográfica. A las 11:50 Martín Acosta devolvió la cámara a Sofía Navarro, y a las 12:05 devolvió la tarjeta. Los embalajes originales se conservaron cerrados durante la revisión. Al cierre, ambos elementos permanecieron bajo custodia de Sofía Navarro.
+
+4. Registro complementario
+
+Entre los antecedentes ficticios se encuentra una anotación administrativa que menciona dos horas de visualización, 18:42 y 18:49, sin indicar zona horaria, fecha verificable de grabación o fuente técnica de sincronización. La anotación no constituye un archivo de video ni permite confirmar que la cámara o la tarjeta recolectadas sean su origen. Se remite esta información al perito como contexto, no como prueba de una secuencia real. No hubo conexión de dispositivos, lectura de archivos ni modificación del contenido en esta simulación. El acta cierra con los dos elementos en almacén y con la solicitud de revisión técnica de los antecedentes disponibles.

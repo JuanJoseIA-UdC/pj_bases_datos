@@ -1,0 +1,22 @@
+ACTA DE INSPECCIÓN Y RECOLECCIÓN EXP-005
+Manizales, 8 de julio de 2026, 10:15. Simulación académica.
+
+1. Antecedentes y alcance
+
+El expediente EXP-005 fue abierto a las 08:00 del 8 de julio de 2026 bajo la asignación de la fiscal ficticia Lucía Mendoza, FUNC-005-04. Se registra una investigación simulada sobre el origen de un incendio en una bodega de almacenamiento. Nicolás Romero, investigador FUNC-005-03, documenta el reconocimiento de un espacio previamente declarado disponible para la inspección dentro del escenario de práctica. No se utilizaron instalaciones, personas ni objetos procedentes de un hecho real. El propósito del acta es establecer el contexto de los elementos representados y dejar constancia de las condiciones iniciales que posteriormente se relacionarán con los registros de custodia y el dictamen pericial.
+
+2. Identificación de la muestra de madera
+
+A las 09:10 se registró el elemento EV-005-A junto a una estantería de la zona de almacenamiento. Consiste en un fragmento de madera con superficie negra, irregular y parcialmente carbonizada. La descripción corresponde a su apariencia externa y no constituye una identificación de sustancias químicas. El registro fotográfico img_19 representa el fragmento sobre una superficie neutra. Se consignó a Nicolás Romero como recolector y custodio inicial del elemento. La información de ubicación corresponde al lugar de fijación ficticio y no implica que allí se hubiera iniciado el incendio. No se establecieron temperaturas ni duración de la exposición al calor.
+
+El fragmento quedó asociado al embalaje EMB-005-A, un recipiente metálico cerrado con el precinto SELLO-98801, registrado como íntegro a las 09:35. La imagen img_21 representa el recipiente. Los códigos permiten diferenciar la muestra y su contenedor sin confundirlos con los de otros expedientes.
+
+3. Identificación del fragmento de cable
+
+A las 09:25 se registró EV-005-B cerca de un conducto de la pared lateral. Se describe como un fragmento de cable con aislamiento oscuro deteriorado, deformaciones visibles y una porción metálica expuesta. La fotografía img_20 representa esas características generales. La presencia de daños térmicos no permite determinar si el cable estaba energizado ni si su deterioro ocurrió antes, durante o después de la propagación del fuego. El investigador Nicolás Romero quedó registrado como recolector y custodio inicial de este elemento.
+
+La evidencia se vinculó a una caja rígida identificada como EMB-005-B. A las 09:45 se registró el precinto SELLO-98802 en condición íntegra. La fotografía img_22 representa el embalaje externo, sin mostrar el contenido. Los dos elementos fueron identificados por separado porque sus características y lugares de fijación son distintos.
+
+4. Cierre y remisión
+
+A las 10:15 se cerró el acta de inspección. En ese momento Nicolás Romero continuaba como custodio de las dos evidencias. Se previó su entrega posterior a Gabriela León, FUNC-005-02, responsable del almacén simulado, y la revisión documental y fotográfica por Ricardo Montes, FUNC-005-01. No se consignan en esta acta transferencias que todavía no habían ocurrido a la hora de su cierre. Las novedades posteriores se documentarán en el registro doc_14. La descripción de los elementos se conserva como antecedente para el dictamen PER-005-A. Este documento carece de valor probatorio real y únicamente integra el corpus de evaluación del sistema relacional-vectorial.

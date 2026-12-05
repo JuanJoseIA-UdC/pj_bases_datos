@@ -1,0 +1,25 @@
+INFORME PERICIAL DE ACCIDENTOLOGÍA VIAL EXP-003
+Dictamen PER-003-A. Material ficticio de uso académico; no constituye un peritaje real.
+Fecha de emisión: 14 de mayo de 2026, 16:00 (UTC-05:00).
+
+1. Solicitud y alcance del análisis
+
+Sebastián Molina, identificado como FUNC-003-01, actúa como perito ficticio en el expediente EXP-003. La solicitud consiste en describir las características macroscópicas de dos materiales registrados después de una presunta colisión vehicular: los fragmentos de plástico EV-003-A y la muestra de pintura EV-003-B. El ejercicio se concentra en la trazabilidad de las evidencias y en la relación entre observaciones documentadas y conclusiones técnicas. No comprende una reconstrucción física de la colisión ni el examen de un vehículo concreto.
+
+El material disponible incluye el acta de inspección, el registro de cadena de custodia y representaciones fotográficas sintéticas. No existen mediciones reales de los elementos, muestras de referencia de vehículos, ensayos de laboratorio ni datos sobre desplazamientos de los automóviles. Estas limitaciones se declaran desde el inicio porque condicionan todas las interpretaciones posteriores. Una semejanza visual no equivale a una identificación individual.
+
+2. Revisión documental y trazabilidad
+
+El registro indica que Natalia Herrera entregó EV-003-A al perito el 13 de mayo a las 08:30 en EMB-003-A, con precinto SELLO-98601. A las 08:40 entregó EV-003-B en EMB-003-B, con precinto SELLO-98602. Ambos precintos se describieron como íntegros. El análisis simulado consistió exclusivamente en revisar la documentación y las representaciones img_11 e img_12, sin abrir los embalajes. Los elementos regresaron al almacén a las 11:30 y a las 11:40 respectivamente, quedando bajo la custodia de Natalia Herrera. No se registró un cambio de embalaje ni se generaron submuestras.
+
+3. Observaciones de los materiales
+
+La evidencia EV-003-A comprende dos fragmentos de plástico rojo translúcido con bordes irregulares. Estas características permiten una descripción general compatible visualmente con una pieza de iluminación automotriz. Sin embargo, no se dispone de marcas de fabricación, una pieza de referencia o un análisis de composición que permitan determinar de qué vehículo específico provienen. Tampoco se puede establecer si los dos fragmentos se desprendieron en el momento del hecho investigado o si estaban presentes con anterioridad.
+
+En la evidencia EV-003-B se describen pequeñas escamas de pintura azul sobre un soporte de conservación. Las escamas presentan una coloración visual semejante entre sí. La evaluación no incluyó un examen instrumental de pigmentos, capas o composición química. Por tanto, no es posible establecer una correspondencia individual con la pintura de un automóvil ni afirmar que los fragmentos rojos y la pintura azul tengan una procedencia común. Las fotografías únicamente representan las características generales de las muestras.
+
+4. Interpretación y conclusiones
+
+La documentación de custodia no presenta discontinuidades en los movimientos registrados: las entregas y devoluciones se consignaron con sus responsables y los precintos se describieron como íntegros. Esta observación se refiere al registro simulado y no constituye una certificación física de integridad. La trazabilidad permite conocer el historial de los elementos, pero no reemplaza las comparaciones materiales necesarias para identificar su origen.
+
+En conclusión, los registros permiten describir los materiales y su posible asociación general con componentes automotrices. No permiten identificar un vehículo específico, reconstruir la colisión ni atribuir responsabilidad. Para avanzar en cualquiera de esas cuestiones se requerirían datos independientes y muestras de referencia adecuadas. La conclusión es deliberadamente limitada al material disponible. Este documento sirve para evaluar consultas relacionales, vectoriales y de recuperación de contexto en un sistema académico, sin representar resultados de un análisis pericial real.

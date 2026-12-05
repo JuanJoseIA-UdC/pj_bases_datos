@@ -1,0 +1,26 @@
+ACTA DE INSPECCIÓN Y RECOLECCIÓN EXP-001
+Material ficticio para uso académico. No constituye un documento judicial real.
+Fecha de emisión: 15 de marzo de 2026, 10:15 (UTC-05:00).
+Lugar: Manizales. Fuente: Laboratorio académico simulado.
+
+1. Antecedentes y objeto del registro
+
+El expediente EXP-001 fue abierto el 15 de marzo de 2026 a las 08:00 con el objeto de documentar un presunto hurto agravado en un establecimiento comercial. La fiscal asignada al caso es Valentina Ríos, identificada en el conjunto de datos como FUNC-04. El investigador de campo Andrés Salazar, FUNC-03, tiene a su cargo el registro de los elementos observados en la vitrina principal y en el piso contiguo. El presente documento reúne los hallazgos iniciales, los identificadores de los elementos y las condiciones de su conservación. No contiene una determinación sobre la responsabilidad de ninguna persona.
+
+La inspección comprende dos elementos de naturaleza diferente. El primero es una impresión latente asociada con la superficie exterior de la vitrina. El segundo corresponde a fragmentos de vidrio ubicados en el piso junto a esa misma estructura. Aunque ambos se encuentran vinculados al expediente, deben mantenerse como unidades de evidencia independientes. Su proximidad espacial no demuestra por sí sola que procedan de una misma acción o que tengan una relación causal con el presunto hurto.
+
+2. Identificación de la impresión latente
+
+A las 09:15 del 15 de marzo se registró el hallazgo de una impresión latente en la superficie exterior de la vitrina principal. El elemento recibió el código EV-001-A. La impresión fue levantada y quedó sobre un soporte de conservación. Andrés Salazar figura como recolector y custodio inicial. La documentación de esta evidencia incluye el registro visual de la vitrina y el detalle de la impresión, identificado en el corpus mediante las referencias img_01 e img_02.
+
+El soporte de conservación fue asociado al embalaje EMB-001-A, descrito como un sobre de manila sellado. A las 09:40 se registró su sellado con el precinto SELLO-98421, cuyo estado fue consignado como íntegro. La referencia img_04 está destinada a documentar visualmente el embalaje. La identificación de la huella se limita a su código de evidencia; la información disponible no permite asignarla a una persona determinada.
+
+3. Identificación de los fragmentos de vidrio
+
+A las 09:25 se registró el hallazgo de tres fragmentos de vidrio de borde irregular en el piso junto a la vitrina principal. Se asignó el código EV-001-B y se mantuvo a Andrés Salazar como recolector y custodio inicial. Los fragmentos fueron asociados a la referencia visual img_03. No se establece en esta acta la procedencia exacta del vidrio ni el mecanismo que produjo su fragmentación.
+
+El embalaje EMB-001-B corresponde a una caja rígida de protección. Su sellado quedó registrado a las 09:50 con el número SELLO-98422 y estado íntegro. La referencia img_05 corresponde a la documentación visual prevista para dicha caja. Los dos embalajes poseen identificadores y precintos distintos para conservar la trazabilidad de cada elemento.
+
+4. Cierre del acta
+
+El registro concluye a las 10:15. En ese momento, ambas evidencias permanecen bajo la custodia inicial de Andrés Salazar. Los movimientos posteriores se consignarán en el registro de cadena de custodia del mismo expediente. Las conclusiones de un examen especializado deberán incorporarse en el dictamen correspondiente y distinguirse de estas observaciones iniciales. El acta se conserva como documento directamente asociado al expediente EXP-001.

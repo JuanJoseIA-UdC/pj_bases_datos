@@ -1,8 +1,8 @@
 -- ============================================================================
--- UNIVERSIDAD DE CALDAS - BASES DE DATOS RELACIONALES - ENTREGA 1
+-- UNIVERSIDAD DE CALDAS - BASES DE DATOS RELACIONALES - ENTREGA 2 - FASE 0
 -- Sistema hibrido relacional-vectorial para cadena de custodia forense
 -- Esquema PostgreSQL 16+ con pgvector disponible en el servidor
--- 14 tablas. Ejecutar en una base de datos vacia con permisos para CREATE EXTENSION.
+-- 15 tablas. Ejecutar en una base de datos vacia con permisos para CREATE EXTENSION.
 -- SQL en minusculas con guiones bajos; UUID, TIMESTAMPTZ, JSONB y VECTOR.
 -- ============================================================================
 
@@ -57,19 +57,24 @@ CREATE TABLE embalajes (
     tipo_recipiente    VARCHAR(50) NOT NULL,
     numero_precinto    VARCHAR(50) NOT NULL UNIQUE,
     estado_precinto    VARCHAR(50) NOT NULL,
-    fecha_sellado      TIMESTAMPTZ NOT NULL
+    fecha_sellado      TIMESTAMPTZ NOT NULL,
+    CONSTRAINT uq_embalaje_evidencia UNIQUE (id, evidencia_id)
 );
 
 -- 5. Historial de transferencias de custodia (solo inserciones).
 CREATE TABLE transferencias_custodia (
     id                       UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     evidencia_id             UUID NOT NULL REFERENCES evidencias(id),
+    embalaje_id              UUID NOT NULL REFERENCES embalajes(id),
     funcionario_entrega_id   UUID NOT NULL REFERENCES funcionarios(id),
     funcionario_recibe_id    UUID NOT NULL REFERENCES funcionarios(id),
     fecha_hora               TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
     motivo_traslado          VARCHAR(150) NOT NULL,
     condicion_embalaje       VARCHAR(50) NOT NULL,
     observaciones            TEXT,
+    -- FK compuesta: impide reasignar el embalaje a otra evidencia despues de transferirlo.
+    CONSTRAINT fk_transferencia_embalaje_evidencia
+        FOREIGN KEY (embalaje_id, evidencia_id) REFERENCES embalajes(id, evidencia_id),
     CONSTRAINT chk_funcionarios_distintos
         CHECK (funcionario_entrega_id <> funcionario_recibe_id)
 );
@@ -138,7 +143,7 @@ CREATE TABLE embeddings_texto (
     embedding            VECTOR(384) NOT NULL,
     modelo_vectorizador  VARCHAR(100) NOT NULL,
     CONSTRAINT chk_chunking_texto
-        CHECK (estrategia_chunking IN ('fixed-size', 'sentence-aware', 'semantic')),
+        CHECK (estrategia_chunking IN ('fixed_size', 'sentence_aware', 'semantic')),
     CONSTRAINT chk_chunk_index
         CHECK (chunk_index >= 0),
     CONSTRAINT chk_metadata_texto_objeto
@@ -160,24 +165,35 @@ CREATE TABLE embeddings_imagen (
         UNIQUE (fotografia_id, modelo_vectorizador)
 );
 
--- 12. Consultas: MiniLM (texto-texto) y CLIP texto (texto-imagen).
+-- 12. Preguntas.
+-- Preguntas reutilizables; vectores nulos hasta la fase de procesamiento.
+CREATE TABLE preguntas (
+    id                UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    texto_pregunta    TEXT NOT NULL,
+    ground_truth      TEXT NOT NULL,
+    embedding_texto   VECTOR(384),
+    embedding_clip    VECTOR(512),
+    expediente_id     UUID REFERENCES expedientes_judiciales(id),
+    CONSTRAINT chk_pregunta_texto_no_vacio CHECK (btrim(texto_pregunta) <> ''),
+    CONSTRAINT chk_ground_truth_no_vacio CHECK (btrim(ground_truth) <> '')
+);
+
+-- 13. Consultas: una ejecucion RAG de una pregunta.
+-- expediente_id es el filtro aplicado en la ejecucion, si corresponde.
 CREATE TABLE consultas (
     id                       UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     funcionario_id           UUID NOT NULL REFERENCES funcionarios(id),
     expediente_id            UUID REFERENCES expedientes_judiciales(id),
-    texto_pregunta           TEXT NOT NULL,
+    pregunta_id              UUID NOT NULL REFERENCES preguntas(id),
     fecha_hora               TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
-    estrategia_chunking      VARCHAR(20),
-    embedding_pregunta       VECTOR(384),
-    embedding_pregunta_clip  VECTOR(512),
+    estrategia_chunking      VARCHAR(20) NOT NULL,
     respuesta_generada       TEXT,
     modelo_llm               VARCHAR(100),
     CONSTRAINT chk_estrategia_consulta
-        CHECK (estrategia_chunking IS NULL OR estrategia_chunking
-               IN ('fixed-size', 'sentence-aware', 'semantic'))
+        CHECK (estrategia_chunking IN ('fixed_size', 'sentence_aware', 'semantic'))
 );
 
--- 13. Cada resultado remite a un embedding textual O visual (XOR).
+-- 14. Cada resultado remite a un embedding textual O visual (XOR).
 CREATE TABLE resultados_recuperacion (
     id                    UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     consulta_id           UUID NOT NULL REFERENCES consultas(id),
@@ -195,7 +211,7 @@ CREATE TABLE resultados_recuperacion (
         UNIQUE (consulta_id, posicion)
 );
 
--- 14. Evaluacion por ejecucion de consulta: 0 o 1 registro (UNIQUE consulta).
+-- 15. Evaluacion por ejecucion de consulta: 0 o 1 registro (UNIQUE consulta).
 CREATE TABLE evaluaciones (
     id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     consulta_id         UUID NOT NULL UNIQUE REFERENCES consultas(id),
@@ -285,6 +301,7 @@ DECLARE
     v_custodio_actual UUID;
     v_fecha_anterior  TIMESTAMPTZ;
     v_hallazgo        TIMESTAMPTZ;
+    v_evidencia_embalaje UUID;
 BEGIN
     SELECT e.custodio_inicial_id, e.fecha_hora_hallazgo
       INTO v_custodio_actual, v_hallazgo
@@ -294,6 +311,18 @@ BEGIN
 
     IF NOT FOUND THEN
         RAISE EXCEPTION 'No existe la evidencia %', NEW.evidencia_id;
+    END IF;
+
+    -- Validar que el embalaje existe y corresponde a la evidencia transferida.
+    SELECT e.evidencia_id INTO v_evidencia_embalaje
+    FROM embalajes e
+    WHERE e.id = NEW.embalaje_id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'El embalaje indicado no existe o es nulo';
+    END IF;
+    IF v_evidencia_embalaje IS DISTINCT FROM NEW.evidencia_id THEN
+        RAISE EXCEPTION 'El embalaje debe pertenecer a la evidencia transferida';
     END IF;
 
     SELECT t.funcionario_recibe_id, t.fecha_hora
@@ -399,6 +428,8 @@ CREATE INDEX idx_evidencias_padre ON evidencias(evidencia_padre_id);
 CREATE INDEX idx_evidencias_custodio_inicial ON evidencias(custodio_inicial_id);
 CREATE INDEX idx_transferencias_evidencia_fecha
     ON transferencias_custodia(evidencia_id, fecha_hora DESC);
+CREATE INDEX idx_transferencias_embalaje ON transferencias_custodia(embalaje_id);
+CREATE INDEX idx_consultas_pregunta ON consultas(pregunta_id);
 CREATE INDEX idx_peritajes_expediente ON peritajes(expediente_id);
 CREATE INDEX idx_evidencias_analizadas_peritaje ON evidencias_analizadas(peritaje_id);
 CREATE INDEX idx_fotografias_evidencia ON fotografias_evidencia(evidencia_id);

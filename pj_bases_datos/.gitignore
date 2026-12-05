@@ -2,6 +2,9 @@
 .env.*
 !.env.example
 
+# Documentos e informes locales
+#/docs/
+
 __pycache__/
 .pytest_cache/
 .venv/
@@ -12,4 +15,9 @@ venv/
 .DS_Store
 .vscode/
 .idea/
+
+# Ignorar otros datos locales, excepto el corpus compartido
+/data/*
+!/data/parte1/
+!/data/parte2/
 outputs/

@@ -1,0 +1,22 @@
+REGISTRO DE CADENA DE CUSTODIA EXP-006
+Manizales, 20 de agosto de 2026, 13:00.
+
+1. Identificación y condiciones iniciales
+
+Este registro reúne los movimientos simulados de EV-006-A y EV-006-B del expediente EXP-006. El acta doc_16 identifica a Santiago Medina, FUNC-006-03, como recolector y custodio inicial de los dos elementos. La herramienta EV-006-A se conserva en la caja rígida EMB-006-A, con precinto SELLO-98901. El fragmento metálico EV-006-B se conserva en el sobre acolchado EMB-006-B, con precinto SELLO-98902. Cada movimiento se vincula al embalaje correspondiente. Los horarios se expresan en hora local de Colombia y representan una cronología ficticia, no una constancia de recepción judicial real.
+
+2. Ingreso al almacén
+
+El 19 de agosto a las 10:45 Santiago Medina entregó EV-006-A a Paula Cárdenas, FUNC-006-02, custodia de almacén. El motivo fue el ingreso al almacén y se registró el precinto SELLO-98901 sin alteraciones visibles. Desde ese momento, Paula quedó a cargo de la herramienta. El mismo día, a las 11:05, Santiago entregó EV-006-B a Paula Cárdenas, con el precinto SELLO-98902 íntegro. Las dos recepciones se anotaron por separado, dado que los horarios y los identificadores de los embalajes no son intercambiables. Al cierre de esa jornada ambas evidencias estaban bajo responsabilidad de Paula.
+
+3. Entrega al perito
+
+El 20 de agosto a las 09:00 Paula Cárdenas transfirió EV-006-A a Esteban Rojas, FUNC-006-01, perito en análisis de marcas y materiales. A las 09:15 entregó también EV-006-B al mismo perito. Los motivos de los dos movimientos fueron la revisión documental y fotográfica. En ambos casos se mantuvieron los códigos de los embalajes y se registraron los precintos como íntegros. La entrega de la herramienta no implicó autorización para realizar pruebas de contacto con el fragmento metálico. Durante el periodo de revisión, Esteban quedó registrado como custodio vigente de los dos elementos, sin que se abrieran sus embalajes.
+
+4. Retorno y custodia vigente
+
+A las 12:10 del 20 de agosto, Esteban Rojas devolvió EV-006-A a Paula Cárdenas en la caja EMB-006-A con el precinto SELLO-98901 íntegro. A las 12:25 devolvió EV-006-B en el sobre EMB-006-B con el precinto SELLO-98902 íntegro. En ambos registros el motivo fue retorno al almacén sin apertura del embalaje. Al cierre de este documento, a las 13:00, Paula Cárdenas figura como custodia vigente de las dos evidencias. No se registraron reembalajes ni movimientos posteriores dentro del periodo cubierto.
+
+5. Observaciones sobre trazabilidad
+
+El historial contiene seis transferencias y permite reconstruir quién tuvo a cargo cada elemento en los distintos momentos. La condición registrada de los precintos se refiere únicamente a la inspección externa simulada de los recipientes. No constituye una medición de las marcas ni demuestra que la herramienta causara el daño. El dictamen PER-006-A deberá considerar por separado la trazabilidad y el alcance técnico de la comparación fotográfica. Se conservan los movimientos como registros sucesivos para facilitar las consultas por evidencia, embalaje, funcionario y fecha. Este documento es material ficticio para uso académico y no debe presentarse como certificación de una cadena de custodia real.

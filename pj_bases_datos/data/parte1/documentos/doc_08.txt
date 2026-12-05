@@ -1,0 +1,23 @@
+REGISTRO DE CADENA DE CUSTODIA EXP-003
+Material ficticio de uso académico. No corresponde a una actuación judicial real.
+Fecha de cierre: 13 de mayo de 2026, 12:00 (UTC-05:00).
+
+1. Identificación y condiciones iniciales
+
+Este registro documenta los movimientos simulados de las evidencias EV-003-A y EV-003-B, asociadas al expediente EXP-003. El investigador Julián Castro, FUNC-003-03, es el recolector y custodio inicial de las dos evidencias. La custodia de almacén corresponde a Natalia Herrera, FUNC-003-02, y la revisión descriptiva corresponde al perito Sebastián Molina, FUNC-003-01. Cada elemento conserva su propio código y su propio embalaje, de modo que el historial de uno no se confunda con el del otro.
+
+EV-003-A comprende dos fragmentos de plástico rojo translúcido. Se encuentra asociado a la caja rígida EMB-003-A, sellada a las 09:35 del 12 de mayo con el precinto SELLO-98601. EV-003-B corresponde a escamas de pintura azul sobre un soporte de conservación, asociadas al sobre de papel EMB-003-B, sellado a las 09:45 con el precinto SELLO-98602. En el escenario se registra que ambos embalajes estaban íntegros antes de iniciar los traslados. Las fotografías sintéticas img_13 e img_14 representan los tipos de contenedores, no certifican una inspección material efectiva.
+
+2. Movimientos del 12 de mayo
+
+A las 11:00, Julián Castro entregó EV-003-A a Natalia Herrera para su ingreso al almacén. Se mantuvo la caja EMB-003-A y se registró el precinto sin alteraciones visibles. Con esta entrega, Natalia Herrera pasó a ser custodia vigente de la evidencia de plástico. A las 11:10, el mismo investigador entregó EV-003-B a Natalia Herrera. El sobre EMB-003-B permaneció sellado y se consignó su condición íntegra. Los dos movimientos son independientes aunque intervengan los mismos funcionarios y se realicen en un mismo lugar.
+
+3. Movimientos del 13 de mayo
+
+A las 08:30, Natalia Herrera entregó EV-003-A a Sebastián Molina para una revisión documental y fotográfica. La caja se recibió con el precinto íntegro. A las 08:40 se efectuó la entrega de EV-003-B al mismo perito, conservando el sobre y su precinto original. El alcance de la revisión no incluyó la apertura de los embalajes. Las observaciones se limitaron al registro de campo y a las representaciones de los materiales, por lo que no se registró extracción de nuevas submuestras ni sustitución de contenedores.
+
+A las 11:30, Sebastián Molina devolvió EV-003-A a Natalia Herrera en EMB-003-A. Diez minutos después, a las 11:40, devolvió EV-003-B en EMB-003-B. En ambos retornos se consignaron precintos íntegros y sin alteraciones visibles. Las entregas respetaron el orden de los movimientos anteriores y fueron registradas por separado. No se incluyen transferencias adicionales después de esas horas en este documento.
+
+4. Estado al cierre
+
+Al cierre de las 12:00 del 13 de mayo, Natalia Herrera figura como custodia vigente de ambas evidencias. Se mantienen los códigos de embalaje y precinto establecidos durante la inspección inicial. La secuencia documentada permite reconstruir quién recibió cada elemento y cuándo ocurrió cada traslado. Sin embargo, la continuidad del registro de custodia no demuestra por sí sola la procedencia de los materiales ni las circunstancias del accidente. Esas cuestiones corresponden a un análisis técnico de alcance distinto. El registro se conserva como parte del corpus académico de prueba y no tiene valor probatorio real.

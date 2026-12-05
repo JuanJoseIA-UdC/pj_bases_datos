@@ -1,0 +1,72 @@
+[
+    {
+        "tipo_consulta": "hecho_puntual",
+        "texto_pregunta": "¿Qué número de sello tenía el embalaje de la huella latente levantada en la vitrina principal del expediente EXP-001?",
+        "ground_truth": "El embalaje EMB-001-A de la evidencia EV-001-A tenía el precinto SELLO-98421.",
+        "id_pregunta_ref": 1,
+        "codigo_radicado": "EXP-001"
+    },
+    {
+        "tipo_consulta": "multiparafo",
+        "texto_pregunta": "¿Cómo se desarrolló la cadena de custodia de la huella latente EV-001-A el 15 de marzo de 2026 y por qué, a pesar de conservarse íntegro su precinto, el dictamen PER-001-A no permitió identificar a una persona ni atribuirle participación en el hecho?",
+        "ground_truth": "Andrés Salazar, recolector y custodio inicial, entregó EV-001-A a Laura Méndez a las 11:00. A las 13:00 Laura Méndez la entregó a Carlos Ramírez para una revisión lofoscópica no invasiva, y a las 14:30 el perito la devolvió a Laura Méndez, custodia vigente al cierre. Se mantuvo el embalaje EMB-001-A con precinto SELLO-98421 sin alteraciones visibles. El examen se limitó a documentos y a la fotografía, sin abrir el embalaje; la imagen presentaba crestas parciales, zonas borrosas y discontinuidades, y no había una muestra de referencia para comparar. La integridad registrada del precinto no resuelve esas limitaciones, por lo que no fue posible establecer identidad ni atribuir participación en el hecho.",
+        "id_pregunta_ref": 2,
+        "codigo_radicado": "EXP-001"
+    },
+    {
+        "tipo_consulta": "hecho_puntual",
+        "texto_pregunta": "¿De qué evidencia original deriva la imagen forense digital EV-002-C del expediente EXP-002?",
+        "ground_truth": "EV-002-C, identificada como usb_exp002.dd, deriva de la memoria USB EV-002-A, no del computador portátil EV-002-B.",
+        "id_pregunta_ref": 3,
+        "codigo_radicado": "EXP-002"
+    },
+    {
+        "tipo_consulta": "multiparafo",
+        "texto_pregunta": "¿Quiénes quedaron a cargo de la memoria USB original y de la copia maestra al cierre del registro del 7 de abril de 2026, y qué permite concluir la coincidencia de los hashes SHA-256 según el dictamen PER-002-A?",
+        "ground_truth": "Daniel Pardo quedó como custodio vigente de la memoria original EV-002-A, recibida a las 08:30 y no devuelta al almacén. Camila Torres recibió la copia maestra EV-002-C a las 11:00, en el estuche EMB-002-C con precinto SELLO-98503 íntegro. La copia deriva de EV-002-A. Los valores SHA-256 ilustrativos de la fuente y la copia coinciden, lo que respalda la integridad de la copia dentro del escenario académico, pero no demuestra autoría ni la existencia de un acceso no autorizado. No se realizó una adquisición real.",
+        "id_pregunta_ref": 4,
+        "codigo_radicado": "EXP-002"
+    },
+    {
+        "tipo_consulta": "hecho_puntual",
+        "texto_pregunta": "¿Qué precinto se registró en el sobre de papel que contenía la muestra de pintura azul EV-003-B del expediente EXP-003?",
+        "ground_truth": "El sobre de papel EMB-003-B, que contenía la muestra EV-003-B, se selló con el precinto SELLO-98602.",
+        "id_pregunta_ref": 5,
+        "codigo_radicado": "EXP-003"
+    },
+    {
+        "tipo_consulta": "multiparafo",
+        "texto_pregunta": "¿Cómo regresaron las evidencias EV-003-A y EV-003-B al almacén el 13 de mayo de 2026 y por qué la trazabilidad registrada y el análisis del dictamen PER-003-A no permiten identificar un vehículo específico ni atribuir responsabilidad?",
+        "ground_truth": "Sebastián Molina devolvió EV-003-A a Natalia Herrera a las 11:30 en EMB-003-A con precinto SELLO-98601 y EV-003-B a las 11:40 en EMB-003-B con precinto SELLO-98602. Ambos precintos se registraron como íntegros y las evidencias quedaron bajo la custodia de Natalia Herrera. La revisión fue documental y fotográfica, sin apertura de embalajes ni ensayos instrumentales. Los fragmentos rojos eran visualmente compatibles con una pieza de iluminación automotriz y las escamas eran azules, pero no había muestras vehiculares de referencia ni análisis de composición. La trazabilidad documenta el historial de custodia, no el origen individual de los materiales; por ello no se pudo identificar un vehículo específico, reconstruir la colisión ni atribuir responsabilidad.",
+        "id_pregunta_ref": 6,
+        "codigo_radicado": "EXP-003"
+    },
+    {
+        "tipo_consulta": "hecho_puntual",
+        "texto_pregunta": "¿A qué hora devolvió Alejandro Nieto el documento de referencia EV-004-B al almacén el 11 de junio de 2026?",
+        "ground_truth": "A las 11:40 del 11 de junio de 2026, Alejandro Nieto devolvió EV-004-B a Daniela Ruiz.",
+        "id_pregunta_ref": 7,
+        "codigo_radicado": "EXP-004"
+    },
+    {
+        "tipo_consulta": "multiparafo",
+        "texto_pregunta": "¿Qué diferencias visuales se observaron en los documentos del expediente EXP-004 y por qué, aunque ambos conservaron sus precintos íntegros, el dictamen PER-004-A no permitió confirmar una falsificación ni atribuir la autoría de las firmas?",
+        "ground_truth": "Se observaron diferencias de alineación de algunas líneas del texto de EV-004-A y variaciones aparentes de inclinación y continuidad del trazo de las firmas. EV-004-A y EV-004-B regresaron al almacén con los precintos SELLO-98701 y SELLO-98702 íntegros, respectivamente, sin apertura de las carpetas. La revisión fue documental y fotográfica; no hubo examen directo, ensayos instrumentales, análisis de tintas ni pruebas de presión, y no se disponía de suficientes muestras indubitadas. La continuidad de la custodia no demuestra la autenticidad del contenido ni resuelve esas limitaciones. Las diferencias justifican una revisión complementaria, pero no permiten determinar autenticidad, confirmar falsificación ni atribuir autoría.",
+        "id_pregunta_ref": 8,
+        "codigo_radicado": "EXP-004"
+    },
+    {
+        "tipo_consulta": "hecho_puntual",
+        "texto_pregunta": "¿En qué lugar se registró el hallazgo del fragmento de cable EV-005-B en el expediente EXP-005?",
+        "ground_truth": "Cerca de un conducto de la pared lateral de la bodega simulada.",
+        "id_pregunta_ref": 9,
+        "codigo_radicado": "EXP-005"
+    },
+    {
+        "tipo_consulta": "multiparafo",
+        "texto_pregunta": "¿Qué intervalo existe entre las dos horas anotadas en EXP-007 y por qué, pese a la devolución de la cámara y la tarjeta con sus precintos íntegros, el dictamen PER-007-A no permite reconstruir una secuencia audiovisual verificable ni vincular la tarjeta con la cámara?",
+        "ground_truth": "Entre las anotaciones 18:42 y 18:49 hay siete minutos de diferencia aritmética, no una duración comprobada de un hecho real. El 17 de septiembre Martín Acosta devolvió la cámara EV-007-A a Sofía Navarro a las 11:50 con el precinto SELLO-99001 y la tarjeta EV-007-B a las 12:05 con el precinto SELLO-99002, ambos íntegros. La tarjeta se encontró por separado y no se acreditó su procedencia de la cámara. No se abrieron los embalajes, no se leyeron archivos ni se extrajo video. Faltaban archivos originales, fecha de grabación verificable, zona horaria y datos de sincronización. La cadena de custodia documenta las transferencias físicas, pero no autentica el contenido digital ni permite establecer una secuencia real verificable.",
+        "id_pregunta_ref": 10,
+        "codigo_radicado": "EXP-007"
+    }
+]

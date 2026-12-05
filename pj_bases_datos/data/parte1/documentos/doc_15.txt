@@ -1,0 +1,22 @@
+INFORME PERICIAL DE ANÁLISIS DE INCENDIOS Y MATERIALES EXP-005
+Dictamen PER-005-A. Manizales, 10 de julio de 2026, 16:00.
+
+1. Objeto y alcance del estudio
+
+Ricardo Montes, perito ficticio identificado como FUNC-005-01, presenta una evaluación descriptiva de las evidencias EV-005-A y EV-005-B del expediente EXP-005. El escenario académico corresponde a una investigación sobre el origen de un incendio en una bodega de almacenamiento. El objetivo del estudio es distinguir las características visibles de los elementos y explicar qué conclusiones pueden sustentarse en la información disponible. No se busca reproducir un incendio, evaluar mecanismos de ignición ni identificar a una persona responsable. El informe se limita a las representaciones simuladas incorporadas al corpus y no constituye un dictamen de un hecho real.
+
+2. Material disponible y metodología
+
+Se consultaron el acta de inspección doc_13, el registro de cadena de custodia doc_14 y las imágenes img_19 e img_20. También se revisaron las representaciones externas de los embalajes img_21 e img_22. El examen consistió en describir el color, la textura aparente y las deformaciones visibles de los materiales, relacionando estas observaciones con los lugares de fijación consignados en el expediente. No se abrieron los recipientes ni se realizaron ensayos químicos, eléctricos o microscópicos. Tampoco se dispuso de mediciones térmicas, planos completos del lugar ni una reconstrucción temporal del incendio. Por esta razón, las observaciones se presentan como descripciones y no como resultados de pruebas de laboratorio.
+
+3. Observaciones sobre la madera carbonizada
+
+EV-005-A presenta una superficie oscura con textura irregular, áreas agrietadas y pérdida aparente de material. Estas características son compatibles con una exposición al calor en el escenario planteado. El registro indica que el fragmento se encontraba junto a una estantería de almacenamiento. Sin embargo, la imagen no permite cuantificar la temperatura alcanzada, establecer el tiempo de exposición ni distinguir la presencia de residuos químicos específicos. No se efectuó un análisis para detectar líquidos inflamables. La carbonización observada no basta para determinar si el fragmento estaba cerca del punto inicial del incendio o si fue afectado por la propagación posterior.
+
+4. Observaciones sobre el cable
+
+EV-005-B presenta deformaciones del aislamiento oscuro y una sección metálica visible. Estas características se describen como deterioro térmico aparente. La ubicación registrada cerca de un conducto de pared no demuestra que el cable haya originado el incendio. No hay mediciones eléctricas, examen directo de sus componentes ni información suficiente sobre su estado de funcionamiento previo. La documentación disponible tampoco permite ordenar cronológicamente el daño del cable y la afectación de la madera. Por tanto, no resulta posible distinguir entre un daño producido durante el incendio y un daño anterior a este.
+
+5. Custodia y conclusiones
+
+El 9 de julio, a las 11:30 y 11:40, respectivamente, los elementos EV-005-A y EV-005-B regresaron a Gabriela León con sus precintos SELLO-98801 y SELLO-98802 íntegros. La trazabilidad documentada permite relacionar las observaciones con los elementos conservados, pero no sustituye los análisis técnicos que no se realizaron. Las evidencias presentan alteraciones visibles compatibles con exposición térmica; no se puede establecer el origen ni la causa del incendio, confirmar la presencia de acelerantes, determinar una falla eléctrica como causa o atribuir responsabilidad. Se recomienda conservar los elementos y registrar las limitaciones del estudio. Este dictamen es exclusivamente académico y sirve para evaluar la recuperación de información en el sistema híbrido relacional-vectorial.

@@ -32,7 +32,7 @@ BEGIN
         'funcionarios', 'expedientes_judiciales', 'evidencias', 'embalajes',
         'transferencias_custodia', 'peritajes', 'evidencias_analizadas',
         'fotografias_evidencia', 'documentos_forenses', 'embeddings_texto',
-        'embeddings_imagen', 'consultas', 'resultados_recuperacion', 'evaluaciones'
+        'embeddings_imagen', 'preguntas', 'consultas', 'resultados_recuperacion', 'evaluaciones'
     ] LOOP
         IF NOT EXISTS (SELECT 1 FROM information_schema.tables
                        WHERE table_schema = 'public' AND table_name = tabla
@@ -49,7 +49,7 @@ BEGIN
           AND pg_get_indexdef(c.oid) LIKE '%vector_cosine_ops%') <> 2 THEN
         RAISE EXCEPTION 'FALLO: faltan indices HNSW validos para distancia coseno';
     END IF;
-    RAISE NOTICE 'OK: existen las 14 tablas y los dos indices HNSW coseno';
+    RAISE NOTICE 'OK: existen las 15 tablas y los dos indices HNSW coseno';
 END;
 $$;
 
@@ -70,6 +70,9 @@ DECLARE
     v_emb_texto UUID;
     v_emb_imagen UUID;
     v_consulta UUID;
+    v_pregunta UUID;
+    v_embalaje UUID;
+    v_embalaje_b UUID;
     v_transferencia UUID;
     v_submuestra UUID;
     v_recuperado UUID;
@@ -116,7 +119,12 @@ BEGIN
 
     INSERT INTO embalajes (evidencia_id, tipo_recipiente, numero_precinto,
                           estado_precinto, fecha_sellado)
-    VALUES (v_evid_a, 'bolsa', 'PRECINTO-PRUEBA-001', 'integro', now());
+    VALUES (v_evid_a, 'bolsa', 'PRECINTO-PRUEBA-001', 'integro', now() - interval '4 days')
+    RETURNING id INTO v_embalaje;
+    INSERT INTO embalajes (evidencia_id, tipo_recipiente, numero_precinto,
+                          estado_precinto, fecha_sellado)
+    VALUES (v_evid_b, 'bolsa', 'PRECINTO-PRUEBA-002', 'integro', now() - interval '4 days')
+    RETURNING id INTO v_embalaje_b;
 
     INSERT INTO evidencias (
         expediente_id, evidencia_padre_id, recolector_id, custodio_inicial_id,
@@ -129,20 +137,20 @@ BEGIN
 
     -- Custodia valida A -> B.
     INSERT INTO transferencias_custodia (
-        evidencia_id, funcionario_entrega_id, funcionario_recibe_id, fecha_hora,
+        evidencia_id, embalaje_id, funcionario_entrega_id, funcionario_recibe_id, fecha_hora,
         motivo_traslado, condicion_embalaje
     ) VALUES (
-        v_evid_a, v_investigador, v_custodio, now() - interval '3 days',
+        v_evid_a, v_embalaje, v_investigador, v_custodio, now() - interval '3 days',
         'Traslado simulado', 'integro'
     ) RETURNING id INTO v_transferencia;
 
     -- Custodia invalida: el investigador ya no puede entregar.
     BEGIN
         INSERT INTO transferencias_custodia (
-            evidencia_id, funcionario_entrega_id, funcionario_recibe_id, fecha_hora,
+            evidencia_id, embalaje_id, funcionario_entrega_id, funcionario_recibe_id, fecha_hora,
             motivo_traslado, condicion_embalaje
         ) VALUES (
-            v_evid_a, v_investigador, v_perito, now() - interval '2 days',
+            v_evid_a, v_embalaje, v_investigador, v_perito, now() - interval '2 days',
             'Intento invalido', 'integro'
         );
         RAISE EXCEPTION 'FALLO PRUEBA: se acepto custodio incorrecto';
@@ -210,23 +218,66 @@ BEGIN
         documento_id, estrategia_chunking, chunk_index, chunk_texto,
         embedding, modelo_vectorizador
     ) VALUES (
-        v_documento, 'fixed-size', 0, 'El laboratorio examino el dispositivo simulado.',
-        array_fill(0.1::real, ARRAY[384])::vector(384), 'all-MiniLM-L6-v2'
+        v_documento, 'fixed_size', 0, 'El laboratorio examino el dispositivo simulado.',
+        array_fill(0.1::real, ARRAY[384])::vector(384), 'paraphrase-multilingual-MiniLM-L12-v2'
     ) RETURNING id INTO v_emb_texto;
 
     INSERT INTO embeddings_imagen (fotografia_id, modelo_vectorizador, embedding)
     VALUES (v_foto, 'CLIP ViT-B/32', array_fill(0.1::real, ARRAY[512])::vector(512))
     RETURNING id INTO v_emb_imagen;
 
-    INSERT INTO consultas (
-        funcionario_id, expediente_id, texto_pregunta, estrategia_chunking,
-        embedding_pregunta, embedding_pregunta_clip, respuesta_generada, modelo_llm
-    ) VALUES (
-        v_investigador, v_exp_a, 'Que indica el informe?', 'fixed-size',
+    -- Los vectores son sinteticos: solo verifican tipos y restricciones.
+    INSERT INTO preguntas (texto_pregunta, ground_truth, embedding_texto, embedding_clip, expediente_id)
+    VALUES ('Que indica el informe?', 'No se encontraron hallazgos concluyentes.',
         array_fill(0.1::real, ARRAY[384])::vector(384),
-        array_fill(0.1::real, ARRAY[512])::vector(512),
+        array_fill(0.1::real, ARRAY[512])::vector(512), v_exp_a)
+    RETURNING id INTO v_pregunta;
+
+    INSERT INTO consultas (
+        funcionario_id, expediente_id, pregunta_id, estrategia_chunking,
+        respuesta_generada, modelo_llm
+    ) VALUES (
+        v_investigador, v_exp_a, v_pregunta, 'fixed_size',
         'Informe de prueba consultado.', 'llm-academico'
     ) RETURNING id INTO v_consulta;
+
+    INSERT INTO consultas (funcionario_id, expediente_id, pregunta_id, estrategia_chunking)
+    VALUES (v_investigador, v_exp_a, v_pregunta, 'sentence_aware'),
+           (v_investigador, v_exp_a, v_pregunta, 'semantic');
+    IF (SELECT count(*) FROM consultas WHERE pregunta_id = v_pregunta) <> 3 THEN
+        RAISE EXCEPTION 'FALLO: no se reutilizo la pregunta en las tres estrategias';
+    END IF;
+    RAISE NOTICE 'OK: una pregunta reutilizada en tres ejecuciones';
+
+    -- Permitir cargar preguntas antes de generar los embeddings reales.
+    INSERT INTO preguntas (texto_pregunta, ground_truth)
+    VALUES ('Pregunta pendiente de vectorizacion', 'Respuesta de prueba');
+
+    PERFORM pg_temp.esperar_error('Ground truth nulo', 
+        'INSERT INTO preguntas (texto_pregunta, ground_truth) VALUES (''Prueba'', NULL)',
+        '23502', 'ground_truth');
+    PERFORM pg_temp.esperar_error('Ground truth vacio',
+        'INSERT INTO preguntas (texto_pregunta, ground_truth) VALUES (''Prueba'', ''   '')',
+        '23514', 'chk_ground_truth_no_vacio');
+    PERFORM pg_temp.esperar_error('Consulta sin pregunta', format(
+        'INSERT INTO consultas (funcionario_id, estrategia_chunking) VALUES (%L, ''semantic'')',
+        v_investigador), '23502', 'pregunta_id');
+    PERFORM pg_temp.esperar_error('Consulta con pregunta inexistente', format(
+        'INSERT INTO consultas (funcionario_id, pregunta_id, estrategia_chunking)
+         VALUES (%L, %L, ''semantic'')', v_investigador, gen_random_uuid()), '23503');
+    PERFORM pg_temp.esperar_error('Consulta sin estrategia', format(
+        'INSERT INTO consultas (funcionario_id, pregunta_id) VALUES (%L, %L)',
+        v_investigador, v_pregunta), '23502', 'estrategia_chunking');
+    PERFORM pg_temp.esperar_error('Estrategia de consulta invalida', format(
+        'INSERT INTO consultas (funcionario_id, pregunta_id, estrategia_chunking)
+         VALUES (%L, %L, ''fixed-size'')', v_investigador, v_pregunta),
+        '23514', 'chk_estrategia_consulta');
+    PERFORM pg_temp.esperar_error('Pregunta texto rechaza 512 dimensiones', format(
+        'UPDATE preguntas SET embedding_texto = array_fill(0.1::real, ARRAY[512])::vector WHERE id = %L',
+        v_pregunta), '22000', '384');
+    PERFORM pg_temp.esperar_error('Pregunta CLIP rechaza 384 dimensiones', format(
+        'UPDATE preguntas SET embedding_clip = array_fill(0.1::real, ARRAY[384])::vector WHERE id = %L',
+        v_pregunta), '22000', '512');
 
     INSERT INTO resultados_recuperacion (
         consulta_id, embedding_texto_id, score_similitud, posicion
@@ -271,27 +322,46 @@ BEGIN
         'Cambio no permitido', v_transferencia
     ), 'P0001', 'append-only');
     PERFORM pg_temp.esperar_error('Transferencia anterior al hallazgo', format(
-        'INSERT INTO transferencias_custodia (evidencia_id, funcionario_entrega_id,
+        'INSERT INTO transferencias_custodia (evidencia_id, embalaje_id, funcionario_entrega_id,
          funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
-         VALUES (%L, %L, %L, now() - interval ''6 days'', ''Prueba'', ''integro'')',
-        v_evid_a, v_custodio, v_perito
+         VALUES (%L, %L, %L, %L, now() - interval ''6 days'', ''Prueba'', ''integro'')',
+        v_evid_a, v_embalaje, v_custodio, v_perito
     ), 'P0001', 'anterior al hallazgo');
     PERFORM pg_temp.esperar_error('Transferencia fuera del orden temporal', format(
-        'INSERT INTO transferencias_custodia (evidencia_id, funcionario_entrega_id,
+        'INSERT INTO transferencias_custodia (evidencia_id, embalaje_id, funcionario_entrega_id,
          funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
-         VALUES (%L, %L, %L, now() - interval ''3 days'', ''Prueba'', ''integro'')',
-        v_evid_a, v_custodio, v_perito
+         VALUES (%L, %L, %L, %L, now() - interval ''3 days'', ''Prueba'', ''integro'')',
+        v_evid_a, v_embalaje, v_custodio, v_perito
     ), 'P0001', 'posterior a la ultima');
     PERFORM pg_temp.esperar_error('Entrega y recepcion por la misma persona', format(
-        'INSERT INTO transferencias_custodia (evidencia_id, funcionario_entrega_id,
+        'INSERT INTO transferencias_custodia (evidencia_id, embalaje_id, funcionario_entrega_id,
          funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
-         VALUES (%L, %L, %L, now(), ''Prueba'', ''integro'')',
-        v_evid_a, v_custodio, v_custodio
+         VALUES (%L, %L, %L, %L, now(), ''Prueba'', ''integro'')',
+        v_evid_a, v_embalaje, v_custodio, v_custodio
     ), '23514', 'chk_funcionarios_distintos');
     INSERT INTO transferencias_custodia (
-        evidencia_id, funcionario_entrega_id, funcionario_recibe_id,
+        evidencia_id, embalaje_id, funcionario_entrega_id, funcionario_recibe_id,
         fecha_hora, motivo_traslado, condicion_embalaje
-    ) VALUES (v_evid_a, v_custodio, v_perito, now(), 'Segunda entrega valida', 'integro');
+    ) VALUES (v_evid_a, v_embalaje, v_custodio, v_perito, now(), 'Segunda entrega valida', 'integro');
+
+    PERFORM pg_temp.esperar_error('Embalaje de otra evidencia', format(
+        'INSERT INTO transferencias_custodia (evidencia_id, embalaje_id, funcionario_entrega_id,
+         funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
+         VALUES (%L, %L, %L, %L, now() + interval ''1 minute'', ''Prueba'', ''integro'')',
+        v_evid_a, v_embalaje_b, v_perito, v_custodio), 'P0001', 'El embalaje debe pertenecer');
+    PERFORM pg_temp.esperar_error('Embalaje inexistente', format(
+        'INSERT INTO transferencias_custodia (evidencia_id, embalaje_id, funcionario_entrega_id,
+         funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
+         VALUES (%L, %L, %L, %L, now() + interval ''1 minute'', ''Prueba'', ''integro'')',
+        v_evid_a, gen_random_uuid(), v_perito, v_custodio), 'P0001', 'El embalaje indicado no existe');
+    PERFORM pg_temp.esperar_error('Embalaje omitido', format(
+        'INSERT INTO transferencias_custodia (evidencia_id, funcionario_entrega_id,
+         funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
+         VALUES (%L, %L, %L, now() + interval ''1 minute'', ''Prueba'', ''integro'')',
+        v_evid_a, v_perito, v_custodio), 'P0001', 'El embalaje indicado no existe');
+    PERFORM pg_temp.esperar_error('Reasignacion de embalaje transferido', format(
+        'UPDATE embalajes SET evidencia_id = %L WHERE id = %L', v_evid_b, v_embalaje),
+        '23503', 'fk_transferencia_embalaje_evidencia');
 
     PERFORM pg_temp.esperar_error('Parentesco de evidencia inmutable', format(
         'UPDATE evidencias SET evidencia_padre_id = %L WHERE id = %L',
@@ -350,7 +420,7 @@ BEGIN
     ), '22000', '512');
 
     -- Las tres estrategias pueden coexistir para un mismo documento e indice.
-    FOREACH v_estrategia IN ARRAY ARRAY['sentence-aware', 'semantic'] LOOP
+    FOREACH v_estrategia IN ARRAY ARRAY['sentence_aware', 'semantic'] LOOP
         INSERT INTO embeddings_texto (documento_id, estrategia_chunking, chunk_index,
                                       chunk_texto, embedding, modelo_vectorizador)
         VALUES (v_documento, v_estrategia, 0, 'Fragmento sintetico.',
@@ -376,10 +446,10 @@ BEGIN
     -- Dos candidatos distintos por modalidad: el vector identico debe ser primero.
     INSERT INTO embeddings_texto (documento_id, estrategia_chunking, chunk_index,
                                   chunk_texto, embedding, modelo_vectorizador)
-    VALUES (v_documento, 'fixed-size', 1, 'Vector opuesto sintetico.',
+    VALUES (v_documento, 'fixed_size', 1, 'Vector opuesto sintetico.',
             array_fill(-0.1::real, ARRAY[384])::vector, 'modelo-prueba');
     SELECT id INTO v_recuperado FROM embeddings_texto
-    WHERE documento_id = v_documento AND estrategia_chunking = 'fixed-size'
+    WHERE documento_id = v_documento AND estrategia_chunking = 'fixed_size'
     ORDER BY embedding <=> array_fill(0.1::real, ARRAY[384])::vector LIMIT 1;
     IF v_recuperado IS DISTINCT FROM v_emb_texto THEN
         RAISE EXCEPTION 'FALLO: orden de recuperacion textual';
@@ -393,7 +463,7 @@ BEGIN
     END IF;
     RAISE NOTICE 'OK: recuperacion por coseno en texto e imagen con vectores sinteticos';
 
-    RAISE NOTICE 'OK: inserciones basicas, referencias, embeddings y evaluacion de las 14 tablas';
+    RAISE NOTICE 'OK: inserciones basicas, referencias, embeddings y evaluacion de las 15 tablas';
 END;
 $$;
 
