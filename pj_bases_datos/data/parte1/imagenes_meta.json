@@ -467,5 +467,77 @@
     "fecha_captura": "2026-08-19T09:47:00-05:00",
     "numero_dictamen": null,
     "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_27",
+    "id_doc_ref": "doc_19",
+    "codigo_expediente": "EXP-007",
+    "codigo_evidencia": "EV-007-A",
+    "ruta_archivo": "imagenes/img_27.jpg",
+    "descripcion": "Cámara de videovigilancia tipo domo de carcasa blanca y cubierta oscura transparente, con rótulo sintético EV-007-A.",
+    "etiquetas": [
+      "camara",
+      "videovigilancia",
+      "domo",
+      "electronica"
+    ],
+    "tipo_encuadre": "general",
+    "fecha_captura": "2026-09-16T09:12:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_28",
+    "id_doc_ref": "doc_19",
+    "codigo_expediente": "EXP-007",
+    "codigo_evidencia": "EV-007-B",
+    "ruta_archivo": "imagenes/img_28.jpg",
+    "descripcion": "Tarjeta microSD negra con rótulo sintético EV-007-B; la capacidad impresa es ilustrativa.",
+    "etiquetas": [
+      "microsd",
+      "tarjeta_memoria",
+      "almacenamiento",
+      "electronica"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-09-16T09:27:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_29",
+    "id_doc_ref": "doc_19",
+    "codigo_expediente": "EXP-007",
+    "codigo_evidencia": "EV-007-A",
+    "ruta_archivo": "imagenes/img_29.jpg",
+    "descripcion": "Caja rígida de cartón cerrada con cinta roja y etiqueta sintética EMB-007-A, SELLO-99001.",
+    "etiquetas": [
+      "embalaje",
+      "caja",
+      "precinto",
+      "camara"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-09-16T09:37:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
+  },
+  {
+    "id_img_ref": "img_30",
+    "id_doc_ref": "doc_19",
+    "codigo_expediente": "EXP-007",
+    "codigo_evidencia": "EV-007-B",
+    "ruta_archivo": "imagenes/img_30.jpg",
+    "descripcion": "Bolsa antiestática plateada con tarjeta visible, cinta roja y etiqueta sintética EMB-007-B, SELLO-99002.",
+    "etiquetas": [
+      "embalaje",
+      "bolsa_antiestatica",
+      "precinto",
+      "microsd"
+    ],
+    "tipo_encuadre": "detalle",
+    "fecha_captura": "2026-09-16T09:52:00-05:00",
+    "numero_dictamen": null,
+    "origen": "imagen_sintetica_academica"
   }
 ]

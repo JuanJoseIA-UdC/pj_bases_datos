@@ -61,5 +61,12 @@
     "tipo_consulta": "hecho_puntual",
     "texto_pregunta": "¿En qué lugar se registró el hallazgo del fragmento de cable EV-005-B en el expediente EXP-005?",
     "ground_truth": "Cerca de un conducto de la pared lateral de la bodega simulada."
+  },
+  {
+    "id_pregunta": 10,
+    "codigo_expediente": "EXP-007",
+    "tipo_consulta": "multiparafo",
+    "texto_pregunta": "¿Qué intervalo existe entre las dos horas anotadas en EXP-007 y por qué, pese a la devolución de la cámara y la tarjeta con sus precintos íntegros, el dictamen PER-007-A no permite reconstruir una secuencia audiovisual verificable ni vincular la tarjeta con la cámara?",
+    "ground_truth": "Entre las anotaciones 18:42 y 18:49 hay siete minutos de diferencia aritmética, no una duración comprobada de un hecho real. El 17 de septiembre Martín Acosta devolvió la cámara EV-007-A a Sofía Navarro a las 11:50 con el precinto SELLO-99001 y la tarjeta EV-007-B a las 12:05 con el precinto SELLO-99002, ambos íntegros. La tarjeta se encontró por separado y no se acreditó su procedencia de la cámara. No se abrieron los embalajes, no se leyeron archivos ni se extrajo video. Faltaban archivos originales, fecha de grabación verificable, zona horaria y datos de sincronización. La cadena de custodia documenta las transferencias físicas, pero no autentica el contenido digital ni permite establecer una secuencia real verificable."
   }
 ]

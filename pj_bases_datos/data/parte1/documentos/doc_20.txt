@@ -1,0 +1,23 @@
+INFORME PERICIAL DE ANÁLISIS FORENSE AUDIOVISUAL EXP-007
+Dictamen PER-007-A. Manizales, 18 de septiembre de 2026, 15:45.
+Material ficticio de uso académico.
+
+1. Objeto del examen
+
+Martín Acosta, identificado como FUNC-007-01, presenta una revisión descriptiva de los antecedentes de EXP-007. La solicitud consiste en establecer qué información puede inferirse de los registros documentales relativos a una cámara de videovigilancia y una tarjeta de memoria, y qué condiciones faltan para considerar verificable una secuencia audiovisual. Este ejercicio utiliza representaciones sintéticas y una anotación administrativa ficticia. No se dispone de un archivo de video auténtico ni se pretende identificar personas, atribuir daños o determinar la responsabilidad de un individuo. Las observaciones deben interpretarse dentro de estos límites.
+
+2. Material disponible y metodología
+
+Se revisaron el acta doc_19, las fotografías img_27 a img_30 y los datos de cadena de custodia. La cámara EV-007-A presenta una carcasa blanca tipo domo y una cubierta oscura transparente. La tarjeta EV-007-B es una microSD negra registrada por separado. La comparación se limita a la apariencia exterior y a las referencias de inventario. No se abrieron la caja EMB-007-A ni la bolsa EMB-007-B, no se conectaron los dispositivos y no se realizó lectura de la memoria. En consecuencia, no se generaron copias digitales, hashes de archivos ni resultados de extracción de video. La tarjeta no se considera evidencia derivada de la cámara porque su procedencia no está acreditada.
+
+3. Interpretación de los datos temporales
+
+La anotación incluida en el acta menciona las horas 18:42 y 18:49. La diferencia aritmética entre ambas es de siete minutos, pero esta operación no establece la duración de un evento real. El registro carece de fecha de grabación verificable, zona horaria y datos sobre sincronización del reloj. Tampoco existen archivos originales que permitan examinar continuidad, marcas temporales o posibles interrupciones. Las horas podrían corresponder a una indicación de pantalla o a una transcripción administrativa, sin que el material disponible permita decidir cuál de estas posibilidades es correcta. Por tanto, no se puede asegurar que las dos anotaciones pertenezcan a una misma grabación, ni establecer su correspondencia con el momento real del hecho investigado.
+
+4. Custodia y alcance de la integridad
+
+El registro señala que el 17 de septiembre Martín Acosta devolvió EV-007-A a Sofía Navarro a las 11:50 y EV-007-B a las 12:05, con los precintos SELLO-99001 y SELLO-99002 íntegros, respectivamente. Ambos elementos quedaron bajo custodia de Sofía Navarro. La continuidad de las transferencias documenta quién recibió y entregó los embalajes, pero no demuestra por sí sola la autenticidad del contenido digital. En particular, la conservación exterior de la bolsa no prueba que la tarjeta contenga un video ni que dicho video se haya originado en la cámara registrada.
+
+5. Conclusiones y recomendaciones
+
+No es posible autenticar una grabación, vincular la tarjeta con la cámara, establecer la hora real o una secuencia verificable de los hechos, ni identificar personas. Para una evaluación posterior sería necesario contar con los archivos originales, información documentada de procedencia y referencias temporales verificables, en el marco de una autorización correspondiente. Se recomienda mantener la distinción entre inventario de dispositivos, trazabilidad física y comprobación del contenido digital. El dictamen no establece la ocurrencia de una conducta ni atribuye responsabilidad. Su finalidad es ilustrar los límites de la evidencia disponible en el escenario académico.
