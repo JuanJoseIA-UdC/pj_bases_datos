@@ -57,14 +57,12 @@ CREATE TABLE embalajes (
     tipo_recipiente    VARCHAR(50) NOT NULL,
     numero_precinto    VARCHAR(50) NOT NULL UNIQUE,
     estado_precinto    VARCHAR(50) NOT NULL,
-    fecha_sellado      TIMESTAMPTZ NOT NULL,
-    CONSTRAINT uq_embalaje_evidencia UNIQUE (id, evidencia_id)
+    fecha_sellado      TIMESTAMPTZ NOT NULL
 );
 
 -- 5. Historial de transferencias de custodia (solo inserciones).
 CREATE TABLE transferencias_custodia (
     id                       UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    evidencia_id             UUID NOT NULL REFERENCES evidencias(id),
     embalaje_id              UUID NOT NULL REFERENCES embalajes(id),
     funcionario_entrega_id   UUID NOT NULL REFERENCES funcionarios(id),
     funcionario_recibe_id    UUID NOT NULL REFERENCES funcionarios(id),
@@ -72,9 +70,6 @@ CREATE TABLE transferencias_custodia (
     motivo_traslado          VARCHAR(150) NOT NULL,
     condicion_embalaje       VARCHAR(50) NOT NULL,
     observaciones            TEXT,
-    -- FK compuesta: impide reasignar el embalaje a otra evidencia despues de transferirlo.
-    CONSTRAINT fk_transferencia_embalaje_evidencia
-        FOREIGN KEY (embalaje_id, evidencia_id) REFERENCES embalajes(id, evidencia_id),
     CONSTRAINT chk_funcionarios_distintos
         CHECK (funcionario_entrega_id <> funcionario_recibe_id)
 );
@@ -290,6 +285,24 @@ CREATE TRIGGER trg_proteger_identidad_evidencia
 BEFORE UPDATE ON evidencias
 FOR EACH ROW EXECUTE FUNCTION proteger_identidad_evidencia();
 
+-- F05: derivar la evidencia requiere conservar inmutable su origen.
+CREATE OR REPLACE FUNCTION proteger_evidencia_embalaje()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF OLD.id IS DISTINCT FROM NEW.id
+       OR OLD.evidencia_id IS DISTINCT FROM NEW.evidencia_id THEN
+        RAISE EXCEPTION 'No se permite cambiar la identidad ni la evidencia de un embalaje';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_proteger_evidencia_embalaje
+BEFORE UPDATE ON embalajes
+FOR EACH ROW EXECUTE FUNCTION proteger_evidencia_embalaje();
+
 -- Impide transferir una evidencia si quien entrega NO es su custodio vigente.
 -- La fila de evidencias se bloquea hasta finalizar la transaccion para evitar
 -- transferencias simultaneas incompatibles.
@@ -299,57 +312,49 @@ LANGUAGE plpgsql
 AS $$
 DECLARE
     v_custodio_actual UUID;
-    v_fecha_anterior  TIMESTAMPTZ;
-    v_hallazgo        TIMESTAMPTZ;
-    v_evidencia_embalaje UUID;
+    v_fecha_anterior TIMESTAMPTZ;
+    v_hallazgo TIMESTAMPTZ;
+    v_evidencia_id UUID;
 BEGIN
-    SELECT e.custodio_inicial_id, e.fecha_hora_hallazgo
-      INTO v_custodio_actual, v_hallazgo
-      FROM evidencias AS e
-     WHERE e.id = NEW.evidencia_id
-     FOR UPDATE;
-
-    IF NOT FOUND THEN
-        RAISE EXCEPTION 'No existe la evidencia %', NEW.evidencia_id;
-    END IF;
-
-    -- Validar que el embalaje existe y corresponde a la evidencia transferida.
-    SELECT e.evidencia_id INTO v_evidencia_embalaje
-    FROM embalajes e
-    WHERE e.id = NEW.embalaje_id;
-
+    -- La transferencia identifica su evidencia exclusivamente por el embalaje.
+    SELECT b.evidencia_id INTO v_evidencia_id
+      FROM embalajes b
+     WHERE b.id = NEW.embalaje_id
+     FOR SHARE;
     IF NOT FOUND THEN
         RAISE EXCEPTION 'El embalaje indicado no existe o es nulo';
     END IF;
-    IF v_evidencia_embalaje IS DISTINCT FROM NEW.evidencia_id THEN
-        RAISE EXCEPTION 'El embalaje debe pertenecer a la evidencia transferida';
+
+    SELECT e.custodio_inicial_id, e.fecha_hora_hallazgo
+      INTO v_custodio_actual, v_hallazgo
+      FROM evidencias e
+     WHERE e.id = v_evidencia_id
+     FOR UPDATE;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'No existe la evidencia %', v_evidencia_id;
     END IF;
 
     SELECT t.funcionario_recibe_id, t.fecha_hora
       INTO v_custodio_actual, v_fecha_anterior
-      FROM transferencias_custodia AS t
-     WHERE t.evidencia_id = NEW.evidencia_id
+      FROM transferencias_custodia t
+      JOIN embalajes b ON b.id = t.embalaje_id
+     WHERE b.evidencia_id = v_evidencia_id
      ORDER BY t.fecha_hora DESC, t.id DESC
      LIMIT 1;
-
     IF NOT FOUND THEN
-        SELECT e.custodio_inicial_id
-          INTO v_custodio_actual
-          FROM evidencias AS e
-         WHERE e.id = NEW.evidencia_id;
+        SELECT e.custodio_inicial_id INTO v_custodio_actual
+          FROM evidencias e WHERE e.id = v_evidencia_id;
     END IF;
 
     IF v_custodio_actual IS DISTINCT FROM NEW.funcionario_entrega_id THEN
         RAISE EXCEPTION 'Transferencia rechazada: el funcionario que entrega no es el custodio vigente';
     END IF;
-
     IF NEW.fecha_hora < v_hallazgo THEN
         RAISE EXCEPTION 'La transferencia no puede ser anterior al hallazgo registrado';
     END IF;
     IF v_fecha_anterior IS NOT NULL AND NEW.fecha_hora <= v_fecha_anterior THEN
         RAISE EXCEPTION 'La transferencia debe ser posterior a la ultima transferencia';
     END IF;
-
     RETURN NEW;
 END;
 $$;
@@ -426,9 +431,8 @@ FOR EACH ROW EXECUTE FUNCTION proteger_expediente_peritaje();
 CREATE INDEX idx_evidencias_expediente ON evidencias(expediente_id);
 CREATE INDEX idx_evidencias_padre ON evidencias(evidencia_padre_id);
 CREATE INDEX idx_evidencias_custodio_inicial ON evidencias(custodio_inicial_id);
-CREATE INDEX idx_transferencias_evidencia_fecha
-    ON transferencias_custodia(evidencia_id, fecha_hora DESC);
-CREATE INDEX idx_transferencias_embalaje ON transferencias_custodia(embalaje_id);
+CREATE INDEX idx_embalajes_evidencia ON embalajes(evidencia_id);
+CREATE INDEX idx_transferencias_embalaje_fecha ON transferencias_custodia(embalaje_id, fecha_hora DESC);
 CREATE INDEX idx_consultas_pregunta ON consultas(pregunta_id);
 CREATE INDEX idx_peritajes_expediente ON peritajes(expediente_id);
 CREATE INDEX idx_evidencias_analizadas_peritaje ON evidencias_analizadas(peritaje_id);
