@@ -1,0 +1,17 @@
+DICTAMEN PERICIAL DE BALÍSTICA DE EFECTOS Y TRAYECTORIA LÁSER
+Número de dictamen: DIC-BAL-2026-012
+Radicado asociado: RAD-2026-012
+Fecha de emisión: 10 de abril de 2026
+Perito responsable: Diana Carolina Quintero (CC-1053800109), Laboratorio Regional de Criminalística
+
+1. RECEPCIÓN DE LA EVIDENCIA Y OBJETO PERICIAL
+El 2 de abril de 2026 a las 10:20 horas ingresó al Laboratorio Regional de Criminalística el elemento rotulado como EV-012-01, remitido por el investigador Andrés Felipe Giraldo (CC-1053800106) dentro del expediente RAD-2026-012. La caja plástica transparente con espuma protectora llegó sellada sin alteraciones y con el precinto PREC-2026-012-A intacto. Al abrir el embalaje se verificó la presencia de un proyectil encamisado de cobre deformado en su ojiva, recuperado del marco de madera de la columna izquierda de una fachada comercial a 1.65 metros del suelo.
+
+2. METODOLOGÍA DE PESAJE Y ANÁLISIS DE RAYADO HELICOIDAL
+Tras una limpieza suave con agua destilada para retirar partículas residuales de astillas de madera y polvo de vidrio sin alterar el metal, el proyectil EV-012-01 fue pesado en una balanza analítica digital calibrada, registrando una masa neta de 7.45 gramos (equivalente aproximado a 115 granos). Seguidamente se examinó el cuerpo cilíndrico del proyectil en microscopio estereoscópico, midiendo el diámetro en la base no deformada y contabilizando el rayado helicoidal impreso por el ánima del cañón. El proyectil presentó seis (6) estrías con sentido de rotación dextrógiro (hacia la derecha), cuyas dimensiones de campos y estrías son plenamente compatibles con munición calibre 9mm Luger disparada por un arma corta semiautomática.
+
+3. RECONSTRUCCIÓN DE TRAYECTORIA EN ESCENA CON LÁSER
+El 6 de abril de 2026 la suscrita perito se desplazó nuevamente a la fachada del establecimiento comercial junto con el equipo de fijación topográfica para reconstruir la trayectoria balística utilizando varillas de alineación forense, inclinómetro digital y puntero láser de haz verde. Al introducir la varilla de trayectoria a través del orificio primario en el cristal lateral y el canal terminal en el marco de madera a 1.65 metros de altura, se comprobó que el proyectil mantuvo una dirección rectilínea sin desviación significativa tras el primer impacto. La medición con inclinómetro determinó un ángulo vertical ascendente de 12 grados respecto al plano horizontal.
+
+4. DETERMINACIÓN DE DISTANCIA Y CONCLUSIONES PERICIALES
+Al proyectar el haz láser en sentido inverso desde el punto de impacto en la columna hacia la calzada vehicular manteniendo el ángulo de 12 grados y considerando una altura promedio de empuñadura de disparo desde un vehículo o peatón en vía pública (entre 1.10 y 1.35 metros), la línea de tiro intercepta la calzada a una distancia aproximada de 8 metros de la fachada comercial. En conclusión, el proyectil EV-012-01 pesa 7.45 gramos, presenta seis estrías dextrógiras compatibles con calibre 9mm Luger y fue disparado con un ángulo ascendente de 12 grados desde una distancia aproximada de 8 metros.

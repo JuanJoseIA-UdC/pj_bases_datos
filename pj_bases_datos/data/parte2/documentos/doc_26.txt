@@ -1,0 +1,17 @@
+INFORME TÉCNICO DE RESTAURACIÓN QUÍMICA PARCIAL DE NÚMERO SERIAL
+Dictamen de referencia: DIC-BAL-2026-009
+Radicado asociado: RAD-2026-009
+Fecha de documento: 4 de marzo de 2026
+Perito responsable: Diana Carolina Quintero (CC-1053800109), Laboratorio Regional de Criminalística
+
+1. OBJETO DEL INFORME COMPLEMENTARIO
+El presente informe técnico complementa el dictamen principal DIC-BAL-2026-009 y documenta el procedimiento metalográfico aplicado sobre el costado izquierdo del armazón de la pistola semiautomática calibre 9mm identificada con el código de rótulo EV-009-01, cuyo número serial de fábrica había sido alterado mediante abrasión mecánica antes de su hallazgo en el callejón lateral del sector galería el 22 de febrero de 2026.
+
+2. INSPECCIÓN PREVIA DE LA ZONA ALTERADA
+Mediante observación en microscopio estereoscópico con luz rasante se determinó que la superficie metálica correspondiente al bloque serial presentaba surcos paralelos profundos compatibles con el uso de una lima metálica de grano grueso. A simple vista únicamente eran legibles los dos primeros caracteres alfanuméricos ("K9"), mientras que los cinco dígitos subsiguientes habían sido borrados en su relieve superficial. Sin embargo, dado que el estampado original de fábrica genera deformación plástica en la estructura cristalina del acero por debajo del nivel visible, se consideró viable aplicar un protocolo de revenido químico no destructivo.
+
+3. PROCEDIMIENTO DE RESTAURACIÓN QUÍMICA (REVENIDO)
+La superficie alterada de EV-009-01 fue desengrasada con acetona de grado analítico y pulida progresivamente con lijas de carburo de silicio de grano 400 hasta 1200 hasta obtener un acabado espejo uniforme. Posteriormente se aplicaron ciclos alternos de reactivo de Fry (solución de cloruro cúprico, ácido clorhídrico y agua destilada) mediante hisopos de algodón, documentando fotográficamente cada intervalo de diez segundos bajo iluminación oblicua controlada. Al disolverse más rápidamente las zonas metálicas sometidas a mayor tensión durante el troquelado original, emergieron gradualmente los contornos de los dígitos suprimidos.
+
+4. RESULTADOS OBTENIDOS Y RECOMENDACIONES DE TRAZABILIDAD
+Al finalizar el cuarto ciclo de aplicación química se logró recuperar con nitidez fotográfica la secuencia "K9-4821?", identificando con certeza absoluta los dígitos 4, 8, 2 y 1, mientras que el séptimo carácter mostró erosión mecánica demasiado profunda para una lectura concluyente, aunque su curvatura superior sugiere un "3" o un "8". Tras neutralizar la superficie con bicarbonato de sodio y aplicar aceite protector antioxidante para evitar corrosión posterior, el arma EV-009-01 fue reembalada conservando íntegra la trazabilidad del expediente RAD-2026-009. Se recomienda a la Fiscalía consultar la serie parcial "K9-4821*" en el registro nacional de control de armas para acotar el historial de importación y propiedad del arma vinculada a las vainillas EV-009-02.

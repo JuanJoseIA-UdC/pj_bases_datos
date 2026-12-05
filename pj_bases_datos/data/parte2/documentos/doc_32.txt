@@ -1,0 +1,17 @@
+INFORME TÉCNICO DE ANÁLISIS DE METADATOS EXIF EN COMPROBANTES ALTERADOS
+Dictamen de referencia: DIC-INF-2026-011
+Radicado asociado: RAD-2026-011
+Fecha de documento: 26 de marzo de 2026
+Perito responsable: Ing. Mateo Salazar Ríos (CC-1053800108), Laboratorio de Informática Forense
+
+1. OBJETO DEL ANÁLISIS COMPLEMENTARIO
+El presente informe técnico complementa el dictamen DIC-INF-2026-011 y presenta la verificación detallada de los metadatos EXIF, cabeceras de archivo y huellas de compresión de los veintinueve comprobantes bancarios editados recuperados de la galería local del teléfono inteligente Samsung Galaxy A54 (EV-011-01). El objetivo consiste en determinar técnicamente si las imágenes correspondían a capturas genuinas emitidas por aplicaciones bancarias o si fueron manipuladas digitalmente dentro del mismo dispositivo incautado.
+
+2. INSPECCIÓN DE METADATOS EXIF Y SOFTWARE DE EDICIÓN
+Mediante la herramienta ExifTool se analizaron las cabeceras internas de los archivos PNG y JPEG almacenados en la carpeta local `/DCIM/Edited` y se compararon con los archivos reenviados a través de la carpeta `WhatsApp/Media/Sent`. Mientras que una captura legítima del sistema operativo Android en el modelo Galaxy A54 genera metadatos de resolución nativa de 1080x2340 píxeles sin etiquetas de software externo, veintiséis de los veintinueve comprobantes analizados registraron la etiqueta `Software: PixelLab Mobile v2.1` y rastros de exportación en formato JPEG con perfil de color modificado. Además, las fechas `FileModifyDate` coincidían con diferencias inferiores a tres minutos respecto a la hora en que cada imagen fue enviada por mensajería en las 42 conversaciones eliminadas recuperadas de SQLite.
+
+3. ANÁLISIS DE NIVEL DE ERROR (ELA) Y CAPAS DE TEXTO
+Para corroborar la alteración visual de los montos y nombres de beneficiarios, se aplicó análisis de nivel de error (Error Level Analysis — ELA) sobre los comprobantes sospechosos. El mapa de compresión reveló bloques de alta discrepancia espectral exactamente sobre tres regiones repetitivas en todos los archivos: el campo del valor transferido, el número de referencia de la operación y el nombre del titular receptor. El resto del fondo del comprobante (logotipos, encabezados y pie de página) mostraba un nivel de compresión homogéneo y más antiguo, lo cual coincide exactamente con las catorce plantillas base halladas en el mismo dispositivo.
+
+4. CORRELACIÓN CON LOS REGISTROS DE MENSAJERÍA Y CONCLUSIÓN
+Al cruzar los nombres de archivo originales con la tabla `message_media` de la base de datos SQLite de mensajería, se confirmó que diecinueve de los comprobantes adulterados fueron enviados directamente a víctimas que interpusieron denuncia en el expediente RAD-2026-011, manteniendo idénticos montos ficticios y números de referencia secuenciales inventados. En consecuencia, el análisis de metadatos EXIF y de nivel de error ratifica que los comprobantes bancarios no fueron generados por ninguna entidad financiera, sino fabricados y editados localmente en el teléfono EV-011-01 minutos antes de su envío fraudulento.
