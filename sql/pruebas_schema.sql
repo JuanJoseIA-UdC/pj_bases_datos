@@ -73,6 +73,7 @@ DECLARE
     v_pregunta UUID;
     v_embalaje UUID;
     v_embalaje_b UUID;
+    v_reembalaje UUID;
     v_transferencia UUID;
     v_submuestra UUID;
     v_recuperado UUID;
@@ -137,20 +138,20 @@ BEGIN
 
     -- Custodia valida A -> B.
     INSERT INTO transferencias_custodia (
-        evidencia_id, embalaje_id, funcionario_entrega_id, funcionario_recibe_id, fecha_hora,
+        embalaje_id, funcionario_entrega_id, funcionario_recibe_id, fecha_hora,
         motivo_traslado, condicion_embalaje
     ) VALUES (
-        v_evid_a, v_embalaje, v_investigador, v_custodio, now() - interval '3 days',
+        v_embalaje, v_investigador, v_custodio, now() - interval '3 days',
         'Traslado simulado', 'integro'
     ) RETURNING id INTO v_transferencia;
 
     -- Custodia invalida: el investigador ya no puede entregar.
     BEGIN
         INSERT INTO transferencias_custodia (
-            evidencia_id, embalaje_id, funcionario_entrega_id, funcionario_recibe_id, fecha_hora,
+            embalaje_id, funcionario_entrega_id, funcionario_recibe_id, fecha_hora,
             motivo_traslado, condicion_embalaje
         ) VALUES (
-            v_evid_a, v_embalaje, v_investigador, v_perito, now() - interval '2 days',
+            v_embalaje, v_investigador, v_perito, now() - interval '2 days',
             'Intento invalido', 'integro'
         );
         RAISE EXCEPTION 'FALLO PRUEBA: se acepto custodio incorrecto';
@@ -303,8 +304,10 @@ BEGIN
         'INSERT INTO evidencias_analizadas VALUES (%L, %L)', v_evid_a, v_peritaje_a
     ), '23505', 'pk_evidencias_analizadas');
     PERFORM pg_temp.esperar_error('FK de embalaje sin evidencia', format(
-        'UPDATE embalajes SET evidencia_id = %L WHERE numero_precinto = %L',
-        gen_random_uuid(), 'PRECINTO-PRUEBA-001'
+        'INSERT INTO embalajes (evidencia_id, tipo_recipiente, numero_precinto,
+         estado_precinto, fecha_sellado)
+         VALUES (%L, ''bolsa'', ''PRECINTO-FK-INVALIDO'', ''integro'', now())',
+        gen_random_uuid()
     ), '23503');
     PERFORM pg_temp.esperar_error('NOT NULL de funcionario', format(
         'UPDATE funcionarios SET nombre_completo = NULL WHERE id = %L', v_fiscal
@@ -322,46 +325,72 @@ BEGIN
         'Cambio no permitido', v_transferencia
     ), 'P0001', 'append-only');
     PERFORM pg_temp.esperar_error('Transferencia anterior al hallazgo', format(
-        'INSERT INTO transferencias_custodia (evidencia_id, embalaje_id, funcionario_entrega_id,
+        'INSERT INTO transferencias_custodia (embalaje_id, funcionario_entrega_id,
          funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
-         VALUES (%L, %L, %L, %L, now() - interval ''6 days'', ''Prueba'', ''integro'')',
-        v_evid_a, v_embalaje, v_custodio, v_perito
+         VALUES (%L, %L, %L, now() - interval ''6 days'', ''Prueba'', ''integro'')',
+        v_embalaje, v_custodio, v_perito
     ), 'P0001', 'anterior al hallazgo');
     PERFORM pg_temp.esperar_error('Transferencia fuera del orden temporal', format(
-        'INSERT INTO transferencias_custodia (evidencia_id, embalaje_id, funcionario_entrega_id,
+        'INSERT INTO transferencias_custodia (embalaje_id, funcionario_entrega_id,
          funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
-         VALUES (%L, %L, %L, %L, now() - interval ''3 days'', ''Prueba'', ''integro'')',
-        v_evid_a, v_embalaje, v_custodio, v_perito
+         VALUES (%L, %L, %L, now() - interval ''3 days'', ''Prueba'', ''integro'')',
+        v_embalaje, v_custodio, v_perito
     ), 'P0001', 'posterior a la ultima');
     PERFORM pg_temp.esperar_error('Entrega y recepcion por la misma persona', format(
-        'INSERT INTO transferencias_custodia (evidencia_id, embalaje_id, funcionario_entrega_id,
+        'INSERT INTO transferencias_custodia (embalaje_id, funcionario_entrega_id,
          funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
-         VALUES (%L, %L, %L, %L, now(), ''Prueba'', ''integro'')',
-        v_evid_a, v_embalaje, v_custodio, v_custodio
+         VALUES (%L, %L, %L, now(), ''Prueba'', ''integro'')',
+        v_embalaje, v_custodio, v_custodio
     ), '23514', 'chk_funcionarios_distintos');
     INSERT INTO transferencias_custodia (
-        evidencia_id, embalaje_id, funcionario_entrega_id, funcionario_recibe_id,
+        embalaje_id, funcionario_entrega_id, funcionario_recibe_id,
         fecha_hora, motivo_traslado, condicion_embalaje
-    ) VALUES (v_evid_a, v_embalaje, v_custodio, v_perito, now(), 'Segunda entrega valida', 'integro');
+    ) VALUES (v_embalaje, v_custodio, v_perito, now(), 'Segunda entrega valida', 'integro');
 
-    PERFORM pg_temp.esperar_error('Embalaje de otra evidencia', format(
-        'INSERT INTO transferencias_custodia (evidencia_id, embalaje_id, funcionario_entrega_id,
-         funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
-         VALUES (%L, %L, %L, %L, now() + interval ''1 minute'', ''Prueba'', ''integro'')',
-        v_evid_a, v_embalaje_b, v_perito, v_custodio), 'P0001', 'El embalaje debe pertenecer');
-    PERFORM pg_temp.esperar_error('Embalaje inexistente', format(
-        'INSERT INTO transferencias_custodia (evidencia_id, embalaje_id, funcionario_entrega_id,
-         funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
-         VALUES (%L, %L, %L, %L, now() + interval ''1 minute'', ''Prueba'', ''integro'')',
-        v_evid_a, gen_random_uuid(), v_perito, v_custodio), 'P0001', 'El embalaje indicado no existe');
-    PERFORM pg_temp.esperar_error('Embalaje omitido', format(
-        'INSERT INTO transferencias_custodia (evidencia_id, funcionario_entrega_id,
+    PERFORM pg_temp.esperar_error('Custodio de otra evidencia derivada del embalaje', format(
+        'INSERT INTO transferencias_custodia (embalaje_id, funcionario_entrega_id,
          funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
          VALUES (%L, %L, %L, now() + interval ''1 minute'', ''Prueba'', ''integro'')',
-        v_evid_a, v_perito, v_custodio), 'P0001', 'El embalaje indicado no existe');
+        v_embalaje_b, v_perito, v_custodio), 'P0001', 'Transferencia rechazada');
+    PERFORM pg_temp.esperar_error('Embalaje inexistente', format(
+        'INSERT INTO transferencias_custodia (embalaje_id, funcionario_entrega_id,
+         funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
+         VALUES (%L, %L, %L, now() + interval ''1 minute'', ''Prueba'', ''integro'')',
+        gen_random_uuid(), v_perito, v_custodio), 'P0001', 'El embalaje indicado no existe');
+    PERFORM pg_temp.esperar_error('Embalaje omitido', format(
+        'INSERT INTO transferencias_custodia (funcionario_entrega_id,
+         funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
+         VALUES (%L, %L, now() + interval ''1 minute'', ''Prueba'', ''integro'')',
+        v_perito, v_custodio), 'P0001', 'El embalaje indicado no existe');
     PERFORM pg_temp.esperar_error('Reasignacion de embalaje transferido', format(
         'UPDATE embalajes SET evidencia_id = %L WHERE id = %L', v_evid_b, v_embalaje),
-        '23503', 'fk_transferencia_embalaje_evidencia');
+        'P0001', 'No se permite cambiar');
+
+    -- La ultima custodia se deriva a traves de TODOS los embalajes de la evidencia.
+    INSERT INTO embalajes (evidencia_id, tipo_recipiente, numero_precinto, estado_precinto, fecha_sellado)
+    VALUES (v_evid_a, 'caja nueva', 'PRECINTO-REEMBALAJE', 'integro', now())
+    RETURNING id INTO v_reembalaje;
+    PERFORM pg_temp.esperar_error('Reembalaje no reinicia custodio', format(
+        'INSERT INTO transferencias_custodia (embalaje_id, funcionario_entrega_id,
+         funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
+         VALUES (%L, %L, %L, now() + interval ''1 minute'', ''Prueba'', ''integro'')',
+        v_reembalaje, v_investigador, v_custodio), 'P0001', 'Transferencia rechazada');
+    INSERT INTO transferencias_custodia (embalaje_id, funcionario_entrega_id,
+        funcionario_recibe_id, fecha_hora, motivo_traslado, condicion_embalaje)
+    VALUES (v_reembalaje, v_perito, v_custodio, now() + interval '1 minute',
+            'Traslado tras reembalaje', 'integro');
+    IF (SELECT count(*) FROM transferencias_custodia t
+        JOIN embalajes b ON b.id = t.embalaje_id WHERE b.evidencia_id = v_evid_a) <> 3 THEN
+        RAISE EXCEPTION 'FALLO: historial dividido entre embalajes';
+    END IF;
+    IF EXISTS (SELECT 1 FROM information_schema.columns
+               WHERE table_schema = 'public' AND table_name = 'transferencias_custodia'
+                 AND column_name = 'evidencia_id') THEN
+        RAISE EXCEPTION 'FALLO: dependencia transitiva de F05 sin eliminar';
+    END IF;
+    PERFORM pg_temp.esperar_error('Identidad del embalaje inmutable', format(
+        'UPDATE embalajes SET id = %L WHERE id = %L', gen_random_uuid(), v_embalaje),
+        'P0001', 'No se permite cambiar');
 
     PERFORM pg_temp.esperar_error('Parentesco de evidencia inmutable', format(
         'UPDATE evidencias SET evidencia_padre_id = %L WHERE id = %L',

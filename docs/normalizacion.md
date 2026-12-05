@@ -22,7 +22,7 @@ En la siguiente tabla, “resto” representa los atributos restantes de la rela
 | expedientes_judiciales | id → resto; codigo_radicado → resto |
 | evidencias | id → resto; codigo_rotulo → resto |
 | embalajes | id → resto; numero_precinto → resto |
-| transferencias_custodia | id → resto; además embalaje_id → evidencia_id |
+| transferencias_custodia | id → resto; la evidencia se deriva mediante embalajes y no es atributo de esta relación |
 | peritajes | id → resto; numero_dictamen → resto |
 | evidencias_analizadas | (evidencia_id, peritaje_id) es la única clave candidata; no existen atributos no clave |
 | fotografias_evidencia | id → resto; codigo_foto → resto |
@@ -42,17 +42,23 @@ El esquema corregido separa `preguntas` de `consultas`: `preguntas.id → texto_
 
 El expediente en `preguntas` identifica el contexto de referencia y el expediente en `consultas` representa el filtro efectivo de ejecución. Si ambos se definieran obligatoriamente como el mismo dato, aparecería una dependencia adicional `pregunta_id → expediente_id` en consultas, que requeriría eliminar el campo redundante. En el experimento deben mantenerse coherentes cuando corresponda; el esquema actual no obliga a que coincidan.
 
-### 3.2. Custodia y embalaje: excepción explícita
+### 3.2. Custodia y embalaje: corrección F05
 
-El esquema actual conserva los dos campos `evidencia_id` y `embalaje_id` en transferencias. Como cada embalaje pertenece a una evidencia, se cumple:
+La versión auditada conservaba `evidencia_id` y `embalaje_id` en transferencias, con la dependencia transitiva `id → embalaje_id → evidencia_id`. Como `embalaje_id` no era superclave de transferencias y `evidencia_id` no era atributo primo, esa relación no cumplía 3FN.
 
-- `transferencias_custodia.id → embalaje_id`.
-- `embalaje_id → evidencia_id`.
-- En consecuencia existe la dependencia transitiva `id → embalaje_id → evidencia_id`.
+La corrección elimina exclusivamente el atributo redundante de `transferencias_custodia`. Se mantienen sus UUID, embalaje, funcionarios, fechas y demás atributos. La evidencia se obtiene con:
 
-`embalaje_id` no es superclave de transferencias, pues puede aparecer en varias transferencias; `evidencia_id` tampoco es atributo primo. Por tanto, esta relación **no cumple estrictamente la 3FN**. La versión implementada conserva esta redundancia de manera deliberada para mantener la estructura de las consultas y reglas de custodia acordadas. El trigger y la FK compuesta `(embalaje_id, evidencia_id) → embalajes(id, evidencia_id)` garantizan la correspondencia, pero no eliminan la dependencia transitiva.
+```sql
+SELECT t.*, b.evidencia_id
+FROM transferencias_custodia t
+JOIN embalajes b ON b.id = t.embalaje_id;
+```
 
-Una alternativa estrictamente normalizada sería retirar `evidencia_id` de transferencias y derivar la evidencia mediante el embalaje, adaptando las consultas, índices y trigger de custodia; además habría que preservar la asociación histórica de los embalajes con su evidencia. Esta alternativa requiere aprobación del equipo y una nueva migración; no forma parte del SQL actual.
+La FK simple al embalaje mantiene la integridad referencial. Un trigger adicional hace inmutables `embalajes.id` y `embalajes.evidencia_id`, por lo que un cambio posterior no puede reasignar el historial. El trigger de custodia reúne las transferencias de todos los embalajes de la evidencia; un reembalaje no reinicia el custodio vigente. Los índices se adaptan al JOIN y al orden por fecha.
+
+Dentro de transferencias ya no existe el atributo determinado transitivamente. La dependencia `embalaje.id → evidencia_id` permanece en la tabla donde su determinante sí es clave. Bajo las dependencias documentadas, la relación corregida es compatible con 3FN.
+
+`sql/migracion_f05_3fn.sql` prepara la evolución de las 15 tablas anteriores: bloquea las tablas implicadas, rechaza asociaciones incoherentes y compara todos los eventos antes/después mediante la evidencia derivada. No borra ni reinserta transferencias. Su aplicación real queda separada de la edición de los archivos y debe probarse en una base desechable antes de desplegarla.
 
 ### 3.3. Otras decisiones de diseño
 
@@ -60,7 +66,7 @@ Una alternativa estrictamente normalizada sería retirar `evidencia_id` de trans
 - Las relaciones N:M se resuelven mediante `evidencias_analizadas`, con clave primaria compuesta.
 - En `documentos_forenses`, la referencia directa al expediente o al peritaje es exclusiva (XOR). Si el documento corresponde a un peritaje, su expediente se obtiene por la relación con peritajes.
 - En `resultados_recuperacion`, cada ítem referencia un embedding de texto o de imagen, exactamente uno. `evaluaciones.consulta_id` es único, lo que limita a una evaluación por ejecución.
-- Bajo las dependencias identificadas y sin imponer otras dependencias de negocio no documentadas, las demás relaciones son compatibles con 3FN. No se declara conformidad total de todo el esquema debido a la excepción anterior.
+- Bajo las dependencias identificadas y sin imponer otras dependencias de negocio no documentadas, las relaciones son compatibles con 3FN, incluida la transferencia corregida. Esta conclusión es del diseño; no certifica que una base ya desplegada haya sido migrada.
 
 ## 4. Entorno técnico y protocolo
 

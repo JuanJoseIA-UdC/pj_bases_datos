@@ -73,16 +73,15 @@ Registra los recipientes y precintos de una evidencia.
 | `fecha_sellado` | `TIMESTAMPTZ` | No | — | — | Momento de sellado |
 
 **Restricciones adicionales:**
-- `CONSTRAINT uq_embalaje_evidencia UNIQUE (id, evidencia_id)`
+- El trigger `trg_proteger_evidencia_embalaje` impide modificar `id` o `evidencia_id`; un reembalaje se representa con otra fila. El número de precinto y la fecha de sellado no quedan protegidos por esta regla de F05.
 
 ## 5. `transferencias_custodia`
-Historial de entrega y recepción de evidencias.
+Historial de entrega y recepción de evidencias. La evidencia se deriva mediante `embalajes.evidencia_id` y no se almacena de nuevo en esta tabla (corrección F05).
 **Claves candidatas adicionales a la PK:** —.
 
 | Atributo | Tipo | Nulo | Clave / referencia | Predeterminado | Descripción |
 |---|---|---|---|---|---|
 | `id` | `UUID` | No | PK | `gen_random_uuid()` | Identificador único de la fila |
-| `evidencia_id` | `UUID` | No | FK → `evidencias(id)` | — | Evidencia transferida |
 | `embalaje_id` | `UUID` | No | FK → `embalajes(id)` | — | Embalaje utilizado |
 | `funcionario_entrega_id` | `UUID` | No | FK → `funcionarios(id)` | — | Custodio que entrega |
 | `funcionario_recibe_id` | `UUID` | No | FK → `funcionarios(id)` | — | Funcionario receptor |
@@ -92,7 +91,7 @@ Historial de entrega y recepción de evidencias.
 | `observaciones` | `TEXT` | Sí | — | — | Notas adicionales |
 
 **Restricciones adicionales:**
-- `CONSTRAINT fk_transferencia_embalaje_evidencia FOREIGN KEY (embalaje_id, evidencia_id) REFERENCES embalajes(id, evidencia_id)`
+- `embalaje_id` referencia obligatoriamente `embalajes(id)`. La inmutabilidad del origen del embalaje preserva la evidencia histórica sin FK compuesta redundante.
 - `CONSTRAINT chk_funcionarios_distintos CHECK (funcionario_entrega_id <> funcionario_recibe_id)`
 
 ## 6. `peritajes`
@@ -275,6 +274,7 @@ Almacena hasta una evaluación por ejecución.
 |---|---|---|
 | `trg_validar_padre_evidencia` | BEFORE INSERT en evidencias | Padre existente, distinto de sí mismo y del mismo expediente. |
 | `trg_proteger_identidad_evidencia` | BEFORE UPDATE en evidencias | Protege ID, expediente, padre, recolector, custodio inicial, rótulo y fecha de hallazgo. |
+| `trg_proteger_evidencia_embalaje` | BEFORE UPDATE en embalajes | Impide cambiar ID o evidencia de origen, conservando la interpretación del historial normalizado. |
 | `trg_validar_transferencia_custodia` | BEFORE INSERT en transferencias | Bloquea la fila de evidencia; valida embalaje, custodio vigente y cronología. |
 | `trg_transferencias_append_only` | BEFORE UPDATE OR DELETE en transferencias | Rechaza modificaciones y eliminaciones de filas del historial. |
 | `trg_verificar_evidencias_analizadas` | BEFORE INSERT OR UPDATE en evidencias_analizadas | Evidencia y peritaje deben pertenecer al mismo expediente. |
@@ -287,8 +287,8 @@ El esquema define 16 índices explícitos (14 relacionales y 2 HNSW). Además ex
 | `idx_evidencias_expediente` | `evidencias(expediente_id)` |
 | `idx_evidencias_padre` | `evidencias(evidencia_padre_id)` |
 | `idx_evidencias_custodio_inicial` | `evidencias(custodio_inicial_id)` |
-| `idx_transferencias_evidencia_fecha` | `transferencias_custodia(evidencia_id, fecha_hora DESC)` |
-| `idx_transferencias_embalaje` | `transferencias_custodia(embalaje_id)` |
+| `idx_embalajes_evidencia` | `embalajes(evidencia_id)` |
+| `idx_transferencias_embalaje_fecha` | `transferencias_custodia(embalaje_id, fecha_hora DESC)` |
 | `idx_consultas_pregunta` | `consultas(pregunta_id)` |
 | `idx_peritajes_expediente` | `peritajes(expediente_id)` |
 | `idx_evidencias_analizadas_peritaje` | `evidencias_analizadas(peritaje_id)` |
