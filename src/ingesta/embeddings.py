@@ -8,6 +8,7 @@ vectores históricos hace falta confirmar el commit del checkpoint que usó.
 
 from __future__ import annotations
 
+import re
 import stat
 from collections.abc import Callable, Iterable
 from numbers import Integral
@@ -23,11 +24,11 @@ from src.rag.db import (
     DIM_EMBEDDING_CLIP,
     DIM_EMBEDDING_TEXTO,
     MODELO_CLIP_ARCH,
-    MODELO_CLIP_NOMBRE,
     MODELO_CLIP_PRETRAINED,
     MODELO_EMBEDDING_TEXTO,
     normalizar_l2,
 )
+from src.rag.db import MODELO_CLIP_NOMBRE as _MODELO_CLIP_NOMBRE_BLOQUE_B
 from src.rag.vectorizar_preguntas import (
     cargar_modelo_texto,
     inspeccionar_longitud_tokens_clip,
@@ -45,13 +46,29 @@ __all__ = [
     "generar_embedding_imagen",
     "generar_embeddings_imagen",
     "generar_embedding_clip_texto",
+    "identificar_modelo_clip",
 ]
 
+# Configuración local. El identificador definitivo incluye la revisión verificada.
+MODELO_CLIP_NOMBRE = f"{_MODELO_CLIP_NOMBRE_BLOQUE_B}:quickgelu"
+_CLIP_QUICK_GELU = True
 _MODELOS_TEXTO: dict[torch.device, Any] = {}
-_MODELOS_CLIP: dict[torch.device, tuple[Any, Callable[[Image.Image], torch.Tensor]]] = {}
+_MODELOS_CLIP: dict[
+    tuple[str, str, bool, torch.device], tuple[Any, Callable[[Image.Image], torch.Tensor]]
+] = {}
 _TOKENIZADOR_CLIP: Any = None
 _BLOQUEO_TEXTO = Lock()
 _BLOQUEO_CLIP = Lock()
+
+
+def identificar_modelo_clip(revision: str) -> str:
+    """Identifica el CLIP estándar con la revisión verificada del archivo cargado.
+
+    Acepta un commit completo de Hugging Face o ``sha256:<digest>`` del checkpoint.
+    """
+    if not re.fullmatch(r"[0-9a-f]{40}|sha256:[0-9a-f]{64}", revision):
+        raise ValueError("Se requiere un commit completo de Hugging Face o el SHA-256 del checkpoint.")
+    return f"{MODELO_CLIP_NOMBRE}@{revision}"
 
 
 def _resolver_dispositivo(dispositivo: str | torch.device | None) -> torch.device:
@@ -88,16 +105,20 @@ def _obtener_modelo_texto(dispositivo: torch.device) -> Any:
 def _obtener_modelo_clip(
     dispositivo: torch.device,
 ) -> tuple[Any, Callable[[Image.Image], torch.Tensor]]:
+    clave = (MODELO_CLIP_ARCH, MODELO_CLIP_PRETRAINED, _CLIP_QUICK_GELU, dispositivo)
     with _BLOQUEO_CLIP:
-        if dispositivo not in _MODELOS_CLIP:
+        if clave not in _MODELOS_CLIP:
             import open_clip
 
             modelo, _, preprocesador = open_clip.create_model_and_transforms(
-                MODELO_CLIP_ARCH, pretrained=MODELO_CLIP_PRETRAINED, device=dispositivo
+                MODELO_CLIP_ARCH,
+                pretrained=MODELO_CLIP_PRETRAINED,
+                force_quick_gelu=_CLIP_QUICK_GELU,
+                device=dispositivo,
             )
             modelo.eval()
-            _MODELOS_CLIP[dispositivo] = modelo, preprocesador
-        return _MODELOS_CLIP[dispositivo]
+            _MODELOS_CLIP[clave] = modelo, preprocesador
+        return _MODELOS_CLIP[clave]
 
 
 def _obtener_tokenizador_clip() -> Any:
