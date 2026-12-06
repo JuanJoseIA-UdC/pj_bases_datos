@@ -6,11 +6,11 @@ Dominio: gestión de expedientes judiciales, cadena de custodia de evidencias fo
 ## Entorno y arquitectura
 
 El sistema opera sobre **Neon Serverless PostgreSQL** con la extensión **pgvector** habilitada de forma nativa:
-- **Motor:** PostgreSQL 16 (Neon Cloud — AWS)
+- **Motor:** PostgreSQL en Neon Serverless (AWS). [Versión observada en el entorno de pruebas](docs/protocolo.md#7-entorno-y-reproducibilidad)
 - **Extensión vectorial:** `pgvector` (`VECTOR(384)` para texto y `VECTOR(512)` para imágenes)
 - **Embeddings de texto (español):** `paraphrase-multilingual-MiniLM-L12-v2` (384 dims)
-- **Embeddings multimodales (imagen / texto-imagen):** `CLIP ViT-B/32` (512 dims)
-- **LLM generador (RAG):** Groq API (`llama-3.1-8b-instant`, `temperature = 0.0`)
+- **Embeddings multimodales (imagen / texto-imagen):** OpenCLIP `ViT-B-32`, pesos `openai` y QuickGELU en ambas torres (512 dims)
+- **LLM generador (RAG):** Groq API (`openai/gpt-oss-20b`, `temperature = 0.0`)
 
 ## Contenido del repositorio
 
@@ -29,7 +29,7 @@ Las rutas `data/parte1/...` y `data/parte2/...` del corpus son relativas a esta 
 | `scripts/00_seed_relacional.py` | Prevalidación local y carga estrictamente idempotente; rechaza diferencias y concilia los 305 registros antes de confirmar. |
 | `sql/migracion_f05_3fn.sql` | Migración del esquema anterior de 15 tablas para derivar la evidencia desde el embalaje en transferencias, conservando el historial. |
 | `data/` | Corpus ficticio dividido en `parte1/` y `parte2/` (expedientes, documentos `.txt`, fotografías y preguntas de evaluación). |
-| `docs/protocolo.md` | Protocolo experimental fijo para la comparación de estrategias de chunking (`fixed-size`, `sentence-aware`, `semantic`). |
+| `docs/protocolo.md` | Protocolo experimental para comparar las estrategias de chunking (`fixed_size`, `sentence_aware`, `semantic`). |
 
 ## Configuración inicial
 
@@ -79,6 +79,38 @@ Editar estos archivos no despliega la migración. El cargador actualizado necesi
 
 ## Protocolo experimental
 
-Los parámetros fijos del experimento de fragmentación (`fixed-size`, `sentence-aware` y `semantic`), el tope de 192 tokens por chunk, la recuperación (`top_k = 5`, `top_k_img = 2`) y las métricas de evaluación RAGAS están documentados en [`docs/protocolo.md`](docs/protocolo.md).
+El tope experimental es de **120 tokens de contenido por fragmento**. La secuencia completa debe caber en la ventana efectiva de MiniLM. Se recuperan hasta cinco fragmentos por consulta, con `top_k_img = 0` en RAGAS y `top_k_img = 2` en las demostraciones visuales. El piloto de ingesta verificó la reversión y la persistencia en una rama aislada de Neon. [Protocolo experimental y revisiones de los checkpoints](docs/protocolo.md)
+
+### Auditoría y actualización de preguntas
+
+Desde la raíz del repositorio, auditar las dos modalidades en modo de solo lectura.
+
+```powershell
+python -m src.rag.vectorizar_preguntas --auditar --dispositivo cpu --resumen auditoria_preguntas.json
+```
+
+El informe en `outputs/` incluye la configuración, los UUID, las huellas, los conteos de tokens y las comparaciones. La salida `0` indica una auditoría sin incompatibilidades, `2` señala hallazgos y `1` indica un fallo de ejecución. MiniLM usa la pregunta completa dentro de su contexto efectivo. CLIP usa un prefijo de hasta 75 tokens BPE de contenido más SOT y EOT. En español, los matices del vocabulario y del texto que quede fuera del prefijo pueden afectar la búsqueda visual.
+
+Probar una actualización selectiva con `ROLLBACK` al terminar.
+
+```powershell
+python -m src.rag.vectorizar_preguntas --actualizar minilm --dispositivo cpu --resumen prueba_minilm.json
+python -m src.rag.vectorizar_preguntas --actualizar clip --dispositivo cpu --resumen prueba_clip.json
+python -m src.rag.vectorizar_preguntas --actualizar ambos --dispositivo cpu --resumen prueba_ambos.json
+```
+
+Para confirmar se usa `--apply` con la modalidad elegida. MiniLM conserva los vectores compatibles y CLIP regenera todos los seleccionados. La operación se detiene si hay consultas o evaluaciones previas para una pregunta que cambiaría.
+
+```powershell
+python -m src.rag.vectorizar_preguntas --actualizar minilm --apply --dispositivo cpu --resumen aplicado_minilm.json
+python -m src.rag.vectorizar_preguntas --actualizar clip --apply --dispositivo cpu --resumen aplicado_clip.json
+python -m src.rag.vectorizar_preguntas --actualizar ambos --apply --dispositivo cpu --resumen aplicado_ambos.json
+```
+
+Después de una actualización selectiva, ejecutar de nuevo la auditoría de ambas modalidades para obtener un informe común. La ingesta persistente comprueba las huellas y los UUID contra los vectores vigentes en Neon.
+
+```powershell
+python -m src.ingesta.vectorizar --completo --modalidad ambos --dispositivo cpu --apply --informe-preguntas outputs/auditoria_preguntas.json --resumen ingesta_completa.json
+```
 
 `.env` y `outputs/` están excluidos de Git para evitar exponer credenciales o artefactos locales.
