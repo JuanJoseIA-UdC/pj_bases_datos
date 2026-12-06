@@ -36,6 +36,7 @@ if __package__ in (None, ""):
 
 from src.evaluacion.evaluar_ragas import (
     cargar_datos_consulta_para_evaluar,
+    configuracion_embeddings_ragas,
     crear_evaluador_ragas,
     evaluar_y_guardar_consulta,
 )
@@ -226,6 +227,7 @@ def correr_experimento(
 
         groq_client = Groq(api_key=get_groq_api_key())
         evaluator_bundle = crear_evaluador_ragas(modelo_eval=modelo_eval)
+        embeddings_evaluador = configuracion_embeddings_ragas(evaluator_bundle)
 
         ejecutadas = 0
         errores = 0
@@ -307,6 +309,7 @@ def correr_experimento(
                         "estrategia_chunking": est,
                         "modelo_llm": modelo_llm,
                         "modelo_evaluador": modelo_eval,
+                        "embeddings_evaluador": embeddings_evaluador,
                         "top_k": top_k,
                         "chunks_recuperados": len(contexts),
                         "tiempo_recuperacion_ms": t_rec_ms,
