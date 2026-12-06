@@ -21,6 +21,7 @@ import psycopg
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from src.modelos import IDENTIDAD_CLIP, MODELO_EMBEDDING_TEXTO, REVISION_TEXTO, SHA256_CLIP, SHA256_TEXTO
 from src.rag.db import (
     DIM_EMBEDDING_CLIP,
     DIM_EMBEDDING_TEXTO,
@@ -31,6 +32,7 @@ from src.rag.db import (
     parsear_vector_pg,
     validar_estrategia,
 )
+from src.rag.vectorizar_preguntas import verificar_vector_pregunta
 
 
 def recuperar_contexto(
@@ -104,8 +106,13 @@ def recuperar_contexto(
     if top_k > 0 and raw_emb_texto is None:
         raise RuntimeError(
             f"La pregunta {row_id} no tiene embedding_texto. "
-            "Ejecuta primero: python -m src.rag.vectorizar_preguntas"
+            "Ejecuta primero: python -m src.rag.vectorizar_preguntas --auditar"
         )
+
+    if top_k > 0:
+        verificar_vector_pregunta("minilm", row_id, texto_pregunta, raw_emb_texto)
+    if top_k_img > 0 and raw_emb_clip is not None:
+        verificar_vector_pregunta("clip", row_id, texto_pregunta, raw_emb_clip)
 
     vec_texto_pg = (
         formatear_vector_pg(
@@ -148,6 +155,9 @@ def recuperar_contexto(
                     JOIN documentos_forenses d ON d.id = et.documento_id
                     LEFT JOIN peritajes per ON per.id = d.peritaje_id
                     WHERE et.estrategia_chunking = %s
+                      AND et.modelo_vectorizador = %s
+                      AND et.metadata->>'revision' = %s
+                      AND et.metadata->>'checkpoint_sha256' = %s
                       AND (d.expediente_id = %s OR per.expediente_id = %s)
                     ORDER BY et.embedding <=> %s::vector ASC, et.id ASC
                     LIMIT %s
@@ -155,6 +165,9 @@ def recuperar_contexto(
                     (
                         vec_texto_pg,
                         estrategia,
+                        MODELO_EMBEDDING_TEXTO,
+                        REVISION_TEXTO,
+                        SHA256_TEXTO,
                         expediente_aplicado,
                         expediente_aplicado,
                         vec_texto_pg,
@@ -177,10 +190,13 @@ def recuperar_contexto(
                     FROM embeddings_texto et
                     JOIN documentos_forenses d ON d.id = et.documento_id
                     WHERE et.estrategia_chunking = %s
+                      AND et.modelo_vectorizador = %s
+                      AND et.metadata->>'revision' = %s
+                      AND et.metadata->>'checkpoint_sha256' = %s
                     ORDER BY et.embedding <=> %s::vector ASC, et.id ASC
                     LIMIT %s
                     """,
-                    (vec_texto_pg, estrategia, vec_texto_pg, top_k),
+                    (vec_texto_pg, estrategia, MODELO_EMBEDDING_TEXTO, REVISION_TEXTO, SHA256_TEXTO, vec_texto_pg, top_k),
                 )
             filas_texto = cur.fetchall()
 
@@ -220,11 +236,13 @@ def recuperar_contexto(
                     FROM embeddings_imagen ei
                     JOIN fotografias_evidencia f ON f.id = ei.fotografia_id
                     JOIN evidencias ev ON ev.id = f.evidencia_id
-                    WHERE ev.expediente_id = %s
+                    WHERE ei.modelo_vectorizador = %s
+                      AND ei.metadata->>'checkpoint_sha256' = %s
+                      AND ev.expediente_id = %s
                     ORDER BY ei.embedding <=> %s::vector ASC, ei.id ASC
                     LIMIT %s
                     """,
-                    (vec_clip_pg, expediente_id, vec_clip_pg, top_k_img),
+                    (vec_clip_pg, IDENTIDAD_CLIP, SHA256_CLIP, expediente_id, vec_clip_pg, top_k_img),
                 )
             else:
                 cur.execute(
@@ -239,10 +257,12 @@ def recuperar_contexto(
                            (ei.embedding <=> %s::vector) AS distancia
                     FROM embeddings_imagen ei
                     JOIN fotografias_evidencia f ON f.id = ei.fotografia_id
+                    WHERE ei.modelo_vectorizador = %s
+                      AND ei.metadata->>'checkpoint_sha256' = %s
                     ORDER BY ei.embedding <=> %s::vector ASC, ei.id ASC
                     LIMIT %s
                     """,
-                    (vec_clip_pg, vec_clip_pg, top_k_img),
+                    (vec_clip_pg, IDENTIDAD_CLIP, SHA256_CLIP, vec_clip_pg, top_k_img),
                 )
             filas_img = cur.fetchall()
 

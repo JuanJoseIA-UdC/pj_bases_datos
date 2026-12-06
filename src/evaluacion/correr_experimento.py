@@ -77,7 +77,8 @@ def _verificar_prerequisitos(
         if sin_vector:
             raise RuntimeError(
                 f"Hay {len(sin_vector)} preguntas sin embedding_texto en Neon. "
-                "Ejecuta primero: python -m src.rag.vectorizar_preguntas"
+                "Audita primero: python -m src.rag.vectorizar_preguntas --auditar. "
+                "Para completar MiniLM usa --actualizar minilm y confirma con --apply."
             )
 
         cur.execute(

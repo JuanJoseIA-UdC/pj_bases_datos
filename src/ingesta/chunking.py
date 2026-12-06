@@ -16,8 +16,8 @@ from typing import Any
 
 import numpy as np
 
-from src.rag.db import DIM_EMBEDDING_TEXTO, validar_estrategia
-from src.rag.vectorizar_preguntas import cargar_modelo_texto
+from src.modelos import DIM_EMBEDDING_TEXTO, cargar_modelo_texto
+from src.rag.db import validar_estrategia
 
 MAX_TOKENS_CONTENIDO = 120
 MAX_SECUENCIA_MINILM = 128

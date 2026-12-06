@@ -2,38 +2,35 @@
 
 Los modelos se cargan en el primer uso y se reutilizan por dispositivo. El
 dispositivo predeterminado es CUDA cuando está disponible y CPU en otro caso.
-El cargador del Bloque B no fija la revisión de MiniLM. Para reproducir sus
-vectores históricos hace falta confirmar el commit del checkpoint que usó.
+Las preguntas y la ingesta usan los mismos cargadores de pesos verificados.
 """
 
 from __future__ import annotations
 
-import re
 import stat
 from collections.abc import Callable, Iterable
 from numbers import Integral
 from pathlib import Path
-from threading import Lock
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from PIL import Image, ImageOps
 
 from src.ingesta.chunking import MAX_TOKENS_CONTENIDO, contar_tokens
-from src.rag.db import (
+from src.modelos import (
     DIM_EMBEDDING_CLIP,
     DIM_EMBEDDING_TEXTO,
-    MODELO_CLIP_ARCH,
-    MODELO_CLIP_PRETRAINED,
+    MODELO_CLIP_NOMBRE,
     MODELO_EMBEDDING_TEXTO,
-    normalizar_l2,
-)
-from src.rag.db import MODELO_CLIP_NOMBRE as _MODELO_CLIP_NOMBRE_BLOQUE_B
-from src.rag.vectorizar_preguntas import (
     cargar_modelo_texto,
+    cargar_openclip,
+    identificar_modelo_clip,
     inspeccionar_longitud_tokens_clip,
     inspeccionar_longitud_tokens_texto,
+    resolver_dispositivo as _resolver_dispositivo,
+    tokenizador_clip as _obtener_tokenizador_clip,
 )
+from src.rag.db import normalizar_l2
 
 if TYPE_CHECKING:
     import torch
@@ -49,86 +46,15 @@ __all__ = [
     "identificar_modelo_clip",
 ]
 
-# Configuración local. El identificador definitivo incluye la revisión verificada.
-MODELO_CLIP_NOMBRE = f"{_MODELO_CLIP_NOMBRE_BLOQUE_B}:quickgelu"
-_CLIP_QUICK_GELU = True
-_MODELOS_TEXTO: dict[torch.device, Any] = {}
-_MODELOS_CLIP: dict[
-    tuple[str, str, bool, torch.device], tuple[Any, Callable[[Image.Image], torch.Tensor]]
-] = {}
-_TOKENIZADOR_CLIP: Any = None
-_BLOQUEO_TEXTO = Lock()
-_BLOQUEO_CLIP = Lock()
-
-
-def identificar_modelo_clip(revision: str) -> str:
-    """Identifica el CLIP estándar con la revisión verificada del archivo cargado.
-
-    Acepta un commit completo de Hugging Face o ``sha256:<digest>`` del checkpoint.
-    """
-    if not re.fullmatch(r"[0-9a-f]{40}|sha256:[0-9a-f]{64}", revision):
-        raise ValueError("Se requiere un commit completo de Hugging Face o el SHA-256 del checkpoint.")
-    return f"{MODELO_CLIP_NOMBRE}@{revision}"
-
-
-def _resolver_dispositivo(dispositivo: str | torch.device | None) -> torch.device:
-    import torch
-
-    if dispositivo is None:
-        dispositivo = "cuda" if torch.cuda.is_available() else "cpu"
-    destino = torch.device(dispositivo)
-    if destino.type == "cuda":
-        if not torch.cuda.is_available():
-            raise ValueError("Se solicitó CUDA, pero PyTorch no la tiene disponible.")
-        if destino.index is None:
-            destino = torch.device("cuda", torch.cuda.current_device())
-    elif destino.type == "cpu":
-        destino = torch.device("cpu")
-    return destino
-
-
 def _obtener_modelo_texto(dispositivo: torch.device) -> Any:
-    with _BLOQUEO_TEXTO:
-        if dispositivo not in _MODELOS_TEXTO:
-            compartido = cargar_modelo_texto() if dispositivo == _resolver_dispositivo(None) else None
-            if compartido is not None and compartido.device == dispositivo:
-                _MODELOS_TEXTO[dispositivo] = compartido
-            else:
-                from sentence_transformers import SentenceTransformer
-
-                _MODELOS_TEXTO[dispositivo] = SentenceTransformer(
-                    MODELO_EMBEDDING_TEXTO, device=str(dispositivo)
-                )
-        return _MODELOS_TEXTO[dispositivo]
+    return cargar_modelo_texto(dispositivo=dispositivo)
 
 
 def _obtener_modelo_clip(
     dispositivo: torch.device,
 ) -> tuple[Any, Callable[[Image.Image], torch.Tensor]]:
-    clave = (MODELO_CLIP_ARCH, MODELO_CLIP_PRETRAINED, _CLIP_QUICK_GELU, dispositivo)
-    with _BLOQUEO_CLIP:
-        if clave not in _MODELOS_CLIP:
-            import open_clip
-
-            modelo, _, preprocesador = open_clip.create_model_and_transforms(
-                MODELO_CLIP_ARCH,
-                pretrained=MODELO_CLIP_PRETRAINED,
-                force_quick_gelu=_CLIP_QUICK_GELU,
-                device=dispositivo,
-            )
-            modelo.eval()
-            _MODELOS_CLIP[clave] = modelo, preprocesador
-        return _MODELOS_CLIP[clave]
-
-
-def _obtener_tokenizador_clip() -> Any:
-    global _TOKENIZADOR_CLIP
-    with _BLOQUEO_CLIP:
-        if _TOKENIZADOR_CLIP is None:
-            import open_clip
-
-            _TOKENIZADOR_CLIP = open_clip.get_tokenizer(MODELO_CLIP_ARCH)
-        return _TOKENIZADOR_CLIP
+    cargado = cargar_openclip(dispositivo)
+    return cargado.modelo, cargado.preprocesador
 
 
 def _validar_batch_size(batch_size: int) -> None:
