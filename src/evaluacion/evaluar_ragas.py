@@ -2,8 +2,8 @@
 
 Configura RAGAS usando:
 - LLM evaluador: Groq API via ``langchain-groq`` + ``LangchainLLMWrapper``
-- Embeddings evaluadores: HuggingFace local (``paraphrase-multilingual-MiniLM-L12-v2``)
-  via ``langchain-huggingface`` + ``LangchainEmbeddingsWrapper``
+- Embeddings evaluadores: MiniLM verificado por ``src.modelos`` en CPU,
+  mediante ``Embeddings`` de LangChain y ``LangchainEmbeddingsWrapper`` de RAGAS.
 
 Persiste las metricas obligatorias (``faithfulness``, ``answer_relevancy``,
 ``context_recall``) en la tabla ``evaluaciones`` de Neon.
@@ -25,8 +25,8 @@ import psycopg
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from src.modelos import ErrorModelo, MODELO_EMBEDDING_TEXTO
 from src.rag.db import (
-    MODELO_EMBEDDING_TEXTO,
     MODELO_EVAL_DEFAULT,
     get_connection,
     get_groq_api_key,
@@ -113,11 +113,15 @@ def crear_evaluador_ragas(
     temperature: float = 0.0,
     max_tokens: int = 2048,
 ) -> tuple[Any, Any]:
-    """Inicializa LLM de Groq y embeddings locales de HuggingFace para RAGAS (sin OpenAI)."""
+    """Inicializa el LLM de Groq y el único modelo de embeddings del contrato."""
+    if modelo_embeddings != MODELO_EMBEDDING_TEXTO:
+        raise ErrorModelo(f"RAGAS requiere el modelo verificado {MODELO_EMBEDDING_TEXTO}.")
+
     from langchain_groq import ChatGroq
-    from langchain_huggingface import HuggingFaceEmbeddings
-    from ragas.embeddings import LangchainEmbeddingsWrapper
+    from ragas.embeddings.base import LangchainEmbeddingsWrapper
     from ragas.llms import LangchainLLMWrapper
+
+    from src.evaluacion._embeddings_minilm import EmbeddingsMiniLM
 
     chat_kwargs: dict[str, Any] = {
         "model": modelo_eval,
@@ -135,14 +139,28 @@ def crear_evaluador_ragas(
         chat_kwargs.pop("reasoning_effort", None)
         groq_llm = ChatGroq(**chat_kwargs)
 
-    hf_embeddings = HuggingFaceEmbeddings(
-        model_name=modelo_embeddings,
-        encode_kwargs={"normalize_embeddings": True},
-    )
-
     evaluator_llm = LangchainLLMWrapper(groq_llm)
-    evaluator_embeddings = LangchainEmbeddingsWrapper(hf_embeddings)
+    evaluator_embeddings = LangchainEmbeddingsWrapper(EmbeddingsMiniLM())
     return evaluator_llm, evaluator_embeddings
+
+
+def _embeddings_verificados(evaluator_embeddings: Any) -> Any:
+    from ragas.embeddings.base import LangchainEmbeddingsWrapper
+
+    from src.evaluacion._embeddings_minilm import EmbeddingsMiniLM
+
+    if (
+        type(evaluator_embeddings) is not LangchainEmbeddingsWrapper
+        or type(evaluator_embeddings.embeddings) is not EmbeddingsMiniLM
+    ):
+        raise ErrorModelo("evaluator_bundle debe usar los embeddings de crear_evaluador_ragas.")
+    return evaluator_embeddings.embeddings
+
+
+def configuracion_embeddings_ragas(evaluator_bundle: tuple[Any, Any]) -> dict[str, str | int]:
+    """Obtiene la configuración de la instancia que RAGAS usa para codificar."""
+    _, evaluator_embeddings = evaluator_bundle
+    return _embeddings_verificados(evaluator_embeddings).configuracion()
 
 
 def _extraer_puntaje_columna(fila_dict: dict[str, Any], aliases: tuple[str, ...]) -> float | None:
@@ -165,6 +183,7 @@ def evaluar_muestras_ragas(
 
     Cada elemento de ``muestras`` debe incluir:
     ``question`` (str), ``answer`` (str), ``contexts`` (list[str]), ``ground_truth`` (str).
+    ``evaluator_bundle`` permite reutilizar la tupla de ``crear_evaluador_ragas``.
     """
     if not muestras:
         return []
@@ -172,9 +191,10 @@ def evaluar_muestras_ragas(
     from ragas import EvaluationDataset, SingleTurnSample, evaluate
     from ragas.run_config import RunConfig
 
-    evaluator_llm, evaluator_embeddings = evaluator_bundle or crear_evaluador_ragas(
-        modelo_eval=modelo_eval
-    )
+    if evaluator_bundle is None:
+        evaluator_bundle = crear_evaluador_ragas(modelo_eval=modelo_eval)
+    evaluator_llm, evaluator_embeddings = evaluator_bundle
+    _embeddings_verificados(evaluator_embeddings)
     metricas = _resolver_metricas_ragas(incluir_opcionales=incluir_opcionales)
 
     samples = [

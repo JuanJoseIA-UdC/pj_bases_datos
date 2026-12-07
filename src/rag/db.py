@@ -18,6 +18,16 @@ import psycopg
 from dotenv import load_dotenv
 from pgvector.psycopg import register_vector
 
+# Reexportaciones para los módulos que ya usan el contrato desde db.
+from src.modelos import (
+    DIM_EMBEDDING_CLIP,
+    DIM_EMBEDDING_TEXTO,
+    MODELO_CLIP_ARCH,
+    MODELO_CLIP_NOMBRE,
+    MODELO_CLIP_PRETRAINED,
+    MODELO_EMBEDDING_TEXTO,
+)
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 ENV_PATH = PROJECT_ROOT / ".env"
 
@@ -28,15 +38,6 @@ ESTRATEGIAS_VALIDAS: tuple[str, ...] = (
     "sentence_aware",
     "semantic",
 )
-
-# Modelos fijados en docs/protocolo.md
-MODELO_EMBEDDING_TEXTO = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-DIM_EMBEDDING_TEXTO = 384
-
-MODELO_CLIP_ARCH = "ViT-B-32"
-MODELO_CLIP_PRETRAINED = "openai"
-MODELO_CLIP_NOMBRE = f"open_clip:{MODELO_CLIP_ARCH}:{MODELO_CLIP_PRETRAINED}"
-DIM_EMBEDDING_CLIP = 512
 
 # Groq retiro llama-3.1-8b-instant el 16/08/2026; protocolo.md define openai/gpt-oss-20b.
 MODELO_LLM_DEFAULT = "openai/gpt-oss-20b"
@@ -123,7 +124,7 @@ def _como_array_float32(valor: Any) -> np.ndarray:
             texto = texto[1:-1].strip()
         if not texto:
             raise ValueError("El literal del vector esta vacio.")
-        return np.fromstring(texto, sep=",", dtype=np.float32)
+        return np.asarray(texto.split(","), dtype=np.float32)
     return np.asarray(valor, dtype=np.float32)
 
 
