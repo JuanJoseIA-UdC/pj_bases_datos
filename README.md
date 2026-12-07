@@ -169,3 +169,48 @@ Para consultar el SQL completo que se envía al servidor desde Python, con los m
 ```shell
 python -c "from src.consultas.sql_vectorial import SQL_V01, SQL_V02, SQL_V03; print(SQL_V01, SQL_V02, SQL_V03, sep=chr(10)*2)"
 ```
+
+## Consultas híbridas (T08)
+
+| Consulta | Parámetros de demostración | Relación y filtro antes del ranking |
+| --- | --- | --- |
+| H01 · texto a texto por expediente | Pregunta `08efdcfa-13d0-4611-8606-f0eae6187df3`, `EXP-001`, `sentence_aware`, `top_k=5`. | El documento apunta directamente al expediente o a un peritaje que pertenece al expediente. La restricción XOR asegura una sola ruta. Usa la misma referencia MiniLM de 384 dimensiones que V01. |
+| H02 · texto a texto por disciplina | Pregunta `56e8d16d-d227-40cd-84e7-1cb0803afe03`, `lofoscopia`, `sentence_aware`, `top_k=5`. | El documento está vinculado a `peritajes`, donde `disciplina` identifica el tipo, y el peritaje determina el expediente. La pregunta se refiere al dictamen `PER-001-A` y se cotejó por SHA-256 con la auditoría de preguntas. Usa MiniLM de 384 dimensiones. |
+| H03 · imagen a imagen por etiqueta | `FOTO-002`, etiqueta `macro`, `top_k=5`. | Busca en todos los expedientes. Exige que el arreglo `embeddings_imagen.metadata.etiquetas` contenga la cadena exacta y excluye la foto de referencia antes del ranking. Usa OpenCLIP de 512 dimensiones. |
+| H04 · texto a imagen por expediente | Pregunta `08efdcfa-13d0-4611-8606-f0eae6187df3`, `EXP-001`, `top_k=5`. | Resuelve el expediente por fotografía → evidencia → expediente. Usa el mismo `preguntas.embedding_clip` de 512 dimensiones que V03. |
+
+Ejecuta estos comandos desde la raíz del repositorio con `DATABASE_URL` de la rama de Neon que contiene el corpus auditado.
+
+```shell
+python -m src.consultas.pruebas_consultas --consulta hibridas --csv
+python -m src.consultas.pruebas_consultas --consulta suite --csv
+python -m src.consultas.pruebas_consultas --consulta H01 --pregunta-id 08efdcfa-13d0-4611-8606-f0eae6187df3 --radicado EXP-001 --estrategia sentence_aware --top-k 5 --csv
+python -m src.consultas.pruebas_consultas --consulta H02 --pregunta-id 56e8d16d-d227-40cd-84e7-1cb0803afe03 --tipo-peritaje lofoscopia --estrategia sentence_aware --top-k 5 --csv
+python -m src.consultas.pruebas_consultas --consulta H03 --codigo-foto FOTO-002 --etiqueta macro --top-k 5 --csv
+python -m src.consultas.pruebas_consultas --consulta H04 --pregunta-id 08efdcfa-13d0-4611-8606-f0eae6187df3 --radicado EXP-001 --top-k 5 --csv
+```
+
+`--consulta hibridas` ejecuta H01–H04 y `--consulta suite` ejecuta C01–C03, V01–V03 y H01–H04. `--consulta todas` selecciona las tres clásicas y `--consulta vectoriales` selecciona las tres vectoriales. En una ejecución conjunta, un parámetro explícito se aplica a cada consulta que lo admite. Por ejemplo, `--pregunta-id` en `hibridas` sustituye las preguntas predeterminadas de H01, H02 y H04.
+
+El SQL de T08 reutiliza las comprobaciones de T07 para dimensión, norma L2, identidad, revisión, SHA-256 y configuración del modelo. Ordena todos los candidatos elegibles por distancia coseno `<=>` y UUID del embedding antes de tomar `top_k`. El score es `1 - distancia_coseno` y conserva valores negativos. Una referencia inválida genera un error con código 1. Con una referencia válida se recuperan hasta `top_k` candidatos, incluidos cero cuando el filtro no coincide con ningún candidato compatible.
+
+Cada consulta corre en una transacción de solo lectura. Los informes JSON incluyen `tipo: hibrida`, el SQL, los parámetros enlazados, el modelo, la dimensión, la fecha UTC, la duración y las filas ordenadas con distancia, similitud y posición. `--csv` agrega un CSV por consulta. Los informes híbridos se guardan en `outputs/consultas_hibridas/<fecha-UTC>-<uuid>/`. La suite completa guarda los diez informes juntos en `outputs/consultas_suite/<fecha-UTC>-<uuid>/`. Como en T06 y T07, la duración comprende `execute` y `fetchall`.
+
+El SQL completo de las cuatro consultas se puede imprimir sin abrir una conexión.
+
+```shell
+python -c "from src.consultas.sql_hibrido import SQL_H01, SQL_H02, SQL_H03, SQL_H04; print(SQL_H01, SQL_H02, SQL_H03, SQL_H04, sep=chr(10)*2)"
+```
+
+### Validación en una celda de Colab
+
+Desde la raíz de la copia que contiene T08, con `DATABASE_URL` configurada en el entorno de Colab, ejecuta esta celda.
+
+```python
+import subprocess
+import sys
+
+subprocess.run([sys.executable, "-m", "scripts.validar_consultas_hibridas"], check=True)
+```
+
+La ejecución corre H01–H04 con sus parámetros de demostración y calcula los rankings completos con SQL independiente. Compara UUID, posición, distancia y similitud, verifica los filtros de cada fila y registra cuántos candidatos elegibles y resultados recuperados hay por consulta. Escribe los cuatro informes y `resumen.json` en `outputs/consultas_hibridas/validacion-<fecha-UTC>-<uuid>/`. El proceso termina con código 1 si falla alguna comprobación.

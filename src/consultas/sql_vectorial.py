@@ -19,6 +19,7 @@ AND ei.metadata ->> 'arquitectura' = %(arquitectura)s
 AND ei.metadata ->> 'pesos' = %(pesos)s
 AND ei.metadata ->> 'quick_gelu' = %(quick_gelu)s::text"""
 _COMPATIBILIDAD_FOTO_REFERENCIA = _COMPATIBILIDAD_IMAGEN.replace("\n", "\n                ")
+_EXCLUSION_FOTO_REFERENCIA = "\n      AND ei.fotografia_id <> r.fotografia_id"
 
 _REFERENCIA_PREGUNTA = """
 SELECT p.id AS pregunta_id,
@@ -90,7 +91,7 @@ WITH referencia AS MATERIALIZED (
            ei.embedding <=> r.embedding AS distancia_coseno
     FROM embeddings_imagen AS ei
     CROSS JOIN referencia AS r
-    WHERE r.estado_referencia = 'compatible'{exclusion}
+    WHERE r.estado_referencia = 'compatible'{filtros}
       AND {compatibilidad}
 ), cercanos AS (
     SELECT * FROM distancias
@@ -116,12 +117,12 @@ ORDER BY c.distancia_coseno ASC, c.embedding_id ASC;
 SQL_V02 = _BUSQUEDA_IMAGEN.format(
     referencia=_REFERENCIA_FOTO,
     origen="codigo_foto_referencia",
-    exclusion="\n      AND ei.fotografia_id <> r.fotografia_id",
+    filtros=_EXCLUSION_FOTO_REFERENCIA,
     compatibilidad=_COMPATIBILIDAD_IMAGEN.replace("\n", "\n      "),
 )
 SQL_V03 = _BUSQUEDA_IMAGEN.format(
     referencia=_REFERENCIA_PREGUNTA.format(columna="embedding_clip"),
     origen="pregunta_id",
-    exclusion="",
+    filtros="",
     compatibilidad=_COMPATIBILIDAD_IMAGEN.replace("\n", "\n      "),
 )
