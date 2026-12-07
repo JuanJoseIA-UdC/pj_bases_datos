@@ -1,4 +1,4 @@
-"""Ejecuta y exporta las consultas relacionales clásicas en modo de solo lectura."""
+"""Ejecuta y exporta consultas clásicas y vectoriales en modo de solo lectura."""
 
 from __future__ import annotations
 
@@ -12,6 +12,24 @@ from decimal import Decimal
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 from uuid import UUID, uuid4
+
+from src.consultas.sql_vectorial import SQL_V01, SQL_V02, SQL_V03
+from src.modelos import (
+    CLIP_QUICK_GELU,
+    DIM_EMBEDDING_CLIP,
+    DIM_EMBEDDING_TEXTO,
+    IDENTIDAD_CLIP,
+    MODELO_CLIP_ARCH,
+    MODELO_CLIP_NOMBRE,
+    MODELO_CLIP_PRETRAINED,
+    MODELO_EMBEDDING_TEXTO,
+    NORMA_ATOL,
+    NORMA_RTOL,
+    REVISION_CLIP,
+    REVISION_TEXTO,
+    SHA256_CLIP,
+    SHA256_TEXTO,
+)
 
 if TYPE_CHECKING:
     from psycopg import Connection
@@ -72,6 +90,33 @@ GROUP BY estado
 ORDER BY estado;
 """.strip()
 
+PREGUNTA_DEMO = "08efdcfa-13d0-4611-8606-f0eae6187df3"
+FOTO_DEMO = "FOTO-002"
+ESTRATEGIA_DEMO = "sentence_aware"
+TOP_K_DEMO = 5
+
+_PARAMETROS_TEXTO = {
+    "modelo": MODELO_EMBEDDING_TEXTO,
+    "modelo_metadata": MODELO_EMBEDDING_TEXTO,
+    "revision": REVISION_TEXTO,
+    "checkpoint_sha256": SHA256_TEXTO,
+    "dimension": DIM_EMBEDDING_TEXTO,
+    "normalizacion": "L2",
+    "tolerancia_norma": NORMA_RTOL + NORMA_ATOL,
+}
+_PARAMETROS_IMAGEN = {
+    "modelo": IDENTIDAD_CLIP,
+    "modelo_metadata": MODELO_CLIP_NOMBRE,
+    "revision": REVISION_CLIP,
+    "checkpoint_sha256": SHA256_CLIP,
+    "dimension": DIM_EMBEDDING_CLIP,
+    "normalizacion": "L2",
+    "tolerancia_norma": NORMA_RTOL + NORMA_ATOL,
+    "arquitectura": MODELO_CLIP_ARCH,
+    "pesos": MODELO_CLIP_PRETRAINED,
+    "quick_gelu": CLIP_QUICK_GELU,
+}
+
 
 @dataclass(frozen=True)
 class ResultadoConsulta:
@@ -79,7 +124,7 @@ class ResultadoConsulta:
     tipo: str
     objetivo: str
     sql: str
-    parametros: dict[str, str]
+    parametros: dict[str, Any]
     tiempo_ejecucion_ms: float
     fecha_utc: datetime
     columnas: list[str]
@@ -90,9 +135,19 @@ class ResultadoConsulta:
         return len(self.resultados)
 
 
-def _ejecutar_select(
-    conn: Connection, identificador: str, objetivo: str, sql: str, parametros: dict[str, str],
-) -> ResultadoConsulta:
+@dataclass(frozen=True)
+class ResultadoVectorial(ResultadoConsulta):
+    modelo_referencia: str
+    dimension: int
+
+
+class ErrorReferenciaVectorial(ValueError):
+    """La referencia solicitada no dispone de un vector compatible."""
+
+
+def _leer_select(
+    conn: Connection, sql: str, parametros: dict[str, Any],
+) -> tuple[float, datetime, list[str], list[dict[str, Any]]]:
     from psycopg.rows import dict_row
 
     modo_anterior = conn.read_only
@@ -110,8 +165,14 @@ def _ejecutar_select(
         if not conn.closed:
             conn.read_only = modo_anterior
 
+    return tiempo_ms, fecha_utc, columnas, filas
+
+
+def _ejecutar_select(
+    conn: Connection, identificador: str, objetivo: str, sql: str, parametros: dict[str, str],
+) -> ResultadoConsulta:
     return ResultadoConsulta(
-        identificador, "clasica", objetivo, sql, parametros, tiempo_ms, fecha_utc, columnas, filas,
+        identificador, "clasica", objetivo, sql, parametros, *_leer_select(conn, sql, parametros),
     )
 
 
@@ -142,6 +203,91 @@ CONSULTAS = {
     "C01": (consultar_fotografias, {"radicado": "EXP-001", "etiqueta": "macro"}),
     "C02": (consultar_cadena_custodia, {"precinto": "SELLO-98421"}),
     "C03": (contar_evidencias_por_estado, {}),
+}
+
+
+def _validar_top_k(top_k: int) -> int:
+    if type(top_k) is not int or top_k < 1:
+        raise ValueError("top_k debe ser un entero positivo.")
+    return top_k
+
+
+def _ejecutar_vectorial(
+    conn: Connection, identificador: str, objetivo: str, sql: str,
+    parametros: dict[str, Any], referencia: str,
+) -> ResultadoVectorial:
+    tiempo_ms, fecha_utc, columnas, filas = _leer_select(conn, sql, parametros)
+    if not filas:
+        raise ErrorReferenciaVectorial(f"{identificador}: no existe la referencia {referencia}.")
+    estado = filas[0]["estado_referencia"]
+    if estado == "sin_embedding":
+        raise ErrorReferenciaVectorial(f"{identificador}: la referencia {referencia} carece de embedding.")
+    if estado != "compatible":
+        raise ErrorReferenciaVectorial(f"{identificador}: el embedding de {referencia} es incompatible.")
+
+    # El LEFT JOIN conserva el estado aun cuando la referencia válida no tiene vecinos.
+    columnas.remove("estado_referencia")
+    resultados = [
+        {campo: fila[campo] for campo in columnas}
+        for fila in filas if fila["embedding_id"] is not None
+    ]
+    return ResultadoVectorial(
+        identificador, "vectorial", objetivo, sql, parametros, tiempo_ms, fecha_utc, columnas, resultados,
+        modelo_referencia=parametros["modelo"], dimension=parametros["dimension"],
+    )
+
+
+def consultar_texto_a_texto(
+    conn: Connection, pregunta_id: str | UUID, estrategia_chunking: str = ESTRATEGIA_DEMO, top_k: int = TOP_K_DEMO,
+) -> ResultadoVectorial:
+    """Recupera fragmentos del corpus cercanos al embedding MiniLM de una pregunta."""
+    from src.rag.db import validar_estrategia
+
+    referencia = str(UUID(str(pregunta_id)))
+    parametros = {
+        **_PARAMETROS_TEXTO, "pregunta_id": referencia,
+        "estrategia_chunking": validar_estrategia(estrategia_chunking), "top_k": _validar_top_k(top_k),
+    }
+    return _ejecutar_vectorial(
+        conn, "V01", "Recuperar fragmentos similares a una pregunta mediante MiniLM.",
+        SQL_V01, parametros, referencia,
+    )
+
+
+def consultar_imagen_a_imagen(
+    conn: Connection, codigo_foto: str, top_k: int = TOP_K_DEMO,
+) -> ResultadoVectorial:
+    """Recupera fotografías distintas de la referencia en el espacio visual de OpenCLIP."""
+    parametros = {**_PARAMETROS_IMAGEN, "codigo_foto": codigo_foto, "top_k": _validar_top_k(top_k)}
+    return _ejecutar_vectorial(
+        conn, "V02", "Recuperar fotografías similares a una fotografía mediante OpenCLIP.",
+        SQL_V02, parametros, codigo_foto,
+    )
+
+
+def consultar_texto_a_imagen(
+    conn: Connection, pregunta_id: str | UUID, top_k: int = TOP_K_DEMO,
+) -> ResultadoVectorial:
+    """Recupera fotografías con el embedding textual de OpenCLIP ya almacenado."""
+    referencia = str(UUID(str(pregunta_id)))
+    parametros = {**_PARAMETROS_IMAGEN, "pregunta_id": referencia, "top_k": _validar_top_k(top_k)}
+    return _ejecutar_vectorial(
+        conn, "V03", "Recuperar fotografías similares a una pregunta mediante el espacio compartido de OpenCLIP.",
+        SQL_V03, parametros, referencia,
+    )
+
+
+CONSULTAS_VECTORIALES = {
+    "V01": (consultar_texto_a_texto, {
+        "pregunta_id": PREGUNTA_DEMO, "estrategia_chunking": ESTRATEGIA_DEMO, "top_k": TOP_K_DEMO,
+    }),
+    "V02": (consultar_imagen_a_imagen, {"codigo_foto": FOTO_DEMO, "top_k": TOP_K_DEMO}),
+    "V03": (consultar_texto_a_imagen, {"pregunta_id": PREGUNTA_DEMO, "top_k": TOP_K_DEMO}),
+}
+
+GRUPOS_CONSULTAS = {
+    "todas": ("clasicas", CONSULTAS),
+    "vectoriales": ("vectoriales", CONSULTAS_VECTORIALES),
 }
 
 
@@ -187,31 +333,58 @@ def _abrir_conexion() -> Connection:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Ejecuta las consultas clásicas del corpus forense.")
-    parser.add_argument("--consulta", choices=("todas", *CONSULTAS), default="todas",
-                        help="consulta individual o todas (por defecto)")
+    selecciones = dict(GRUPOS_CONSULTAS)
+    for carpeta, grupo in GRUPOS_CONSULTAS.values():
+        for identificador, consulta in grupo.items():
+            selecciones[identificador] = (carpeta, {identificador: consulta})
+    opciones_consulta = " o ".join(
+        "{" + ",".join((alias, *grupo)) + "}" for alias, (_, grupo) in GRUPOS_CONSULTAS.items()
+    )
+    parser = argparse.ArgumentParser(description="Ejecuta consultas clásicas y vectoriales del corpus forense.")
+    parser.add_argument("--consulta", choices=selecciones, default="todas", metavar=opciones_consulta,
+                        help="consulta individual, todas las clásicas (todas, por defecto) o vectoriales")
     parser.add_argument("--radicado", default=argparse.SUPPRESS, help="radicado para C01 (por defecto EXP-001)")
     parser.add_argument("--etiqueta", default=argparse.SUPPRESS, help="etiqueta exacta para C01 (por defecto macro)")
     parser.add_argument("--precinto", default=argparse.SUPPRESS,
                         help="número de precinto para C02 (por defecto SELLO-98421)")
+    parser.add_argument("--pregunta-id", type=UUID, default=argparse.SUPPRESS,
+                        help=f"UUID de pregunta para V01 y V03 (por defecto {PREGUNTA_DEMO})")
+    parser.add_argument("--codigo-foto", default=argparse.SUPPRESS,
+                        help=f"código de fotografía para V02 (por defecto {FOTO_DEMO})")
+    parser.add_argument("--estrategia", dest="estrategia_chunking", default=argparse.SUPPRESS,
+                        help=f"estrategia para V01 (por defecto {ESTRATEGIA_DEMO})")
+    parser.add_argument("--top-k", type=int, default=argparse.SUPPRESS,
+                        help=f"máximo de resultados por consulta vectorial (por defecto {TOP_K_DEMO})")
     parser.add_argument("--csv", action="store_true", help="exporta también un CSV por consulta")
     args = parser.parse_args(argv)
 
-    seleccion = CONSULTAS if args.consulta == "todas" else {args.consulta: CONSULTAS[args.consulta]}
+    carpeta, seleccion = selecciones[args.consulta]
     admitidos = {nombre for _, valores in seleccion.values() for nombre in valores}
-    opciones = vars(args)
-    for nombre in ("radicado", "etiqueta", "precinto"):
-        if nombre in opciones and nombre not in admitidos:
-            parser.error(f"--{nombre} no aplica a la selección {args.consulta}")
+    opciones = {campo: valor for campo, valor in vars(args).items() if campo not in ("consulta", "csv")}
+    for nombre in sorted(opciones.keys() - admitidos):
+        bandera = "estrategia" if nombre == "estrategia_chunking" else nombre.replace("_", "-")
+        parser.error(f"--{bandera} no aplica a la selección {args.consulta}")
+    try:
+        if "top_k" in opciones:
+            _validar_top_k(opciones["top_k"])
+        if "estrategia_chunking" in opciones:
+            from src.rag.db import validar_estrategia
+
+            validar_estrategia(opciones["estrategia_chunking"])
+    except ValueError as error:
+        parser.error(str(error))
 
     resultados = []
-    with _abrir_conexion() as conn:
-        for ejecutar, valores in seleccion.values():
-            parametros = {nombre: opciones.get(nombre, defecto) for nombre, defecto in valores.items()}
-            resultados.append(ejecutar(conn, **parametros))
+    try:
+        with _abrir_conexion() as conn:
+            for ejecutar, valores in seleccion.values():
+                parametros = {nombre: opciones.get(nombre, defecto) for nombre, defecto in valores.items()}
+                resultados.append(ejecutar(conn, **parametros))
+    except ErrorReferenciaVectorial as error:
+        parser.exit(1, f"{error}\n")
 
     fecha = resultados[0].fecha_utc.strftime("%Y%m%dT%H%M%SZ")
-    destino = PROJECT_ROOT / "outputs" / "consultas_clasicas" / f"{fecha}-{uuid4().hex}"
+    destino = PROJECT_ROOT / "outputs" / f"consultas_{carpeta}" / f"{fecha}-{uuid4().hex}"
     destino.mkdir(parents=True)
     for resultado in resultados:
         exportar_resultado(resultado, destino, incluir_csv=args.csv)

@@ -136,3 +136,36 @@ python -m src.consultas.pruebas_consultas --consulta C03 --csv
 C01 combina relaciones SQL con un filtro de pertenencia exacta sobre el arreglo JSONB `embeddings_imagen.metadata.etiquetas`. Selecciona los metadatos de una fila coincidente por foto en orden de modelo e identificador. C02 obtiene la evidencia a través del embalaje y ordena por fecha e identificador de transferencia. C03 agrupa todas las filas de `evidencias` y ordena por estado.
 
 Cada ejecución crea un directorio propio dentro de `outputs/consultas_clasicas/`. El JSON de cada consulta incluye identificador, tipo, objetivo, SQL parametrizado, parámetros, columnas, cantidad de filas, resultados completos, fecha UTC y duración en milisegundos. `time.perf_counter` mide desde el envío del `SELECT` hasta que el cliente termina de obtener las filas. La conexión, el inicio y cierre de la transacción y la escritura de los informes quedan fuera de ese intervalo. Con `--csv` se exportan las filas con encabezados, incluso cuando el resultado está vacío.
+
+## Consultas vectoriales puras (T07)
+
+Para la validación en Google Colab, ejecuta estos comandos desde la raíz del repositorio con `DATABASE_URL` de la rama de Neon donde quedó el corpus auditado en T05. `--consulta todas` sigue seleccionando C01, C02 y C03. `--consulta vectoriales` selecciona V01, V02 y V03.
+
+```shell
+python -m src.consultas.pruebas_consultas --consulta vectoriales --csv
+python -m src.consultas.pruebas_consultas --consulta V01 --pregunta-id 08efdcfa-13d0-4611-8606-f0eae6187df3 --estrategia sentence_aware --top-k 5 --csv
+python -m src.consultas.pruebas_consultas --consulta V02 --codigo-foto FOTO-002 --top-k 5 --csv
+python -m src.consultas.pruebas_consultas --consulta V03 --pregunta-id 08efdcfa-13d0-4611-8606-f0eae6187df3 --top-k 5 --csv
+python -m src.consultas.pruebas_consultas --consulta V01 --estrategia fixed_size --csv
+python -m src.consultas.pruebas_consultas --consulta V01 --estrategia semantic --csv
+```
+
+| Consulta | Referencia predeterminada | Espacio vectorial |
+| --- | --- | --- |
+| V01 · texto a texto | Pregunta sobre el número de sello de la huella de la vitrina principal de `EXP-001`. Estrategia `sentence_aware`. | `preguntas.embedding_texto` frente a `embeddings_texto.embedding`, MiniLM multilingüe de 384 dimensiones. |
+| V02 · imagen a imagen | `FOTO-002`, detalle de la huella de `EV-001-A`. La foto de referencia se excluye de los candidatos. | `embeddings_imagen.embedding` frente a otros embeddings visuales de OpenCLIP, 512 dimensiones. |
+| V03 · texto a imagen | La misma pregunta que V01. | `preguntas.embedding_clip` frente a `embeddings_imagen.embedding`, 512 dimensiones del espacio compartido de OpenCLIP. |
+
+Las tres consultas usan `top_k=5` por defecto. `--pregunta-id` se aplica a V01 y V03, `--codigo-foto` a V02 y `--estrategia` a V01. El modo `vectoriales` comparte la pregunta y el límite entre las consultas a las que corresponden.
+
+V03 reutiliza el embedding textual CLIP generado y auditado en T03.1 y T05. Cada búsqueda se resuelve con los vectores almacenados. El SQL comprueba existencia, dimensión y norma L2 de la referencia. Los embeddings del corpus también se comprueban por modelo, revisión, SHA-256 y metadatos de configuración. Para OpenCLIP se exige ViT-B-32 con pesos `openai` y QuickGELU. `preguntas` solo almacena los vectores, por lo que su procedencia depende de la auditoría previa. Las constantes de los checkpoints están en [el contrato de modelos](src/modelos.py).
+
+El SQL evalúa todos los candidatos compatibles con `<=>` y aplica el límite después de ordenar por distancia ascendente y UUID del embedding. Conserva la precisión original y calcula `score_similitud = 1 - distancia_coseno`, incluidos los valores negativos. El expediente, la evidencia y las etiquetas se devuelven como metadatos descriptivos. En V01, el expediente se obtiene del documento o de su peritaje. Cada búsqueda abarca todo el corpus compatible por estrategia y modelo sin filtrar por expediente, contenido, etiqueta, fecha ni tipo de evidencia.
+
+Cada `SELECT` se ejecuta en una transacción de solo lectura. Un problema con la referencia produce un error de CLI con código 1. Una referencia válida sin coincidencias produce un informe de cero filas. Los informes se guardan en `outputs/consultas_vectoriales/<fecha-UTC>-<uuid>/`. Cada `V0x.json` incluye los mismos campos de T06 más `modelo_referencia` y `dimension`. `parametros` contiene los valores enlazados al SQL, incluida `estrategia_chunking` en V01. Cada fila contiene sus identificadores, metadatos, distancia, similitud y posición. `--csv` agrega un `V0x.csv` con esas filas y sus encabezados. La duración mide `execute` y `fetchall`, incluida la comprobación de la referencia dentro del `SELECT`.
+
+Para consultar el SQL completo que se envía al servidor desde Python, con los marcadores de parámetros de Psycopg, ejecuta este comando sin abrir una conexión.
+
+```shell
+python -c "from src.consultas.sql_vectorial import SQL_V01, SQL_V02, SQL_V03; print(SQL_V01, SQL_V02, SQL_V03, sep=chr(10)*2)"
+```
