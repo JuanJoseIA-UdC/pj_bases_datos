@@ -114,3 +114,25 @@ python -m src.ingesta.vectorizar --completo --modalidad ambos --dispositivo cpu 
 ```
 
 `.env` y `outputs/` están excluidos de Git para evitar exponer credenciales o artefactos locales.
+
+## Consultas relacionales clásicas (T06)
+
+Para validar las consultas en Google Colab, ejecutar desde la raíz del repositorio con `DATABASE_URL` de la rama `entrega2-piloto` configurada en el entorno. Cada consulta se ejecuta en una transacción de solo lectura.
+
+```shell
+python -m src.consultas.pruebas_consultas --help
+python -m src.consultas.pruebas_consultas --consulta todas --csv
+python -m src.consultas.pruebas_consultas --consulta C01 --radicado EXP-001 --etiqueta macro --csv
+python -m src.consultas.pruebas_consultas --consulta C02 --precinto SELLO-98421 --csv
+python -m src.consultas.pruebas_consultas --consulta C03 --csv
+```
+
+| Consulta | Parámetros y referencias del corpus | Resultado esperado según los JSON |
+| --- | --- | --- |
+| C01 | `EXP-001` y `macro` en [el catálogo fotográfico de la parte 1](data/parte1/imagenes_meta.json) | `FOTO-002`, asociada a `EV-001-A`. Otros expedientes también usan la etiqueta `macro`. |
+| C02 | `SELLO-98421` en [los expedientes de la parte 1](data/parte1/expedientes.json) | Tres transferencias de `EV-001-A` en `EXP-001`. `EMB-001-A` es el código del corpus. La consulta retorna el UUID asignado al embalaje en PostgreSQL. |
+| C03 | Todas las evidencias de [la parte 1](data/parte1/expedientes.json) y [la parte 2](data/parte2/expedientes.json) | `en_custodia` (14), `en_laboratorio` (11) y `en_peritaje` (1), para un total de 26. |
+
+C01 combina relaciones SQL con un filtro de pertenencia exacta sobre el arreglo JSONB `embeddings_imagen.metadata.etiquetas`. Selecciona los metadatos de una fila coincidente por foto en orden de modelo e identificador. C02 obtiene la evidencia a través del embalaje y ordena por fecha e identificador de transferencia. C03 agrupa todas las filas de `evidencias` y ordena por estado.
+
+Cada ejecución crea un directorio propio dentro de `outputs/consultas_clasicas/`. El JSON de cada consulta incluye identificador, tipo, objetivo, SQL parametrizado, parámetros, columnas, cantidad de filas, resultados completos, fecha UTC y duración en milisegundos. `time.perf_counter` mide desde el envío del `SELECT` hasta que el cliente termina de obtener las filas. La conexión, el inicio y cierre de la transacción y la escritura de los informes quedan fuera de ese intervalo. Con `--csv` se exportan las filas con encabezados, incluso cuando el resultado está vacío.
