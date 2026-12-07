@@ -238,7 +238,7 @@ El experimento empareja las mismas 20 preguntas (10 puntuales y 10 multipárrafo
 ### Persistencia y reanudación
 
 - PostgreSQL guarda la generación en `consultas` y `resultados_recuperacion`, y la evaluación en `evaluaciones`. La generación se confirma antes de evaluar. El orquestador evita pares duplicados de `pregunta_id` y `estrategia_chunking` con un bloqueo asesor y una comprobación de los registros.
-- El directorio predeterminado es `reports/` y se puede elegir mediante `--reports-dir`. Para una corrida en curso, conserva el directorio **original** en almacenamiento persistente, por ejemplo, una carpeta privada montada desde Drive en Colab. El directorio conserva `manifiesto_experimento.json`, `telemetria_experimento.jsonl`, `errores_experimento.jsonl` y, si se habilitaron métricas opcionales, `metricas_opcionales.csv`. `reports/` queda visible para Git por defecto. Mantén estos artefactos fuera de Git, mediante una ruta privada fuera del clon o bajo `outputs/` cuando se inicie una corrida nueva.
+- El directorio predeterminado es `reports/` y se puede elegir mediante `--reports-dir`. Para una corrida en curso, conserva el directorio **original** en almacenamiento persistente, por ejemplo, una carpeta privada montada desde Drive en Colab. El directorio conserva `manifiesto_experimento.json`, `telemetria_experimento.jsonl`, `errores_experimento.jsonl` y, si se habilitaron métricas opcionales, `metricas_opcionales.csv`. Git ignora `reports/`, `outputs/` y esos cuatro archivos por nombre.
 - El manifiesto verifica preguntas, inventario, parámetros, modelos, versiones y huella del código. Para reanudar con consultas ya persistidas se requiere el manifiesto original. La telemetría se vincula por UUID y huella del manifiesto y registra tiempos, uso de tokens y razón de finalización cuando están disponibles. PostgreSQL y los archivos se confirman por separado. La reconciliación recupera el estado de la base y deja como desconocida la telemetría de generación que nunca se escribió.
 - El orquestador omite pares con tres métricas válidas. Para consultas existentes con evaluación ausente, nula o inválida, reintenta la evaluación sobre el mismo UUID utilizando la respuesta y los contextos persistidos. Los nulos se cuentan aparte y se excluyen del promedio de cada métrica. Las consultas que falten generan una respuesta antes de evaluarse.
 - Los límites diarios de tokens de Groq pueden interrumpir el avance. Reanuda cuando la cuota lo permita, usando la misma base, configuración y directorio original. `--limit` acota el número de pares pendientes de una sesión y `--delay` controla la pausa, de cinco segundos por defecto. Verifica `completo: true`, `completas: 60` y ausencia de duplicados en el resumen. **Un código de salida `0` también puede corresponder a un lote parcial sin errores.**
@@ -274,4 +274,35 @@ La validación previa de T09.1 registró seis celdas y 19 consultas SQL correcta
 - El evaluador LLM puede variar incluso con temperatura cero. Usar el mismo modelo para generar y evaluar puede sesgar las métricas.
 - La disponibilidad de Neon, los modelos y la cuota de Groq condicionan la ejecución. La persistencia de PostgreSQL y la telemetría local son independientes. El estado parcial del experimento limita las comparaciones entre estrategias.
 
-Para verificar desde un clon limpio, empieza por los dos validadores del corpus. Las pruebas unitarias de trabajo están actualmente bajo `tests/`, ignorado por Git. Las pruebas SQL sí se versionan y requieren un servidor PostgreSQL con pgvector.
+## Pruebas locales desde un clon limpio
+
+Clona la rama de entrega, prepara el entorno de Python como se indica en [Instalación](#instalación) y ejecuta desde la raíz. Los dos validadores usan solo los archivos del corpus.
+
+```bash
+python scripts/02_validar_corpus.py
+python scripts/00_seed_relacional.py --validate-only
+```
+
+La suite en `tests/` usa `unittest`, SQLite en memoria, modelos y clientes simulados y archivos temporales. Las pruebas simuladas se ejecutan sin `.env`, `DATABASE_URL` ni `GROQ_API_KEY`. Usa estos valores para mantener desactivadas las pruebas con modelos reales, el acceso de Hugging Face y la telemetría de RAGAS.
+
+**PowerShell**
+
+```powershell
+$env:CHUNKING_MINILM = '0'
+$env:EMBEDDINGS_REAL = '0'
+$env:HF_HUB_OFFLINE = '1'
+$env:TRANSFORMERS_OFFLINE = '1'
+$env:RAGAS_DO_NOT_TRACK = 'true'
+python -m unittest discover -s tests
+```
+
+**Git Bash o Linux**
+
+```bash
+export CHUNKING_MINILM=0 EMBEDDINGS_REAL=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 RAGAS_DO_NOT_TRACK=true
+python -m unittest discover -s tests
+```
+
+Con esa configuración se omiten cuatro pruebas. Dos de `test_chunking.py` necesitan MiniLM y se habilitan con `CHUNKING_MINILM=1`. Dos de `test_embeddings.py` necesitan los checkpoints reales de MiniLM y OpenCLIP y se habilitan con `EMBEDDINGS_REAL=1`. Ejecutarlas en modo sin conexión exige tener los checkpoints verificados en caché. Las pruebas de triggers e integridad en PostgreSQL son un paso separado y requieren una base desechable con pgvector. [Pruebas de esquema](sql/pruebas_schema.sql)
+
+La validación de T09.3 ejecutó la suite desde una copia limpia con un entorno Python ya instalado. Quedan pendientes instalar las dependencias desde cero en Windows y Colab, ejecutar los casos con checkpoints reales y verificar el esquema y la sustentación sobre una base desechable.
