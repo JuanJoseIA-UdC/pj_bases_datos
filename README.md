@@ -56,7 +56,7 @@ El texto se representa con `paraphrase-multilingual-MiniLM-L12-v2`. OpenCLIP usa
 | [src/consultas](src/consultas) | CLI de las diez consultas y SQL parametrizado vectorial e híbrido. |
 | [src/evaluacion](src/evaluacion) | Evaluación RAGAS, orquestación reanudable y reportes. |
 | [docs](docs) y [notebooks](notebooks) | Protocolo, diccionario de datos, normalización, evidencia SQL y material de sustentación. |
-| [requirements.txt](requirements.txt), [constraints-colab.txt](constraints-colab.txt), [.env.example](.env.example) | Dependencias, restricciones de Colab y plantilla de credenciales. |
+| [requirements.txt](requirements.txt), [constraints-colab.txt](constraints-colab.txt), [requirements-demo.txt](requirements-demo.txt), [.env.example](.env.example) | Dependencias del experimento, restricciones de Colab, dependencias del notebook y plantilla de credenciales. |
 
 ## Instalación
 
@@ -88,8 +88,8 @@ En Colab CPU, ejecuta desde la raíz del clon o de una copia montada. El archivo
 
 - **`DATABASE_URL`** debe apuntar a la base y rama de Neon elegidas. Usa una conexión con TLS y el endpoint directo para el experimento, que emplea un bloqueo asesor de sesión.
 - **`GROQ_API_KEY`** se requiere para generar respuestas y evaluar con el LLM. Las consultas C/V/H, las verificaciones de corpus y la sustentación con resultados persistidos se ejecutan sin esa clave.
-- Completa `.env` localmente con valores propios. Las variables ya definidas en el entorno tienen prioridad para la CLI de Python. `.env` está ignorado por Git. Para el notebook en Colab, agrega `DATABASE_URL` como secreto y habilita su acceso. Las CLI leen variables de entorno o `.env`, por lo que los secretos de Colab deben ponerse a disposición del proceso mediante el entorno si se ejecutan desde Colab.
-- Los módulos que calculan vectores requieren los checkpoints verificados de MiniLM y OpenCLIP, con acceso a los archivos del modelo la primera vez o a la caché correspondiente. El notebook de sustentación usa vectores persistidos y requiere un kernel con `ipykernel` si se abre localmente con Jupyter o VS Code. Si hace falta, instálalo con `python -m pip install ipykernel` en el entorno del notebook. Colab proporciona su propio kernel.
+- Completa `.env` localmente con valores propios. Las variables ya definidas en el entorno tienen prioridad para la CLI de Python. Git ignora `.env`. Si ejecutas la CLI desde Colab, pon los secretos a disposición del proceso mediante el entorno.
+- Los módulos que calculan vectores requieren los checkpoints verificados de MiniLM y OpenCLIP, con acceso a los archivos del modelo la primera vez o a la caché correspondiente. La sección de sustentación incluye la instalación para ejecutar únicamente el notebook con los vectores persistidos.
 
 ## Preparar una base vacía
 
@@ -261,9 +261,39 @@ El último estado parcial registra **30 consultas persistidas, 25 evaluaciones c
 
 ## Sustentación
 
-- [Notebook de sustentación](notebooks/04_sustentacion.ipynb). Ejecuta seis celdas desde la raíz o una subcarpeta del repositorio. En Colab detecta `/content/pj_bases_datos` y admite `SUSTENTACION_ROOT` para otra ubicación. Usa el notebook y el SQL de la misma copia.
+El notebook usa transacciones de solo lectura sobre la base preparada. Consulta vectores, respuestas y métricas persistidas. No genera embeddings, no realiza llamadas a Groq y se ejecuta sin `GROQ_API_KEY`. Usa el notebook y el SQL de la misma copia del repositorio.
+
 - [Consultas SQL de sustentación](sql/consultas_sustentacion.sql). Abre el archivo en el editor de Neon sobre la base de sustentación para ejecutar sus 19 consultas en solo lectura. En una base recargada, adapta en la sesión las referencias de preguntas según la sección de demostración. La celda 5 del notebook también requiere esos UUID propios para usar sus valores de demostración.
 - [Guía de sustentación](docs/guia_sustentacion.md) y [protocolo](docs/protocolo.md). Incluyen la secuencia de demostración, los parámetros y el diseño de evaluación.
+
+### VS Code y Jupyter
+
+Desde la raíz del repositorio, ejecuta en PowerShell con Python 3.10 o posterior. Si `.venv` ya existe, reutilízalo.
+
+```powershell
+if (-not (Test-Path .venv)) { python -m venv .venv }
+.\.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Edita `.env` en la raíz y completa `DATABASE_URL` para la base de sustentación. La cadena debe incluir `sslmode=require`, `sslmode=verify-ca` o `sslmode=verify-full`. También puedes definir `DATABASE_URL` en el entorno del kernel. Si ambos valores son distintos, corrige el que corresponde o deja una sola fuente. Para usar el archivo, puedes quitar la variable del PowerShell con `Remove-Item Env:DATABASE_URL -ErrorAction SilentlyContinue`. Reinicia el kernel y, si VS Code heredó el valor anterior, vuelve a abrirlo desde ese PowerShell.
+
+En VS Code, ejecuta **Python: Select Interpreter** y elige `.venv\Scripts\python.exe`. Abre el notebook, usa **Seleccionar kernel** y elige el mismo Python. En Jupyter, selecciona el kernel de `.venv`. Ejecuta las seis celdas de código de arriba abajo. La primera muestra las versiones de PostgreSQL y pgvector, la base, el esquema, TLS del cliente, solo lectura, aislamiento y disponibilidad de funciones vectoriales. [Notebook de sustentación](notebooks/04_sustentacion.ipynb)
+
+### Ejecución automatizada
+
+Desde la raíz, registra el kernel dentro de `.venv` y ejecuta el notebook con `nbconvert`. El HTML se guarda en `outputs/sustentacion/`, que Git ignora.
+
+```powershell
+.\.venv\Scripts\python.exe -m ipykernel install --sys-prefix --name sustentacion --display-name "Python (.venv sustentación)"
+.\.venv\Scripts\python.exe -m nbconvert --to html --execute --ExecutePreprocessor.kernel_name=sustentacion --output-dir=outputs/sustentacion notebooks/04_sustentacion.ipynb
+```
+
+Mantén fuera del historial de Git las credenciales, los HTML privados y las salidas del notebook. Antes de guardar el notebook original, limpia las salidas de las celdas.
+
+### Google Colab
+
+Abre el notebook con una copia completa del repositorio en `/content/pj_bases_datos`. Si está en otra ubicación, monta la copia si hace falta y define `SUSTENTACION_ROOT` con la ruta a su raíz. En una celda auxiliar de la sesión ejecuta `%pip install -r /content/pj_bases_datos/requirements-demo.txt`, con la ruta que corresponda. En **Secrets**, agrega `DATABASE_URL` con un modo SSL admitido y concede acceso al notebook. Colab usa ese secreto cuando el entorno y el `.env` carecen de un valor. Ejecuta las seis celdas de código en orden.
 
 La validación previa de T09.1 registró seis celdas y 19 consultas SQL correctas, con integridad relacional y vectorial conservada y cero modificaciones en Neon. Las demostraciones leen la base preparada y se pueden realizar sin nuevas llamadas a Groq.
 

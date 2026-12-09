@@ -126,9 +126,57 @@ El orquestador toma un bloqueo asesor de sesión en el endpoint directo y consul
 - PostgreSQL conserva el resultado y sus fuentes. Las latencias de generación, el `finish_reason` y el consumo de tokens dependen de la telemetría del experimento. El notebook y el SQL consultan las tablas y por esa vía no pueden certificar truncamiento ni consumo.
 - El SQL expone `estado_referencia` de las búsquedas V/H. Una fila diagnóstica con `embedding_id` nulo indica ausencia de vecinos o una referencia sin vector compatible, según el estado. Una referencia inexistente no produce filas. En Python, las referencias inválidas generan un error explícito.
 
-## Demostración desde Git Bash, Neon y el notebook
+## Ejecutar el notebook de sustentación
 
-Trabaja desde la raíz de la rama `feat/ingesta-consultas`, con el entorno existente activado. Para usar estas demostraciones con Neon, configura `DATABASE_URL` como variable de entorno o en el `.env` local para la CLI. El ejemplo lee la variable de forma silenciosa para usarla también al iniciar el kernel desde ese entorno. Usa la base con el corpus auditado.
+La demostración consulta vectores, respuestas y métricas ya persistidos mediante transacciones de solo lectura. El notebook no genera embeddings, no llama a Groq y se ejecuta sin `GROQ_API_KEY`.
+
+### VS Code y Jupyter en Windows
+
+1. Abre la raíz del repositorio en VS Code. Desde PowerShell prepara `.venv` con Python 3.10 o posterior e instala las dependencias de demostración. Si ya tienes un `.env`, conserva ese archivo.
+
+   ```powershell
+   if (-not (Test-Path .venv)) { python -m venv .venv }
+   .\.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
+   if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+   ```
+
+2. Completa `DATABASE_URL` en el `.env` de la raíz con la conexión a la base que contiene el corpus auditado. Usa un rol de lectura si está disponible. Incluye `sslmode=require`, `sslmode=verify-ca` o `sslmode=verify-full`. Los modos de verificación requieren una configuración de certificados compatible con libpq. El notebook también admite `DATABASE_URL` como variable del entorno del kernel.
+3. En VS Code, elige `.venv\Scripts\python.exe` con **Python: Select Interpreter**. Abre el notebook y escoge el mismo Python en **Seleccionar kernel**. En Jupyter, selecciona el kernel de `.venv`, que puedes registrar con el comando de la sección siguiente. [Notebook de sustentación](../notebooks/04_sustentacion.ipynb)
+4. Ejecuta las seis celdas de código en orden. La primera muestra PostgreSQL, pgvector, la base y el esquema, TLS negociado por el cliente, solo lectura, aislamiento `REPEATABLE READ` y disponibilidad de las funciones vectoriales. Las siguientes presentan el modelo relacional, el chunking, las consultas clásicas, las búsquedas vectoriales e híbridas y el estado de RAG y RAGAS. Antes de guardar el notebook original, limpia las salidas.
+
+Si `DATABASE_URL` tiene valores distintos en el entorno y en `.env`, el notebook detiene la ejecución. Corrige el valor obsoleto o conserva una única fuente. Para usar `.env`, quita la variable del PowerShell con `Remove-Item Env:DATABASE_URL -ErrorAction SilentlyContinue` y reinicia el kernel. Si VS Code conserva un entorno anterior, ciérralo y vuelve a abrirlo desde ese PowerShell. Si ambos valores coinciden, el notebook usa el del entorno. En Colab, el secreto se consulta cuando ambas fuentes locales están vacías.
+
+### Ejecutar y exportar con nbconvert
+
+En Git Bash, desde la raíz del repositorio, registra el kernel dentro de `.venv`. Cuando vayas a ejecutar la demostración contra Neon, usa ese kernel para guardar las seis celdas ejecutadas en una copia.
+
+```bash
+.venv/Scripts/python.exe -m ipykernel install --sys-prefix --name sustentacion --display-name "Python (.venv sustentación)"
+.venv/Scripts/python.exe -m nbconvert --to notebook --execute \
+  --ExecutePreprocessor.kernel_name=sustentacion \
+  --output-dir=outputs/sustentacion --output=04_sustentacion_ejecutado \
+  notebooks/04_sustentacion.ipynb
+```
+
+Para exportar las salidas de `outputs/sustentacion/04_sustentacion_ejecutado.ipynb` sin volver a ejecutar las consultas, convierte esa copia a HTML.
+
+```bash
+.venv/Scripts/python.exe -m nbconvert --to html --output-dir=outputs/sustentacion \
+  outputs/sustentacion/04_sustentacion_ejecutado.ipynb
+```
+
+Abre `outputs/sustentacion/04_sustentacion_ejecutado.html` para revisar las salidas. Conserva el respaldo manual en `outputs/sustentacion/04_sustentacion_validacion_manual.ipynb`. Git ignora `.env` y `outputs/`. Mantén fuera del historial las credenciales y los resultados privados.
+
+### Google Colab
+
+1. Abre el notebook con una copia completa del repositorio en `/content/pj_bases_datos`. Si usas Drive u otra ubicación, monta la copia si hace falta y define `SUSTENTACION_ROOT` con la ruta a la raíz.
+2. En una celda auxiliar de la sesión ejecuta `%pip install -r /content/pj_bases_datos/requirements-demo.txt`. Ajusta la ruta si la copia está en otra ubicación.
+3. En **Secrets**, agrega `DATABASE_URL` con un modo SSL admitido y autoriza el acceso del notebook. Para que se use el secreto, deja `DATABASE_URL` sin valor en el entorno y en el `.env` de la copia de Colab.
+4. Ejecuta las seis celdas de código en orden.
+
+## Demostración desde Git Bash y el editor de Neon
+
+Trabaja desde la raíz del repositorio, con el entorno existente activado. Para usar la CLI con Neon, configura `DATABASE_URL` como variable de entorno o en el `.env` local. El ejemplo lee la variable de forma silenciosa. Usa la base con el corpus auditado.
 
 ```bash
 cd /c/ing_sistemas_UdC/bases_datos/pj_bases_datos
@@ -157,8 +205,6 @@ python -m src.consultas.pruebas_consultas --consulta H04 --pregunta-id 08efdcfa-
 ```
 
 - **Neon SQL Editor.** Selecciona la rama y base con el corpus en `public`. Pega y ejecuta [el archivo SQL completo](../sql/consultas_sustentacion.sql). Para mostrar una salida concreta, ejecuta en un solo bloque el `BEGIN` del archivo, el `SELECT` completo marcado con `-- @nombre` y `ROLLBACK`. Así puedes abrir directamente `@c02`, `@comparar_v01_h01` o `@progreso_rag`. Termina con `ROLLBACK` si una sesión quedó en una transacción abierta tras un error.
-- **VS Code.** Abre el repositorio y [el notebook](../notebooks/04_sustentacion.ipynb). Elige un kernel Python 3.10 o superior con `ipykernel`, `pandas`, `psycopg[binary]`, `numpy`, `python-dotenv` y `pgvector` ya disponibles. Desde un terminal que exportó `DATABASE_URL`, inicia VS Code con `code .` y comprueba que el kernel herede la variable. Si VS Code ya estaba abierto con otro entorno, ciérralo y vuelve a abrirlo desde ese terminal.
-- **Google Colab.** Coloca una copia de trabajo del repositorio en `/content/pj_bases_datos` o en Drive y define `SUSTENTACION_ROOT` con la ruta local montada en el entorno. Si usas un clon remoto, incorpora el notebook, el SQL y esta guía desde la copia local. Abre el notebook, agrega el secreto `DATABASE_URL` y habilita su acceso. Prepara las mismas dependencias en el entorno antes de ejecutar. Corre las seis celdas en orden. Las demostraciones requieren únicamente acceso a Neon y a los vectores y resultados ya persistidos.
 
 ## Reparto de 20 minutos
 
