@@ -18,6 +18,7 @@ metricas_opcionales.csv
 /tests/*
 !/tests/test_chunking.py
 !/tests/test_correr_experimento.py
+!/tests/test_demo_rag.py
 !/tests/test_embeddings.py
 !/tests/test_evaluar_ragas.py
 !/tests/test_integracion_bloques.py
