@@ -55,7 +55,7 @@ METRICAS_OPCIONALES = "metricas_opcionales.csv"
 TOTAL_PREGUNTAS = 20
 TEMPERATURA = 0.0
 LIMITE_GENERACION = 1024
-LIMITE_EVALUADOR = 2048  # Presupuesto existente del juez de RAGAS.
+LIMITE_EVALUADOR = 4096  # Presupuesto existente del juez de RAGAS.
 RAZONAMIENTO = "low"
 CLAVE_BLOQUEO = int.from_bytes(hashlib.sha256(b"experimento_ragas_chunking").digest()[:8], "big", signed=True)
 
